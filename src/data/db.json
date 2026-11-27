@@ -1,0 +1,179 @@
+{
+  "services": [
+    {
+      "id": "SRV-001",
+      "name": "Perawatan Luka & Ganti Verban",
+      "category": "Wound Care",
+      "price": 150000,
+      "duration": "45 - 60 Menit",
+      "description": "Pembersihan luka steril, debridement ringan, dan balutan modern untuk luka post-operasi, luka diabetes, atau luka bakar.",
+      "includedItems": [
+        "Kassa & NaCl 0.9% Steril",
+        "Antiseptik & Salep Luka Modern",
+        "Plester Kedap Air (Waterproof)",
+        "Pengecekan Tanda Infeksi"
+      ],
+      "icon": "wound",
+      "imageUrl": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-002",
+      "name": "Pemasangan / Penggantian Infus & Injeksi",
+      "category": "Injeksi & Terapi",
+      "price": 120000,
+      "duration": "30 - 45 Menit",
+      "description": "Tindakan pasang infus baru, penggantian cairan/set infus, injeksi vitamin atau antibiotik resep dokter secara aman di rumah.",
+      "includedItems": [
+        "Abocath & Infus Set Baru",
+        "Plester & Fiksasi Kanula",
+        "Pengecekan Kepatenan Aliran",
+        "Monitoring Tanda Flebitis"
+      ],
+      "icon": "syringe",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-003",
+      "name": "Pendampingan Lansia & Caregiver Harian",
+      "category": "Lansia & Geriatri",
+      "price": 250000,
+      "duration": "1 Shift (8 Jam)",
+      "description": "Pendampingan pasien lanjut usia: pemantauan tanda vital berkala, bantuan mobilisasi, personal hygiene, asupan nutrisi, dan minum obat teratur.",
+      "includedItems": [
+        "Monitoring TTV (Tensi, Suhu, Nadi)",
+        "Pendampingan Aktivitas Fisik",
+        "Manajemen Waktu Minum Obat",
+        "Laporan Observasi Harian"
+      ],
+      "icon": "heart-handshake",
+      "imageUrl": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-004",
+      "name": "Fisioterapi Pasca-Stroke & Latihan Gerak",
+      "category": "Rehabilitasi Medik",
+      "price": 200000,
+      "duration": "60 Menit",
+      "description": "Sesi terapi fisik di rumah untuk pemulihan fungsi motorik pasca-stroke, latihan ROM (Range of Motion), stimulasi otot, dan latihan berjalan.",
+      "includedItems": [
+        "Evaluasi Skala Kekuatan Otot",
+        "Latihan Mobilisasi Sendi Pasif/Aktif",
+        "Edukasi Keluarga Pendamping",
+        "Program Latihan Mandiri"
+      ],
+      "icon": "activity",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    }
+  ],
+  "staff": [
+    {
+      "id": "STF-001",
+      "name": "Ns. Rian Hidayat, S.Kep",
+      "role": "Perawat Medikal Bedah (Certified Wound Care)",
+      "phone": "081987654321",
+      "status": "Tersedia"
+    },
+    {
+      "id": "STF-002",
+      "name": "Ns. Siti Rahmah, S.Kep",
+      "role": "Perawat Geriatri & Home Care",
+      "phone": "081298765432",
+      "status": "Tersedia"
+    },
+    {
+      "id": "STF-003",
+      "name": "Ahmad Fauzi, S.Ft",
+      "role": "Fisioterapis Klinis Neurologi",
+      "phone": "081376543210",
+      "status": "Tersedia"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "HC-202611-002",
+      "patientName": "Ibu Hj. Aminah",
+      "patientAge": 72,
+      "patientPhone": "085712345678",
+      "patientAddress": "Kompleks Pondok Sejahtera No. 8, Cilandak",
+      "landmark": "Dekat pos satpam gerbang barat",
+      "serviceId": "SRV-003",
+      "serviceName": "Pendampingan Lansia & Caregiver Harian",
+      "servicePrice": 250000,
+      "bookingDate": "2026-11-27",
+      "bookingTime": "08:00 WIB",
+      "medicalNotes": "Pendampingan pasca rawat inap, lemas dan perlu dipantau tanda vital serta asupan makan.",
+      "allergies": "Tidak ada",
+      "status": "Selesai",
+      "assignedStaffId": "STF-002",
+      "assignedStaffName": "Ns. Siti Rahmah, S.Kep",
+      "vitalSigns": {
+        "bloodPressure": "130/85 mmHg",
+        "heartRate": 76,
+        "temperature": 36.5,
+        "spO2": 98
+      },
+      "clinicalNotes": "Kondisi umum stabil. Pasien menghabiskan 1 porsi bubur, obat hipertensi diminum tepat waktu. Tanda vital dalam batas normal.",
+      "createdAt": "2026-11-26 14:20:00",
+      "updatedAt": "2026-11-27 16:00:00"
+    },
+    {
+      "id": "HC-202611-001",
+      "patientName": "Bapak Suryono",
+      "patientAge": 58,
+      "patientPhone": "081234567890",
+      "patientAddress": "Jl. Mawar Indah Blok B No. 14, RT 02/05, Kebayoran",
+      "landmark": "Pagar putih seberang masjid",
+      "serviceId": "SRV-001",
+      "serviceName": "Perawatan Luka & Ganti Verban",
+      "servicePrice": 150000,
+      "bookingDate": "2026-11-28",
+      "bookingTime": "09:00 WIB",
+      "medicalNotes": "Luka kaki diabetik grade 2 di jempol kanan, perlu pembersihan steril dan ganti balutan modern.",
+      "allergies": "Alergi iodin/betadine (gunakan NaCl & salep silver)",
+      "status": "Ditugaskan",
+      "assignedStaffId": "STF-001",
+      "assignedStaffName": "Ns. Rian Hidayat, S.Kep",
+      "vitalSigns": null,
+      "clinicalNotes": null,
+      "createdAt": "2026-11-27 10:15:00",
+      "updatedAt": "2026-11-27 11:30:00"
+    }
+  ],
+  "settings": {
+    "siteName": "Dekat Sehat Home Care",
+    "siteSubtitle": "Integrated Healthcare",
+    "logoUrl": "",
+    "tagline": "Layanan Medis & Perawat ke Rumah",
+    "hotline": "081234567890",
+    "serviceHours": "Setiap Hari (06:00 - 22:00 WIB)",
+    "clinicAddress": "Dekat Sehat Home Care",
+    "googleMapsEmbedUrl": "https://maps.google.com/maps?q=Dekat%20Sehat%20Home%20Care&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    "googleMapsLink": "https://www.google.com/maps/search/?api=1&query=Dekat%20Sehat%20Home%20Care",
+    "coverageAreaText": "Wilayah Jangkauan Home Care Jabodetabek",
+    "adminPin": "748596",
+    "hero": {
+      "badge": "Layanan Home Care Medis Bersertifikasi Resmi",
+      "headlinePrefix": "Caring for You",
+      "headlineAccent": "Family",
+      "headline": "Caring for You Family",
+      "subheadline": "Kami menghadirkan pelayanan kesehatan dan pendampingan medis profesional, penuh kasih, dan higienis langsung ke kenyamanan rumah Anda.",
+      "stat1Value": "100%",
+      "stat1Label": "Nakes Memiliki STR Resmi",
+      "stat2Value": "1.200+",
+      "stat2Label": "Tindakan Home Care Berhasil",
+      "stat3Value": "< 30 Mnt",
+      "stat3Label": "Respons Cepat Disposisi"
+    },
+    "images": {
+      "heroImage": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80",
+      "aboutImage1": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80",
+      "aboutImage2": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+      "missionImage": "https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80",
+      "contactImage": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
+    }
+  }
+}

@@ -1,0 +1,2100 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getAllServices, getAllStaff, getSettings } from '../lib/db';
+
+const initialServices = await getAllServices(true);
+const initialStaffList = await getAllStaff();
+const initialSettings = await getSettings();
+---
+
+<Layout title={`Portal Pengelola & Tenaga Medis - ${initialSettings.siteName}`}>
+  <!-- Top Navigation Admin -->
+  <header class="bg-[#143d24] text-white border-b border-emerald-950 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <a href="/" class="flex items-center gap-2 group">
+            {
+              initialSettings.logoUrl ? (
+                <img src={initialSettings.logoUrl} alt={initialSettings.siteName} class="h-8 w-auto brightness-200" />
+              ) : (
+                <div class="w-8 h-8 rounded-full bg-[#22C55E] text-[#143d24] flex items-center justify-center font-serif text-lg italic font-bold">
+                  A
+                </div>
+              )
+            }
+            <span class="font-serif italic font-bold text-xl text-white group-hover:text-[#4ade80] transition-colors">
+              {initialSettings.siteName}
+            </span>
+          </a>
+          <span class="text-xs bg-[#1a4a2d] text-[#4ade80] px-2.5 py-1 rounded-full font-medium border border-emerald-800">
+            Pusat Kendali Pengelola
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a
+            href="/"
+            class="text-xs text-stone-200 hover:text-white px-3.5 py-1.5 rounded-full border border-emerald-800 hover:bg-[#1a4a2d] transition-all flex items-center gap-1.5"
+          >
+            <svg class="w-3.5 h-3.5 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+            </svg>
+            Lihat Web Publik
+          </a>
+          <button
+            type="button"
+            id="btn-logout"
+            class="hidden text-xs text-rose-300 hover:text-rose-200 px-3.5 py-1.5 rounded-full border border-rose-900/60 hover:bg-rose-950/40 transition-all"
+          >
+            Kunci Portal
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow bg-[#F8F9F5] py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-6">
+
+      <!-- PIN AUTHENTICATION GATE -->
+      <div id="auth-gate" class="max-w-md mx-auto my-12 bg-white rounded-3xl border border-stone-200 shadow-xl p-8 space-y-6 text-center">
+        <div class="w-14 h-14 bg-emerald-50 text-[#164E2E] rounded-2xl flex items-center justify-center mx-auto border border-emerald-200 shadow-sm">
+          <svg class="w-7 h-7 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-serif font-bold text-[#164E2E]">Akses Masuk Pengelola</h2>
+          <p class="text-xs text-stone-500 mt-1">Masukkan 6 Digit PIN Admin untuk membuka panel kendali</p>
+        </div>
+
+        <form id="form-pin" class="space-y-4">
+          <div>
+            <input
+              type="password"
+              id="input-pin"
+              maxlength="6"
+              placeholder="••••••"
+              class="w-full text-center tracking-widest text-2xl font-bold py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-[#22C55E] outline-none"
+              required
+            />
+          </div>
+          <div id="pin-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 p-2.5 rounded-lg">
+            PIN yang Anda masukkan salah.
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold py-3 rounded-full shadow transition-colors text-xs tracking-wider uppercase"
+          >
+            Buka Panel Kendali
+          </button>
+        </form>
+      </div>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <div id="dashboard-content" class="hidden space-y-6">
+
+        <!-- Tab Navigation Bar -->
+        <div class="bg-white p-2 rounded-2xl border border-stone-200 shadow-sm flex flex-wrap gap-2">
+          <button
+            type="button"
+            class="nav-tab active flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all bg-[#164E2E] text-white shadow-sm"
+            data-target="tab-bookings"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25ZM6.75 12h.008v.008H6.75V12Zm0 3h.008v.008H6.75V15Zm0 3h.008v.008H6.75V18Z" />
+            </svg>
+            Reservasi & Tindakan
+          </button>
+
+          <button
+            type="button"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            data-target="tab-settings"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            Pengaturan Konten & Gambar
+          </button>
+
+          <button
+            type="button"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            data-target="tab-services"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
+            </svg>
+            Kelola Paket Layanan
+          </button>
+
+          <button
+            type="button"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            data-target="tab-staff"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
+            </svg>
+            Tenaga Medis (Nakes)
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 1: RESERVASI & TINDAKAN               -->
+        <!-- ========================================== -->
+        <div id="tab-bookings" class="tab-pane space-y-6">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-stone-500">Total Reservasi</span>
+              <p id="metric-total" class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E]">0</p>
+              <p class="text-[11px] text-stone-400">Semua pesanan terdaftar</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-amber-700">Perlu Penugasan</span>
+              <p id="metric-waiting" class="text-2xl sm:text-3xl font-serif font-bold text-amber-700">0</p>
+              <p class="text-[11px] text-amber-600">Menunggu nakes ditugaskan</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-blue-700">Sedang Berjalan</span>
+              <p id="metric-in-progress" class="text-2xl sm:text-3xl font-serif font-bold text-blue-700">0</p>
+              <p class="text-[11px] text-blue-600">Menuju lokasi & tindakan</p>
+            </div>
+            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-emerald-700">Kunjungan Selesai</span>
+              <p id="metric-completed" class="text-2xl sm:text-3xl font-serif font-bold text-[#22C55E]">0</p>
+              <p class="text-[11px] text-emerald-600">Tindakan tuntas terlaksana</p>
+            </div>
+          </div>
+
+          <!-- Filter & Search Toolbar -->
+          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
+            <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+              <span class="text-xs font-bold text-stone-500 uppercase tracking-wider mr-1">Filter:</span>
+              <button type="button" class="btn-filter-status bg-[#164E2E] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="all">Semua</button>
+              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menunggu">Menunggu</button>
+              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Ditugaskan">Ditugaskan</button>
+              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menuju Lokasi">Menuju Lokasi</button>
+              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Tindakan">Tindakan</button>
+              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Selesai">Selesai</button>
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto">
+              <input
+                type="text"
+                id="admin-search-input"
+                placeholder="Cari pasien / nomor booking..."
+                class="w-full md:w-64 pl-4 pr-4 py-2 bg-stone-50 border border-stone-300 rounded-full text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+              />
+              <button type="button" id="btn-refresh-bookings" class="p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-full border border-stone-200" title="Segarkan Data">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bookings Table -->
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold uppercase tracking-wider text-[11px]">
+                    <th class="py-3.5 px-4">ID & Waktu</th>
+                    <th class="py-3.5 px-4">Pasien & Alamat</th>
+                    <th class="py-3.5 px-4">Layanan</th>
+                    <th class="py-3.5 px-4">Jadwal</th>
+                    <th class="py-3.5 px-4">Nakes</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="bookings-tbody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+            <div id="table-loading" class="py-10 text-center text-stone-400">Memuat data...</div>
+            <div id="table-empty" class="hidden py-10 text-center text-stone-500">Tidak ada reservasi yang cocok.</div>
+
+            <!-- Modern Pagination Toolbar -->
+            <div id="pagination-bar" class="p-4 bg-stone-50/80 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2 text-stone-600">
+                <span>Tampilkan:</span>
+                <select id="select-page-size" class="bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-semibold text-stone-800 outline-none focus:ring-2 focus:ring-[#22C55E]">
+                  <option value="10">10 baris</option>
+                  <option value="25">25 baris</option>
+                  <option value="50">50 baris</option>
+                </select>
+                <span id="pagination-info" class="text-stone-500 font-medium ml-2">Menampilkan 0 - 0 dari 0 data</span>
+              </div>
+
+              <div class="flex items-center gap-1.5" id="pagination-controls">
+                <button type="button" id="btn-prev-page" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 disabled:hover:bg-white text-stone-700 font-semibold transition-all">
+                  &larr; Sebelumnya
+                </button>
+                <div id="pagination-pages" class="flex items-center gap-1"></div>
+                <button type="button" id="btn-next-page" class="px-3 py-1.5 rounded-lg border border-stone-300 bg-white hover:bg-stone-100 disabled:opacity-40 disabled:hover:bg-white text-stone-700 font-semibold transition-all">
+                  Selanjutnya &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================================================== -->
+        <!-- TAB 2: PENGATURAN KONTEN, IDENTITAS & GAMBAR/LOGO        -->
+        <!-- ======================================================== -->
+        <div id="tab-settings" class="tab-pane hidden space-y-6">
+          <form id="form-settings" class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-10 space-y-8">
+            <div class="border-b border-stone-200 pb-4">
+              <h2 class="text-xl font-serif font-bold text-[#164E2E]">Pusat Pengaturan Identitas, Teks & Gambar</h2>
+              <p class="text-xs text-stone-500 mt-1">Ubah logo klinik, foto-foto tampilan depan, teks banner, dan PIN pengelola secara mandiri.</p>
+            </div>
+
+            <!-- Bagian 1: Logo & Identitas Klinik -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+                1. Logo & Identitas Brand
+              </h3>
+              
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Kolom 1: Logo & File Upload & Google Drive -->
+                <div class="sm:col-span-2 bg-stone-50/80 border border-stone-200/90 rounded-2xl p-4 space-y-3">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <label class="block text-xs font-bold text-stone-800">Logo Klinik</label>
+                      <p class="text-[11px] text-stone-500">Unggah berkas gambar langsung, atau tempel tautan Google Drive / URL gambar.</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-100/80 border border-emerald-300 font-semibold px-2 py-0.5 rounded-full">
+                      <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                      </svg>
+                      Dukung Google Drive & File Upload
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                    <div class="md:col-span-8 space-y-2">
+                      <div class="relative">
+                        <input
+                          type="text"
+                          id="set-logo-url"
+                          value={initialSettings.logoUrl || ''}
+                          placeholder="Tempel tautan Google Drive atau URL gambar (https://...)"
+                          class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none pr-10"
+                        />
+                        <div id="logo-spinner" class="hidden absolute right-3 top-3">
+                          <svg class="animate-spin h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                          </svg>
+                        </div>
+                      </div>
+
+                      <!-- Buttons: Upload file, Google Drive help, clear -->
+                      <div class="flex flex-wrap items-center gap-2">
+                        <input type="file" id="upload-logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="hidden" />
+                        <button
+                          type="button"
+                          id="btn-upload-logo"
+                          class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-[#164E2E] hover:bg-[#143d24] text-white px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer"
+                        >
+                          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                          </svg>
+                          <span>Pilih & Unggah File Logo</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          id="btn-gdrive-help"
+                          class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                        >
+                          <svg class="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+                          </svg>
+                          <span>Panduan Google Drive</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          id="btn-clear-logo"
+                          class="text-[11px] font-medium text-stone-500 hover:text-red-600 px-2 py-1 transition-colors"
+                          title="Hapus Logo & Gunakan Teks"
+                        >
+                          Kosongkan (Gunakan Teks Saja)
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Pratinjau Logo -->
+                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3 bg-white border border-stone-200 rounded-xl min-h-[72px]">
+                      <span class="text-[9px] uppercase tracking-wider text-stone-400 font-bold mb-1">Pratinjau Logo</span>
+                      <div id="box-logo-preview" class="flex items-center justify-center max-h-12 w-full">
+                        {
+                          initialSettings.logoUrl ? (
+                            <img id="img-logo-preview" src={initialSettings.logoUrl} alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" />
+                          ) : (
+                            <span id="text-logo-preview" class="text-xs font-serif font-bold text-[#164E2E] italic">
+                              {initialSettings.siteName}
+                            </span>
+                          )
+                        }
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Google Drive Help Banner (Togglable) -->
+                  <div id="gdrive-help-box" class="hidden bg-emerald-50/90 border border-emerald-200 rounded-xl p-3 text-[11px] text-stone-700 space-y-1.5 animate-fadeIn">
+                    <p class="font-bold text-[#164E2E] flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+                      Cara Menampilkan Gambar dari Google Drive:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-1 text-stone-600 pl-1 leading-relaxed">
+                      <li>Buka file gambar/logo di Google Drive Anda.</li>
+                      <li>Klik kanan &rarr; pilih <strong>Bagikan (Share)</strong>.</li>
+                      <li>Ubah Akses Umum menjadi <strong>"Siapa saja yang memiliki tautan" (Anyone with the link)</strong>.</li>
+                      <li>Salin link tautan (contoh: <code class="bg-emerald-100/80 px-1.5 py-0.5 rounded text-[10px] text-emerald-900 font-mono">https://drive.google.com/file/d/1AbC.../view?usp=sharing</code>).</li>
+                      <li>Tempelkan ke kolom URL di atas. Sistem kami secara otomatis mengonversinya menjadi tautan foto langsung yang jernih!</li>
+                    </ol>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Utama Klinik / Brand *</label>
+                  <input
+                    type="text"
+                    id="set-site-name"
+                    value={initialSettings.siteName}
+                    required
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-serif font-bold text-base focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Sub-judul / Spesialisasi Brand</label>
+                  <input
+                    type="text"
+                    id="set-site-subtitle"
+                    value={initialSettings.siteSubtitle || 'Integrated Healthcare'}
+                    placeholder="Integrated Healthcare"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Slogan / Tagline Singkat</label>
+                  <input
+                    type="text"
+                    id="set-tagline"
+                    value={initialSettings.tagline}
+                    required
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp Hotline Klinik *</label>
+                  <input
+                    type="text"
+                    id="set-hotline"
+                    value={initialSettings.hotline}
+                    required
+                    placeholder="081234567890"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-mono font-bold text-[#164E2E]"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Jam Pelayanan *</label>
+                  <input
+                    type="text"
+                    id="set-service-hours"
+                    value={initialSettings.serviceHours}
+                    required
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <!-- Pengaturan Lokasi & Google Maps Klinik -->
+                <div class="sm:col-span-2 space-y-4 pt-3 border-t border-stone-200/80">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h4 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                        </svg>
+                        Lokasi Klinik & Peta Google Maps
+                      </h4>
+                      <p class="text-[11px] text-stone-500">Tentukan alamat fisik klinik dan titik Google Maps yang tampil di footer halaman depan.</p>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+                    <div class="md:col-span-7 space-y-3">
+                      <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Alamat Lengkap Fisik Klinik *</label>
+                        <input
+                          type="text"
+                          id="set-clinic-address"
+                          value={initialSettings.clinicAddress || 'Jl. Mawar Medika No. 18, Jakarta Selatan'}
+                          required
+                          placeholder="Contoh: Jl. Mawar Medika No. 18, Jakarta Selatan"
+                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-medium"
+                        />
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">URL / Embed Google Maps</label>
+                        <input
+                          type="text"
+                          id="set-maps-url"
+                          value={initialSettings.googleMapsEmbedUrl || ''}
+                          placeholder="Tempel tautan Google Maps, kode iframe, atau biarkan kosong untuk auto-generate"
+                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-mono text-[11px]"
+                        />
+                        <p class="text-[10px] text-stone-500 mt-1">Kosongkan jika ingin sistem membuat peta otomatis dari Alamat Lengkap di atas.</p>
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-semibold text-stone-700 mb-1">Label Wilayah Jangkauan Layanan</label>
+                        <input
+                          type="text"
+                          id="set-coverage-area"
+                          value={initialSettings.coverageAreaText || 'Wilayah Jangkauan Home Care Jabodetabek'}
+                          placeholder="Contoh: Wilayah Jangkauan Home Care Jabodetabek"
+                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                        />
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-2 pt-1">
+                        <button
+                          type="button"
+                          id="btn-sync-maps"
+                          class="text-[11px] font-bold bg-[#164E2E] hover:bg-[#143d24] text-white px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                          </svg>
+                          <span>Sinkronkan Peta Sesuai Alamat</span>
+                        </button>
+                        <button
+                          type="button"
+                          id="btn-test-maps-link"
+                          class="text-[11px] font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+                        >
+                          <span>Uji Buka di Google Maps</span>
+                          <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Live Preview Peta -->
+                    <div class="md:col-span-5 flex flex-col">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-[10px] font-bold text-stone-600 uppercase tracking-wider">Pratinjau Live Google Maps</span>
+                        <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full">Akurat & Interaktif</span>
+                      </div>
+                      <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-stone-300 shadow-inner bg-stone-100">
+                        <iframe
+                          id="preview-maps-iframe"
+                          src={initialSettings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(initialSettings.clinicAddress || 'Jakarta Selatan')}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+                          width="100%"
+                          height="100%"
+                          style="border:0;"
+                          loading="lazy"
+                          class="w-full h-full"
+                          title="Pratinjau Google Maps"
+                        ></iframe>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 2: Gambar-Gambar Utama Halaman Depan -->
+            <div class="space-y-4 pt-4 border-t border-stone-200">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider">
+                    2. Pengaturan Gambar & Foto Tampilan Web
+                  </h3>
+                  <p class="text-[11px] text-stone-500">Mendukung unggah file langsung dari perangkat atau tautan Google Drive.</p>
+                </div>
+                <button
+                  type="button"
+                  id="btn-preset-images"
+                  class="text-[11px] font-bold text-[#164E2E] hover:text-[#22C55E] bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full transition-colors"
+                >
+                  Gunakan Foto Medis HD Standar
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-semibold text-stone-700">1. Foto Utama Hero Banner</label>
+                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                      <span>Unggah File</span>
+                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-hero" />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    id="set-img-hero"
+                    value={initialSettings.images?.heroImage || ''}
+                    placeholder="URL gambar atau tautan Google Drive"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-semibold text-stone-700">2. Foto Galeri Tentang Kami 1</label>
+                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                      <span>Unggah File</span>
+                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about1" />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    id="set-img-about1"
+                    value={initialSettings.images?.aboutImage1 || ''}
+                    placeholder="URL gambar atau tautan Google Drive"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-semibold text-stone-700">3. Foto Galeri Tentang Kami 2</label>
+                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                      <span>Unggah File</span>
+                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about2" />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    id="set-img-about2"
+                    value={initialSettings.images?.aboutImage2 || ''}
+                    placeholder="URL gambar atau tautan Google Drive"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-semibold text-stone-700">4. Foto Banner Misi Hijau (Nakes Oval)</label>
+                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                      <span>Unggah File</span>
+                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-mission" />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    id="set-img-mission"
+                    value={initialSettings.images?.missionImage || ''}
+                    placeholder="URL gambar atau tautan Google Drive"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div class="sm:col-span-2">
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="block text-xs font-semibold text-stone-700">5. Foto Samping Formulir Reservasi / Kontak</label>
+                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                      <span>Unggah File</span>
+                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-contact" />
+                    </label>
+                  </div>
+                  <input
+                    type="text"
+                    id="set-img-contact"
+                    value={initialSettings.images?.contactImage || ''}
+                    placeholder="URL gambar atau tautan Google Drive"
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 3: Teks Headline Hero -->
+            <div class="space-y-4 pt-4 border-t border-stone-200">
+              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+                3. Teks Banner Hero Utama
+              </h3>
+
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Badge Teks Kecil</label>
+                  <input
+                    type="text"
+                    id="set-hero-badge"
+                    value={initialSettings.hero.badge}
+                    required
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Judul Baris 1 (Contoh: Caring for You)</label>
+                    <input
+                      type="text"
+                      id="set-hero-prefix"
+                      value={initialSettings.hero.headlinePrefix || 'Caring for You'}
+                      required
+                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-serif italic focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Aksen Miring Hijau (Contoh: Family)</label>
+                    <input
+                      type="text"
+                      id="set-hero-accent"
+                      value={initialSettings.hero.headlineAccent || 'Family'}
+                      required
+                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-[#22C55E] font-serif italic font-bold focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Singkat Hero</label>
+                  <textarea
+                    id="set-hero-subheadline"
+                    rows="2"
+                    required
+                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  >{initialSettings.hero.subheadline}</textarea>
+                </div>
+
+                <!-- 3 Stats -->
+                <div>
+                  <label class="block text-xs font-bold text-stone-600 mb-2">3 Metrik Kepercayaan di Bawah Banner</label>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
+                      <input type="text" id="set-stat1-val" value={initialSettings.hero.stat1Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat1-lbl" value={initialSettings.hero.stat1Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    </div>
+                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
+                      <input type="text" id="set-stat2-val" value={initialSettings.hero.stat2Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat2-lbl" value={initialSettings.hero.stat2Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    </div>
+                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
+                      <input type="text" id="set-stat3-val" value={initialSettings.hero.stat3Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat3-lbl" value={initialSettings.hero.stat3Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bagian 4: Keamanan PIN -->
+            <div class="space-y-4 pt-4 border-t border-stone-200">
+              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+                4. Keamanan PIN Pengelola
+              </h3>
+              <div class="max-w-xs">
+                <label class="block text-xs font-semibold text-stone-700 mb-1">Ganti PIN Masuk (6 Digit Angka)</label>
+                <input
+                  type="password"
+                  id="set-admin-pin"
+                  maxlength="6"
+                  value={initialSettings.adminPin}
+                  required
+                  class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-center font-mono font-bold text-lg tracking-widest text-stone-900 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="pt-4 border-t border-stone-200 flex items-center justify-end">
+              <button
+                type="submit"
+                id="btn-save-settings"
+                class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-8 py-3 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase"
+              >
+                Simpan Seluruh Pengaturan & Gambar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: KELOLA PAKET LAYANAN                -->
+        <!-- ========================================== -->
+        <div id="tab-services" class="tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+            <div>
+              <h2 class="text-base font-serif font-bold text-[#164E2E]">Katalog Paket Layanan Medis</h2>
+              <p class="text-xs text-stone-500">Kelola foto tindakan, tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
+            </div>
+            <button
+              type="button"
+              id="btn-add-service"
+              class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Tambah Paket Baru
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="services-grid-container">
+            <!-- Services cards rendered dynamically -->
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- TAB 4: KELOLA TENAGA MEDIS (NAKES)         -->
+        <!-- ========================================== -->
+        <div id="tab-staff" class="tab-pane hidden space-y-6">
+          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+            <div>
+              <h2 class="text-base font-serif font-bold text-[#164E2E]">Daftar Tenaga Medis (Perawat / Terapis)</h2>
+              <p class="text-xs text-stone-500">Kelola data nakes ber-STR aktif dan status kesiapan kunjungan.</p>
+            </div>
+            <button
+              type="button"
+              id="btn-add-staff"
+              class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+              </svg>
+              Tambah Tenaga Medis
+            </button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold uppercase tracking-wider text-[11px]">
+                    <th class="py-3.5 px-4">ID</th>
+                    <th class="py-3.5 px-4">Nama & Gelar</th>
+                    <th class="py-3.5 px-4">Peran STR</th>
+                    <th class="py-3.5 px-4">Nomor WhatsApp</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-tbody" class="divide-y divide-stone-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL ACTION RESERVASI (MANAGE & TTV) -->
+  <div id="action-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif italic font-bold text-base">Kelola Disposisi & Rekam Tindakan</h3>
+          <p id="modal-sub-id" class="text-xs font-mono text-[#4ade80]">HC-000000-000</p>
+        </div>
+        <button type="button" id="btn-close-action" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-action" class="p-6 space-y-5">
+        <input type="hidden" id="action-booking-id" />
+
+        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-xs space-y-2">
+          <div class="flex justify-between">
+            <span class="text-stone-500">Nama Pasien:</span>
+            <span id="act-patient-name" class="font-bold text-stone-900">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">Layanan:</span>
+            <span id="act-service-name" class="font-semibold text-stone-800">-</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-stone-500">Alamat:</span>
+            <span id="act-patient-address" class="text-stone-700 text-right max-w-sm">-</span>
+          </div>
+          <div class="flex justify-between border-t border-stone-200 pt-2">
+            <span class="text-stone-500">Catatan Keluhan:</span>
+            <span id="act-medical-notes" class="text-stone-800 font-medium text-right max-w-sm">-</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+              Pilih Tenaga Medis (Nakes)
+            </label>
+            <select
+              id="action-staff-id"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#22C55E] outline-none"
+            >
+              <option value="">-- Belum Ditugaskan --</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+              Status Kunjungan
+            </label>
+            <select
+              id="action-status"
+              class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#22C55E] outline-none"
+            >
+              <option value="Menunggu">Menunggu Konfirmasi</option>
+              <option value="Ditugaskan">Ditugaskan</option>
+              <option value="Menuju Lokasi">Menuju Lokasi Pasien</option>
+              <option value="Tindakan">Sedang Pemeriksaan / Tindakan</option>
+              <option value="Selesai">Kunjungan Selesai</option>
+              <option value="Batal">Dibatalkan</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="border-t border-stone-200 pt-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-stone-800 uppercase tracking-wider">
+              Pemeriksaan Tanda Vital (TTV)
+            </span>
+            <span class="text-[11px] text-[#22C55E] font-semibold">Diisi oleh Nakes di lokasi</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Tensi Darah</label>
+              <input type="text" id="ttv-bp" placeholder="120/80 mmHg" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Nadi (x/mnt)</label>
+              <input type="number" id="ttv-hr" placeholder="78" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Suhu (°C)</label>
+              <input type="number" step="0.1" id="ttv-temp" placeholder="36.5" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-stone-500 font-semibold mb-1">SpO2 (%)</label>
+              <input type="number" id="ttv-spo2" placeholder="98" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            Catatan Tindakan Medis & Evaluasi Nakes
+          </label>
+          <textarea
+            id="action-clinical-notes"
+            rows="3"
+            placeholder="Catatan perkembangan klinis pasien..."
+            class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+          ></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between border-t border-stone-200">
+          <button
+            type="button"
+            id="btn-print-kuitansi"
+            class="text-xs font-semibold text-stone-700 hover:text-[#164E2E] px-4 py-2 rounded-full border border-stone-200 hover:bg-stone-50 transition-colors"
+          >
+            Cetak Kuitansi Digital
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-cancel-action" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">
+              Tutup
+            </button>
+            <button type="submit" id="btn-save-action" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">
+              Simpan Perubahan
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT PAKET LAYANAN DENGAN FOTO -->
+  <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="service-modal-title" class="font-serif italic font-bold text-base">Tambah Paket Layanan Medis</h3>
+        <button type="button" id="btn-close-service-modal" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-service" class="p-6 space-y-4">
+        <input type="hidden" id="service-edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Paket Layanan *</label>
+          <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto Paket Layanan</label>
+          <input type="url" id="srv-image" placeholder="https://images.unsplash.com/... (atau kosongkan)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Kategori *</label>
+            <input type="text" id="srv-category" required placeholder="Wound Care / Injeksi / Geriatri" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Tarif (Rp) *</label>
+            <input type="number" id="srv-price" required placeholder="150000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Estimasi Durasi Tindakan *</label>
+          <input type="text" id="srv-duration" required placeholder="45 - 60 Menit" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Singkat</label>
+          <textarea id="srv-desc" rows="2" placeholder="Jelaskan prosedur medis paket ini..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Fasilitas / Alat Steril (Koma)</label>
+          <input type="text" id="srv-items" placeholder="Kassa steril, NaCl, Plester anti-air" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="srv-active" checked class="w-4 h-4 text-[#22C55E] rounded" />
+          <label for="srv-active" class="text-xs font-semibold text-stone-700">Tampilkan di Halaman Pasien (Aktif)</label>
+        </div>
+        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-service" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
+          <button type="submit" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Paket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH / EDIT TENAGA MEDIS -->
+  <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="staff-modal-title" class="font-serif italic font-bold text-base">Tambah Tenaga Medis</h3>
+        <button type="button" id="btn-close-staff-modal" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-staff" class="p-6 space-y-4">
+        <input type="hidden" id="staff-edit-id" />
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap & Gelar *</label>
+          <input type="text" id="stf-name" required placeholder="Contoh: Ns. Rian Hidayat, S.Kep" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Peran & Keahlian STR *</label>
+          <input type="text" id="stf-role" required placeholder="Contoh: Perawat Medikal Bedah (Certified Wound Care)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp *</label>
+          <input type="text" id="stf-phone" required placeholder="081987654321" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none font-mono" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1">Status Kesiapan</label>
+          <select id="stf-status" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none">
+            <option value="Tersedia">Tersedia (Siap Ditugaskan)</option>
+            <option value="Sedang Bertugas">Sedang Bertugas</option>
+            <option value="Libur">Libur / Cuti</option>
+          </select>
+        </div>
+        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-staff" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
+          <button type="submit" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Nakes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRINTABLE RECEIPT TEMPLATE -->
+  <div id="print-area" class="hidden print:block fixed inset-0 bg-white p-8 z-50">
+    <div class="max-w-xl mx-auto border border-stone-300 p-8 space-y-6 text-stone-800 text-xs">
+      <div class="flex justify-between items-start border-b border-stone-300 pb-4">
+        <div>
+          <h1 class="text-xl font-serif font-bold text-stone-900" id="print-site-name">{initialSettings.siteName}</h1>
+          <p class="text-[11px] text-stone-500">{initialSettings.tagline}</p>
+          <p class="text-[10px] text-stone-400">Hotline: {initialSettings.hotline} | Jam: {initialSettings.serviceHours}</p>
+        </div>
+        <div class="text-right">
+          <span class="text-xs font-mono font-bold text-stone-900" id="print-booking-id">HC-XXXXX</span>
+          <p class="text-[10px] text-stone-500" id="print-date">-</p>
+        </div>
+      </div>
+
+      <div class="space-y-2">
+        <h3 class="font-bold text-stone-900 uppercase tracking-wider text-[11px]">Bukti Kunjungan & Tindakan Medis</h3>
+        <table class="w-full border-collapse">
+          <tr class="border-b border-stone-200">
+            <td class="py-1.5 text-stone-500 w-1/3">Nama Pasien</td>
+            <td class="py-1.5 font-bold" id="print-patient">-</td>
+          </tr>
+          <tr class="border-b border-stone-200">
+            <td class="py-1.5 text-stone-500">Tindakan / Layanan</td>
+            <td class="py-1.5 font-semibold" id="print-service">-</td>
+          </tr>
+          <tr class="border-b border-stone-200">
+            <td class="py-1.5 text-stone-500">Tenaga Medis (Nakes)</td>
+            <td class="py-1.5 font-semibold" id="print-staff">-</td>
+          </tr>
+          <tr class="border-b border-stone-200">
+            <td class="py-1.5 text-stone-500">Status Kunjungan</td>
+            <td class="py-1.5 font-semibold" id="print-status">-</td>
+          </tr>
+          <tr class="border-b border-stone-200">
+            <td class="py-1.5 text-stone-500">Tanda Vital (TTV)</td>
+            <td class="py-1.5 font-mono" id="print-ttv">-</td>
+          </tr>
+          <tr>
+            <td class="py-2 font-bold text-stone-900">Total Biaya</td>
+            <td class="py-2 font-extrabold text-sm text-[#164E2E]" id="print-price">Rp 0</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="pt-8 flex justify-between text-center text-[11px]">
+        <div>
+          <p class="text-stone-500">Keluarga Pasien</p>
+          <div class="h-12"></div>
+          <p class="font-semibold text-stone-800">( .................................... )</p>
+        </div>
+        <div>
+          <p class="text-stone-500">Tenaga Medis Bertugas</p>
+          <div class="h-12"></div>
+          <p class="font-semibold text-stone-800" id="print-sign-staff">( Nakes Bertugas )</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  let currentSettings: any = null;
+  let cachedBookings: any[] = [];
+  let cachedServices: any[] = [];
+  let cachedStaff: any[] = [];
+  let currentFilter = 'all';
+  let currentSearch = '';
+  let activeBookingData: any = null;
+
+  const authGate = document.getElementById('auth-gate');
+  const dashboardContent = document.getElementById('dashboard-content');
+  const formPin = document.getElementById('form-pin');
+  const inputPin = document.getElementById('input-pin') as HTMLInputElement | null;
+  const pinError = document.getElementById('pin-error');
+  const btnLogout = document.getElementById('btn-logout');
+
+  const getAuthToken = (): string => {
+    return sessionStorage.getItem('medicare_admin_token') || '';
+  };
+
+  const setAuthToken = (token: string) => {
+    sessionStorage.setItem('medicare_admin_token', token);
+  };
+
+  const clearAuthToken = () => {
+    sessionStorage.removeItem('medicare_admin_token');
+    sessionStorage.removeItem('medicare_admin_auth');
+  };
+
+  // Helper fetch terotentikasi ke server dengan penanganan 401 otomatis
+  const authFetch = async (url: string, options: RequestInit = {}): Promise<Response> => {
+    const token = getAuthToken();
+    const headers = new Headers(options.headers || {});
+    if (token) {
+      headers.set('Authorization', `Bearer ${token}`);
+    }
+    const response = await fetch(url, { ...options, headers });
+    if (response.status === 401) {
+      clearAuthToken();
+      checkAuth();
+      throw new Error('Sesi pengelola telah berakhir atau tidak sah. Harap masukkan PIN kembali.');
+    }
+    return response;
+  };
+
+  const loadSettings = async () => {
+    try {
+      const res = await authFetch('/api/settings');
+      const json = await res.json();
+      if (res.ok && json.success) currentSettings = json.data;
+    } catch (e) {
+      console.error('Failed to load settings:', e);
+    }
+  };
+
+  const checkAuth = async () => {
+    const token = getAuthToken();
+    if (token) {
+      authGate?.classList.add('hidden');
+      dashboardContent?.classList.remove('hidden');
+      btnLogout?.classList.remove('hidden');
+      await loadSettings();
+      loadBookings();
+      loadStaff();
+      loadServices();
+    } else {
+      authGate?.classList.remove('hidden');
+      dashboardContent?.classList.add('hidden');
+      btnLogout?.classList.add('hidden');
+    }
+  };
+
+  formPin?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pin = inputPin?.value.trim();
+    if (!pin) return;
+
+    const submitBtn = formPin.querySelector('button[type="submit"]') as HTMLButtonElement | null;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'MEMVERIFIKASI...';
+    }
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin }),
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        throw new Error(json.error || 'PIN yang Anda masukkan salah.');
+      }
+
+      setAuthToken(json.token);
+      pinError?.classList.add('hidden');
+      if (inputPin) inputPin.value = '';
+      checkAuth();
+    } catch (err: any) {
+      if (pinError) {
+        pinError.textContent = err.message || 'PIN yang Anda masukkan salah.';
+        pinError.classList.remove('hidden');
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'BUKA PANEL KENDALI';
+      }
+    }
+  });
+
+  btnLogout?.addEventListener('click', async () => {
+    try {
+      await authFetch('/api/auth/logout', { method: 'POST' });
+    } catch (e) {
+      // ignore
+    } finally {
+      clearAuthToken();
+      checkAuth();
+    }
+  });
+
+  // Tab Switching Logic
+  document.querySelectorAll('.nav-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.nav-tab').forEach((t) => {
+        t.classList.remove('bg-[#164E2E]', 'text-white', 'shadow-sm');
+        t.classList.add('text-stone-600', 'hover:bg-stone-100');
+      });
+      tab.classList.remove('text-stone-600', 'hover:bg-stone-100');
+      tab.classList.add('bg-[#164E2E]', 'text-white', 'shadow-sm');
+
+      const targetId = tab.getAttribute('data-target');
+      document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.add('hidden'));
+      if (targetId) document.getElementById(targetId)?.classList.remove('hidden');
+    });
+  });
+
+  // ==========================================
+  // TAB 1: BOOKINGS
+  // ==========================================
+  const loadBookings = async () => {
+    const tableLoading = document.getElementById('table-loading');
+    const tableEmpty = document.getElementById('table-empty');
+    if (tableLoading) tableLoading.classList.remove('hidden');
+    if (tableEmpty) tableEmpty.classList.add('hidden');
+
+    try {
+      const res = await authFetch('/api/bookings');
+      const json = await res.json();
+      if (res.ok && json.success) {
+        cachedBookings = json.data || [];
+        updateMetrics();
+        renderBookingsTable();
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      if (tableLoading) tableLoading.classList.add('hidden');
+    }
+  };
+
+  const updateMetrics = () => {
+    if (!cachedBookings) return;
+    (document.getElementById('metric-total') as HTMLElement).textContent = String(cachedBookings.length);
+    (document.getElementById('metric-waiting') as HTMLElement).textContent = String(cachedBookings.filter((b) => b.status === 'Menunggu').length);
+    (document.getElementById('metric-in-progress') as HTMLElement).textContent = String(cachedBookings.filter((b) => ['Ditugaskan', 'Menuju Lokasi', 'Tindakan'].includes(b.status)).length);
+    (document.getElementById('metric-completed') as HTMLElement).textContent = String(cachedBookings.filter((b) => b.status === 'Selesai').length);
+  };
+
+  let currentPage = 1;
+  let pageSize = 10;
+  let searchDebounceTimer: any = null;
+
+  const renderStatusBadge = (st: string) => {
+    switch (st) {
+      case 'Menunggu':
+        return '<span class="bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Menunggu</span>';
+      case 'Ditugaskan':
+        return '<span class="bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Ditugaskan</span>';
+      case 'Menuju Lokasi':
+        return '<span class="bg-indigo-100 text-indigo-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Menuju Lokasi</span>';
+      case 'Tindakan':
+        return '<span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Tindakan</span>';
+      case 'Selesai':
+        return '<span class="bg-[#22C55E]/20 text-[#164E2E] font-bold px-2 py-0.5 rounded-full text-[11px]">Selesai</span>';
+      default:
+        return `<span class="bg-stone-100 text-stone-800 font-bold px-2 py-0.5 rounded-full text-[11px]">${st}</span>`;
+    }
+  };
+
+  const renderBookingsTable = () => {
+    const tbody = document.getElementById('bookings-tbody');
+    const tableEmpty = document.getElementById('table-empty');
+    const paginationBar = document.getElementById('pagination-bar');
+    const paginationInfo = document.getElementById('pagination-info');
+    const paginationPages = document.getElementById('pagination-pages');
+    const btnPrev = document.getElementById('btn-prev-page') as HTMLButtonElement | null;
+    const btnNext = document.getElementById('btn-next-page') as HTMLButtonElement | null;
+    if (!tbody) return;
+
+    let list = [...cachedBookings];
+    if (currentFilter !== 'all') list = list.filter((b) => b.status === currentFilter);
+    if (currentSearch) {
+      const q = currentSearch.toLowerCase();
+      list = list.filter(
+        (b) =>
+          b.id.toLowerCase().includes(q) ||
+          b.patientName.toLowerCase().includes(q) ||
+          b.patientPhone.includes(q) ||
+          b.serviceName.toLowerCase().includes(q) ||
+          (b.assignedStaffName && b.assignedStaffName.toLowerCase().includes(q))
+      );
+    }
+
+    if (list.length === 0) {
+      tbody.innerHTML = '';
+      tableEmpty?.classList.remove('hidden');
+      if (paginationBar) paginationBar.classList.add('hidden');
+      return;
+    }
+
+    tableEmpty?.classList.add('hidden');
+    if (paginationBar) paginationBar.classList.remove('hidden');
+
+    const totalPages = Math.ceil(list.length / pageSize) || 1;
+    if (currentPage > totalPages) currentPage = totalPages;
+    if (currentPage < 1) currentPage = 1;
+
+    const startIdx = (currentPage - 1) * pageSize;
+    const endIdx = Math.min(startIdx + pageSize, list.length);
+    const pagedList = list.slice(startIdx, endIdx);
+
+    if (paginationInfo) {
+      paginationInfo.textContent = `Menampilkan ${startIdx + 1} - ${endIdx} dari ${list.length} data`;
+    }
+
+    if (btnPrev) btnPrev.disabled = currentPage === 1;
+    if (btnNext) btnNext.disabled = currentPage >= totalPages;
+
+    if (paginationPages) {
+      let pageHtml = '';
+      for (let p = 1; p <= totalPages; p++) {
+        if (p === 1 || p === totalPages || (p >= currentPage - 1 && p <= currentPage + 1)) {
+          pageHtml += `
+            <button
+              type="button"
+              class="btn-page-num w-7 h-7 rounded-lg text-xs font-bold transition-all ${p === currentPage ? 'bg-[#164E2E] text-white shadow-sm' : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200'}"
+              data-page="${p}"
+            >
+              ${p}
+            </button>
+          `;
+        } else if (p === currentPage - 2 || p === currentPage + 2) {
+          pageHtml += `<span class="px-1 text-stone-400">...</span>`;
+        }
+      }
+      paginationPages.innerHTML = pageHtml;
+      paginationPages.querySelectorAll('.btn-page-num').forEach((b) => {
+        b.addEventListener('click', () => {
+          const page = Number(b.getAttribute('data-page'));
+          if (page && page !== currentPage) {
+            currentPage = page;
+            renderBookingsTable();
+          }
+        });
+      });
+    }
+
+    tbody.innerHTML = pagedList
+      .map(
+        (b) => `
+        <tr class="hover:bg-stone-50 transition-colors">
+          <td class="py-3 px-4 align-top font-mono">
+            <span class="font-bold text-stone-900 block">${b.id}</span>
+            <span class="text-[10px] text-stone-400 block">${b.createdAt}</span>
+          </td>
+          <td class="py-3 px-4 align-top max-w-xs">
+            <span class="font-bold text-stone-900 block">${b.patientName} (${b.patientAge || '-'} th)</span>
+            <a href="https://wa.me/${b.patientPhone.replace(/[^0-9]/g, '')}" target="_blank" class="text-[#22C55E] hover:underline font-mono text-[11px]">${b.patientPhone}</a>
+            <span class="text-stone-500 text-[11px] block mt-0.5">${b.patientAddress}</span>
+          </td>
+          <td class="py-3 px-4 align-top">
+            <span class="font-bold text-stone-800 block">${b.serviceName}</span>
+            <span class="text-[#164E2E] font-extrabold text-[11px] block">Rp ${Number(b.servicePrice).toLocaleString('id-ID')}</span>
+          </td>
+          <td class="py-3 px-4 align-top">
+            <span class="font-bold text-stone-800 block">${b.bookingDate}</span>
+            <span class="text-stone-500 text-[11px] block">${b.bookingTime}</span>
+          </td>
+          <td class="py-3 px-4 align-top">
+            <span class="font-bold ${b.assignedStaffName ? 'text-[#164E2E]' : 'text-stone-400'} block">
+              ${b.assignedStaffName || 'Belum ditugaskan'}
+            </span>
+          </td>
+          <td class="py-3 px-4 align-top">${renderStatusBadge(b.status)}</td>
+          <td class="py-3 px-4 align-top text-right">
+            <button
+              type="button"
+              class="btn-manage-booking bg-[#164E2E] hover:bg-[#143d24] text-white font-bold px-3 py-1.5 rounded-full text-xs shadow-sm"
+              data-id="${b.id}"
+            >
+              Kelola
+            </button>
+          </td>
+        </tr>
+      `
+      )
+      .join('');
+
+    tbody.querySelectorAll('.btn-manage-booking').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (id) openActionModal(id);
+      });
+    });
+  };
+
+  const openActionModal = (id: string) => {
+    const b = cachedBookings.find((item) => item.id === id);
+    if (!b) return;
+    activeBookingData = b;
+
+    (document.getElementById('modal-sub-id') as HTMLElement).textContent = b.id;
+    (document.getElementById('action-booking-id') as HTMLInputElement).value = b.id;
+    (document.getElementById('act-patient-name') as HTMLElement).textContent = `${b.patientName} (${b.patientAge || '-'} th) - WA: ${b.patientPhone}`;
+    (document.getElementById('act-service-name') as HTMLElement).textContent = `${b.serviceName} - Rp ${Number(b.servicePrice).toLocaleString('id-ID')}`;
+    (document.getElementById('act-patient-address') as HTMLElement).textContent = `${b.patientAddress} (Patokan: ${b.landmark || '-'})`;
+    (document.getElementById('act-medical-notes') as HTMLElement).textContent = `Keluhan: ${b.medicalNotes || '-'} | Alergi: ${b.allergies || 'Tidak ada'}`;
+
+    const selStaff = document.getElementById('action-staff-id') as HTMLSelectElement;
+    if (selStaff) {
+      selStaff.innerHTML = `<option value="">-- Belum Ditugaskan --</option>` +
+        cachedStaff.map((s) => `<option value="${s.id}" ${b.assignedStaffId === s.id ? 'selected' : ''}>${s.name} (${s.role})</option>`).join('');
+    }
+
+    (document.getElementById('action-status') as HTMLSelectElement).value = b.status;
+    (document.getElementById('ttv-bp') as HTMLInputElement).value = b.vitalSigns?.bloodPressure || '';
+    (document.getElementById('ttv-hr') as HTMLInputElement).value = b.vitalSigns?.heartRate ? String(b.vitalSigns.heartRate) : '';
+    (document.getElementById('ttv-temp') as HTMLInputElement).value = b.vitalSigns?.temperature ? String(b.vitalSigns.temperature) : '';
+    (document.getElementById('ttv-spo2') as HTMLInputElement).value = b.vitalSigns?.spO2 ? String(b.vitalSigns.spO2) : '';
+    (document.getElementById('action-clinical-notes') as HTMLTextAreaElement).value = b.clinicalNotes || '';
+
+    document.getElementById('action-modal')?.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+  };
+
+  const closeActionModal = () => {
+    document.getElementById('action-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  };
+  document.getElementById('btn-close-action')?.addEventListener('click', closeActionModal);
+  document.getElementById('btn-cancel-action')?.addEventListener('click', closeActionModal);
+
+  document.getElementById('form-action')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const id = (document.getElementById('action-booking-id') as HTMLInputElement)?.value;
+    if (!id) return;
+
+    try {
+      const payload = {
+        assignedStaffId: (document.getElementById('action-staff-id') as HTMLSelectElement).value || null,
+        status: (document.getElementById('action-status') as HTMLSelectElement).value,
+        vitalSigns: {
+          bloodPressure: (document.getElementById('ttv-bp') as HTMLInputElement).value.trim(),
+          heartRate: Number((document.getElementById('ttv-hr') as HTMLInputElement).value) || 0,
+          temperature: Number((document.getElementById('ttv-temp') as HTMLInputElement).value) || 0,
+          spO2: Number((document.getElementById('ttv-spo2') as HTMLInputElement).value) || 0,
+        },
+        clinicalNotes: (document.getElementById('action-clinical-notes') as HTMLTextAreaElement).value.trim(),
+      };
+
+      const res = await authFetch(`/api/bookings/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan.');
+
+      const idx = cachedBookings.findIndex((item) => item.id === id);
+      if (idx !== -1) cachedBookings[idx] = json.data;
+      activeBookingData = json.data;
+
+      updateMetrics();
+      renderBookingsTable();
+      closeActionModal();
+    } catch (err: any) {
+      alert(err.message || 'Terjadi kesalahan.');
+    }
+  });
+
+  document.getElementById('btn-print-kuitansi')?.addEventListener('click', () => {
+    if (!activeBookingData) return;
+    const p = activeBookingData;
+    (document.getElementById('print-booking-id') as HTMLElement).textContent = p.id;
+    (document.getElementById('print-date') as HTMLElement).textContent = `Tanggal: ${p.bookingDate} (${p.bookingTime})`;
+    (document.getElementById('print-patient') as HTMLElement).textContent = `${p.patientName} (${p.patientAge || '-'} th) - ${p.patientAddress}`;
+    (document.getElementById('print-service') as HTMLElement).textContent = p.serviceName;
+    (document.getElementById('print-staff') as HTMLElement).textContent = p.assignedStaffName || 'Tenaga Medis Ditugaskan';
+    (document.getElementById('print-status') as HTMLElement).textContent = p.status;
+    (document.getElementById('print-ttv') as HTMLElement).textContent = p.vitalSigns
+      ? `TD: ${p.vitalSigns.bloodPressure || '-'} | Nadi: ${p.vitalSigns.heartRate || '-'}x/m | Suhu: ${p.vitalSigns.temperature || '-'}°C | SpO2: ${p.vitalSigns.spO2 || '-'}%`
+      : 'Belum diperiksa';
+    (document.getElementById('print-price') as HTMLElement).textContent = 'Rp ' + Number(p.servicePrice).toLocaleString('id-ID');
+    (document.getElementById('print-sign-staff') as HTMLElement).textContent = p.assignedStaffName ? `( ${p.assignedStaffName} )` : '( Tenaga Medis )';
+    window.print();
+  });
+
+  document.querySelectorAll('.btn-filter-status').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.btn-filter-status').forEach((b) => b.classList.replace('bg-[#164E2E]', 'bg-stone-100'));
+      document.querySelectorAll('.btn-filter-status').forEach((b) => b.classList.replace('text-white', 'text-stone-700'));
+      btn.classList.replace('bg-stone-100', 'bg-[#164E2E]');
+      btn.classList.replace('text-stone-700', 'text-white');
+      currentFilter = btn.getAttribute('data-status') || 'all';
+      currentPage = 1;
+      renderBookingsTable();
+    });
+  });
+
+  // Debounced Search (250ms jeda untuk mencegah lag pengetikan keyboard)
+  document.getElementById('admin-search-input')?.addEventListener('input', (e) => {
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      currentSearch = (e.target as HTMLInputElement).value.trim();
+      currentPage = 1;
+      renderBookingsTable();
+    }, 250);
+  });
+
+  // Pagination Toolbar Listeners
+  document.getElementById('btn-prev-page')?.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderBookingsTable();
+    }
+  });
+
+  document.getElementById('btn-next-page')?.addEventListener('click', () => {
+    currentPage++;
+    renderBookingsTable();
+  });
+
+  document.getElementById('select-page-size')?.addEventListener('change', (e) => {
+    pageSize = Number((e.target as HTMLSelectElement).value) || 10;
+    currentPage = 1;
+    renderBookingsTable();
+  });
+
+  document.getElementById('btn-refresh-bookings')?.addEventListener('click', loadBookings);
+
+  // ==========================================
+  // TAB 2: PENGATURAN KONTEN & GAMBAR
+  // ==========================================
+
+  // Smart Google Drive Direct-Link Formatter
+  const convertGoogleDriveUrl = (rawUrl: string): string => {
+    if (!rawUrl) return '';
+    const trimmed = rawUrl.trim();
+    // Format 1: drive.google.com/file/d/FILE_ID/view...
+    let match = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    }
+    // Format 2: drive.google.com/open?id=FILE_ID or drive.google.com/uc?id=FILE_ID
+    match = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+    if (match && match[1]) {
+      return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    }
+    return trimmed;
+  };
+
+  // Update Live Logo Preview
+  const updateLogoPreview = (url: string) => {
+    const box = document.getElementById('box-logo-preview');
+    if (!box) return;
+    const siteName = (document.getElementById('set-site-name') as HTMLInputElement)?.value || 'Alliance';
+    if (url) {
+      box.innerHTML = `<img id="img-logo-preview" src="${url}" alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" onerror="this.onerror=null; this.src=''; this.alt='Gagal memuat gambar';" />`;
+    } else {
+      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-serif font-bold text-[#164E2E] italic">${siteName}</span>`;
+    }
+  };
+
+  const logoInput = document.getElementById('set-logo-url') as HTMLInputElement | null;
+  const logoSpinner = document.getElementById('logo-spinner');
+  const uploadLogoFile = document.getElementById('upload-logo-file') as HTMLInputElement | null;
+
+  // Auto convert Google Drive link on input
+  logoInput?.addEventListener('input', () => {
+    const converted = convertGoogleDriveUrl(logoInput.value);
+    if (converted !== logoInput.value) {
+      logoInput.value = converted;
+    }
+    updateLogoPreview(logoInput.value);
+  });
+
+  logoInput?.addEventListener('blur', () => {
+    const converted = convertGoogleDriveUrl(logoInput.value);
+    if (converted !== logoInput.value) {
+      logoInput.value = converted;
+    }
+    updateLogoPreview(logoInput.value);
+  });
+
+  // Toggle Google Drive Help
+  document.getElementById('btn-gdrive-help')?.addEventListener('click', () => {
+    document.getElementById('gdrive-help-box')?.classList.toggle('hidden');
+  });
+
+  // Clear Logo
+  document.getElementById('btn-clear-logo')?.addEventListener('click', () => {
+    if (logoInput) {
+      logoInput.value = '';
+      updateLogoPreview('');
+    }
+  });
+
+  // Trigger Logo File Upload
+  document.getElementById('btn-upload-logo')?.addEventListener('click', () => {
+    uploadLogoFile?.click();
+  });
+
+  // Upload Logo File to /api/upload
+  uploadLogoFile?.addEventListener('change', async () => {
+    const file = uploadLogoFile.files?.[0];
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      alert('Ukuran berkas melebihi 5MB. Harap gunakan gambar yang lebih kecil.');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('file', file);
+
+    if (logoSpinner) logoSpinner.classList.remove('hidden');
+
+    try {
+      const res = await authFetch('/api/upload', {
+        method: 'POST',
+        body: formData,
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Gagal mengunggah berkas.');
+
+      if (logoInput) {
+        logoInput.value = json.url;
+        updateLogoPreview(json.url);
+      }
+      alert('File logo berhasil diunggah! Jangan lupa klik "Simpan Seluruh Pengaturan" untuk menyimpan ke web.');
+    } catch (err: any) {
+      alert(err.message || 'Gagal mengunggah berkas logo.');
+    } finally {
+      if (logoSpinner) logoSpinner.classList.add('hidden');
+      uploadLogoFile.value = '';
+    }
+  });
+
+  // Auto Convert Google Drive Links on Web Gallery Inputs
+  ['set-img-hero', 'set-img-about1', 'set-img-about2', 'set-img-mission', 'set-img-contact', 'srv-image'].forEach((id) => {
+    const inp = document.getElementById(id) as HTMLInputElement | null;
+    inp?.addEventListener('input', () => {
+      const conv = convertGoogleDriveUrl(inp.value);
+      if (conv !== inp.value) inp.value = conv;
+    });
+    inp?.addEventListener('blur', () => {
+      const conv = convertGoogleDriveUrl(inp.value);
+      if (conv !== inp.value) inp.value = conv;
+    });
+  });
+
+  // Generic File Upload Handler for Web Gallery Photos
+  document.querySelectorAll('.file-uploader-trigger').forEach((trigger) => {
+    trigger.addEventListener('change', async (e) => {
+      const targetInput = e.target as HTMLInputElement;
+      const file = targetInput.files?.[0];
+      const targetId = targetInput.getAttribute('data-target');
+      if (!file || !targetId) return;
+
+      if (file.size > 8 * 1024 * 1024) {
+        alert('Ukuran berkas melebihi 8MB. Harap gunakan gambar yang lebih kecil.');
+        return;
+      }
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const res = await authFetch('/api/upload', {
+          method: 'POST',
+          body: formData,
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) throw new Error(json.error || 'Gagal mengunggah gambar.');
+
+        const destInp = document.getElementById(targetId) as HTMLInputElement | null;
+        if (destInp) {
+          destInp.value = json.url;
+          alert(`Gambar berhasil diunggah! Kolom ${targetId} telah diperbarui.`);
+        }
+      } catch (err: any) {
+        alert(err.message || 'Gagal mengunggah gambar.');
+      } finally {
+        targetInput.value = '';
+      }
+    });
+  });
+
+  // ==========================================
+  // GOOGLE MAPS PREVIEW & SYNC HANDLERS
+  // ==========================================
+  const mapsIframe = document.getElementById('preview-maps-iframe') as HTMLIFrameElement | null;
+  const clinicAddressInput = document.getElementById('set-clinic-address') as HTMLInputElement | null;
+  const mapsUrlInput = document.getElementById('set-maps-url') as HTMLInputElement | null;
+
+  const updateMapsPreview = () => {
+    if (!mapsIframe) return;
+    let url = mapsUrlInput?.value.trim() || '';
+
+    // Jika pengguna menempelkan kode embed iframe lengkap (<iframe src="...">)
+    if (url.includes('<iframe') && url.includes('src="')) {
+      const match = url.match(/src=["']([^"']+)["']/);
+      if (match && match[1]) {
+        url = match[1];
+        if (mapsUrlInput) mapsUrlInput.value = url;
+      }
+    }
+
+    if (!url) {
+      const addr = clinicAddressInput?.value.trim() || 'Jakarta Selatan';
+      url = `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    }
+
+    mapsIframe.src = url;
+  };
+
+  document.getElementById('btn-sync-maps')?.addEventListener('click', () => {
+    const addr = clinicAddressInput?.value.trim();
+    if (!addr) {
+      alert('Mohon isi alamat lengkap fisik klinik terlebih dahulu.');
+      clinicAddressInput?.focus();
+      return;
+    }
+    const autoEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(addr)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+    if (mapsUrlInput) mapsUrlInput.value = autoEmbed;
+    if (mapsIframe) mapsIframe.src = autoEmbed;
+  });
+
+  document.getElementById('btn-test-maps-link')?.addEventListener('click', () => {
+    const addr = clinicAddressInput?.value.trim() || 'Jakarta Selatan';
+    const testUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr)}`;
+    window.open(testUrl, '_blank');
+  });
+
+  clinicAddressInput?.addEventListener('blur', () => {
+    if (!mapsUrlInput?.value.trim()) {
+      updateMapsPreview();
+    }
+  });
+
+  mapsUrlInput?.addEventListener('change', updateMapsPreview);
+
+  document.getElementById('btn-preset-images')?.addEventListener('click', () => {
+    (document.getElementById('set-img-hero') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80';
+    (document.getElementById('set-img-about1') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80';
+    (document.getElementById('set-img-about2') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80';
+    (document.getElementById('set-img-mission') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80';
+    (document.getElementById('set-img-contact') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80';
+    alert('Preset gambar standar HD terpasang di formulir. Klik tombol "Simpan Seluruh Pengaturan" untuk menerapkan.');
+  });
+
+  document.getElementById('form-settings')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('btn-save-settings') as HTMLButtonElement | null;
+    if (btn) btn.disabled = true;
+
+    try {
+      const clinicAddress = clinicAddressInput?.value.trim() || '';
+      let customMaps = mapsUrlInput?.value.trim() || '';
+
+      if (customMaps.includes('<iframe') && customMaps.includes('src="')) {
+        const match = customMaps.match(/src=["']([^"']+)["']/);
+        if (match && match[1]) customMaps = match[1];
+      }
+
+      const finalEmbedUrl = customMaps || `https://maps.google.com/maps?q=${encodeURIComponent(clinicAddress || 'Jakarta Selatan')}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+      const directMapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress || 'Jakarta Selatan')}`;
+      const coverageArea = (document.getElementById('set-coverage-area') as HTMLInputElement)?.value.trim() || 'Wilayah Jangkauan Home Care Jabodetabek';
+
+      const payload = {
+        logoUrl: (document.getElementById('set-logo-url') as HTMLInputElement).value.trim(),
+        siteName: (document.getElementById('set-site-name') as HTMLInputElement).value.trim(),
+        siteSubtitle: (document.getElementById('set-site-subtitle') as HTMLInputElement).value.trim(),
+        tagline: (document.getElementById('set-tagline') as HTMLInputElement).value.trim(),
+        hotline: (document.getElementById('set-hotline') as HTMLInputElement).value.trim(),
+        serviceHours: (document.getElementById('set-service-hours') as HTMLInputElement).value.trim(),
+        clinicAddress: clinicAddress,
+        googleMapsEmbedUrl: finalEmbedUrl,
+        googleMapsLink: directMapsLink,
+        coverageAreaText: coverageArea,
+        adminPin: (document.getElementById('set-admin-pin') as HTMLInputElement).value.trim(),
+        hero: {
+          badge: (document.getElementById('set-hero-badge') as HTMLInputElement).value.trim(),
+          headlinePrefix: (document.getElementById('set-hero-prefix') as HTMLInputElement).value.trim(),
+          headlineAccent: (document.getElementById('set-hero-accent') as HTMLInputElement).value.trim(),
+          headline: `${(document.getElementById('set-hero-prefix') as HTMLInputElement).value.trim()} ${(document.getElementById('set-hero-accent') as HTMLInputElement).value.trim()}`,
+          subheadline: (document.getElementById('set-hero-subheadline') as HTMLTextAreaElement).value.trim(),
+          stat1Value: (document.getElementById('set-stat1-val') as HTMLInputElement).value.trim(),
+          stat1Label: (document.getElementById('set-stat1-lbl') as HTMLInputElement).value.trim(),
+          stat2Value: (document.getElementById('set-stat2-val') as HTMLInputElement).value.trim(),
+          stat2Label: (document.getElementById('set-stat2-lbl') as HTMLInputElement).value.trim(),
+          stat3Value: (document.getElementById('set-stat3-val') as HTMLInputElement).value.trim(),
+          stat3Label: (document.getElementById('set-stat3-lbl') as HTMLInputElement).value.trim(),
+        },
+        images: {
+          heroImage: (document.getElementById('set-img-hero') as HTMLInputElement).value.trim(),
+          aboutImage1: (document.getElementById('set-img-about1') as HTMLInputElement).value.trim(),
+          aboutImage2: (document.getElementById('set-img-about2') as HTMLInputElement).value.trim(),
+          missionImage: (document.getElementById('set-img-mission') as HTMLInputElement).value.trim(),
+          contactImage: (document.getElementById('set-img-contact') as HTMLInputElement).value.trim(),
+        },
+      };
+
+      const res = await authFetch('/api/settings', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan pengaturan.');
+
+      currentSettings = json.data;
+      alert('Pengaturan konten, alamat klinik & peta Google Maps berhasil disimpan! Perubahan langsung aktif di web publik.');
+    } catch (err: any) {
+      alert(err.message || 'Gagal menyimpan.');
+    } finally {
+      if (btn) btn.disabled = false;
+    }
+  });
+
+  // ==========================================
+  // TAB 3: KELOLA PAKET LAYANAN
+  // ==========================================
+  const loadServices = async () => {
+    try {
+      const res = await authFetch('/api/services?all=true');
+      const json = await res.json();
+      if (res.ok && json.success) {
+        cachedServices = json.data || [];
+        renderServicesGrid();
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const renderServicesGrid = () => {
+    const container = document.getElementById('services-grid-container');
+    if (!container) return;
+
+    container.innerHTML = cachedServices
+      .map(
+        (s) => `
+        <div class="bg-white rounded-3xl border ${s.isActive ? 'border-stone-200' : 'border-stone-200 opacity-60 bg-stone-50'} overflow-hidden shadow-sm flex flex-col justify-between">
+          <div>
+            ${s.imageUrl ? `
+              <div class="h-36 w-full overflow-hidden bg-stone-100">
+                <img src="${s.imageUrl}" alt="${s.name}" class="w-full h-full object-cover" />
+              </div>
+            ` : ''}
+            <div class="p-5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-700 px-2 py-0.5 rounded">${s.category}</span>
+                <span class="text-[10px] font-bold ${s.isActive ? 'text-[#164E2E] bg-emerald-100' : 'text-stone-500 bg-stone-200'} px-2 py-0.5 rounded-full">
+                  ${s.isActive ? 'Aktif' : 'Nonaktif'}
+                </span>
+              </div>
+              <h3 class="font-serif font-bold text-stone-900 text-base">${s.name}</h3>
+              <p class="text-[#164E2E] font-extrabold text-base">Rp ${Number(s.price).toLocaleString('id-ID')}</p>
+              <p class="text-xs text-stone-500">${s.duration}</p>
+              <p class="text-xs text-stone-600 line-clamp-2">${s.description || '-'}</p>
+            </div>
+          </div>
+          <div class="p-5 pt-0 border-t border-stone-100 mt-2 flex items-center justify-end gap-2">
+            <button type="button" class="btn-edit-service text-xs font-semibold text-[#164E2E] hover:text-emerald-700 px-3 py-1.5 rounded-full border border-stone-200 hover:bg-stone-50" data-id="${s.id}">Edit</button>
+            <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-full border border-rose-200 hover:bg-rose-50" data-id="${s.id}">Hapus</button>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    container.querySelectorAll('.btn-edit-service').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (id) openServiceModal(id);
+      });
+    });
+
+    container.querySelectorAll('.btn-delete-service').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (!id) return;
+        if (!confirm('Hapus paket layanan ini?')) return;
+        const res = await authFetch(`/api/services/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          cachedServices = cachedServices.filter((s) => s.id !== id);
+          renderServicesGrid();
+        }
+      });
+    });
+  };
+
+  const openServiceModal = (id?: string) => {
+    const modal = document.getElementById('service-modal');
+    const title = document.getElementById('service-modal-title');
+    const editId = document.getElementById('service-edit-id') as HTMLInputElement;
+
+    if (id) {
+      const s = cachedServices.find((item) => item.id === id);
+      if (!s) return;
+      if (title) title.textContent = 'Edit Paket Layanan';
+      editId.value = s.id;
+      (document.getElementById('srv-name') as HTMLInputElement).value = s.name;
+      (document.getElementById('srv-image') as HTMLInputElement).value = s.imageUrl || '';
+      (document.getElementById('srv-category') as HTMLInputElement).value = s.category;
+      (document.getElementById('srv-price') as HTMLInputElement).value = String(s.price);
+      (document.getElementById('srv-duration') as HTMLInputElement).value = s.duration;
+      (document.getElementById('srv-desc') as HTMLTextAreaElement).value = s.description;
+      (document.getElementById('srv-items') as HTMLInputElement).value = (s.includedItems || []).join(', ');
+      (document.getElementById('srv-active') as HTMLInputElement).checked = s.isActive !== false;
+    } else {
+      if (title) title.textContent = 'Tambah Paket Layanan Baru';
+      editId.value = '';
+      (document.getElementById('form-service') as HTMLFormElement).reset();
+    }
+    modal?.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+  };
+
+  document.getElementById('btn-add-service')?.addEventListener('click', () => openServiceModal());
+  document.getElementById('btn-close-service-modal')?.addEventListener('click', () => {
+    document.getElementById('service-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  });
+  document.getElementById('btn-cancel-service')?.addEventListener('click', () => {
+    document.getElementById('service-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  });
+
+  document.getElementById('form-service')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const editId = (document.getElementById('service-edit-id') as HTMLInputElement).value;
+    const payload = {
+      name: (document.getElementById('srv-name') as HTMLInputElement).value.trim(),
+      imageUrl: (document.getElementById('srv-image') as HTMLInputElement).value.trim(),
+      category: (document.getElementById('srv-category') as HTMLInputElement).value.trim(),
+      price: Number((document.getElementById('srv-price') as HTMLInputElement).value) || 0,
+      duration: (document.getElementById('srv-duration') as HTMLInputElement).value.trim(),
+      description: (document.getElementById('srv-desc') as HTMLTextAreaElement).value.trim(),
+      includedItems: (document.getElementById('srv-items') as HTMLInputElement).value.split(',').map((s) => s.trim()).filter(Boolean),
+      isActive: (document.getElementById('srv-active') as HTMLInputElement).checked,
+    };
+
+    try {
+      const url = editId ? `/api/services/${editId}` : '/api/services';
+      const method = editId ? 'PATCH' : 'POST';
+      const res = await authFetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan.');
+
+      document.getElementById('service-modal')?.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      await loadServices();
+    } catch (err: any) {
+      alert(err.message || 'Gagal menyimpan.');
+    }
+  });
+
+  // ==========================================
+  // TAB 4: KELOLA TENAGA MEDIS (NAKES)
+  // ==========================================
+  const loadStaff = async () => {
+    try {
+      const res = await authFetch('/api/staff');
+      const json = await res.json();
+      if (res.ok && json.success) {
+        cachedStaff = json.data || [];
+        renderStaffTable();
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const renderStaffTable = () => {
+    const tbody = document.getElementById('staff-tbody');
+    if (!tbody) return;
+
+    tbody.innerHTML = cachedStaff
+      .map(
+        (st) => `
+        <tr class="hover:bg-stone-50 transition-colors">
+          <td class="py-3 px-4 font-mono font-bold text-stone-800">${st.id}</td>
+          <td class="py-3 px-4 font-bold text-stone-900">${st.name}</td>
+          <td class="py-3 px-4 text-stone-600">${st.role}</td>
+          <td class="py-3 px-4 font-mono text-[#22C55E]">${st.phone}</td>
+          <td class="py-3 px-4">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.status === 'Tersedia' ? 'bg-emerald-100 text-[#164E2E]' : st.status === 'Sedang Bertugas' ? 'bg-blue-100 text-blue-800' : 'bg-stone-200 text-stone-700'}">
+              ${st.status}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-right">
+            <button type="button" class="btn-edit-staff text-xs font-semibold text-[#164E2E] hover:text-emerald-700 mr-2" data-id="${st.id}">Edit</button>
+            <button type="button" class="btn-delete-staff text-xs font-semibold text-rose-600 hover:text-rose-700" data-id="${st.id}">Hapus</button>
+          </td>
+        </tr>
+      `
+      )
+      .join('');
+
+    tbody.querySelectorAll('.btn-edit-staff').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        if (id) openStaffModal(id);
+      });
+    });
+
+    tbody.querySelectorAll('.btn-delete-staff').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-id');
+        if (!id) return;
+        if (!confirm('Hapus tenaga medis ini?')) return;
+        const res = await authFetch(`/api/staff/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          cachedStaff = cachedStaff.filter((item) => item.id !== id);
+          renderStaffTable();
+        }
+      });
+    });
+  };
+
+  const openStaffModal = (id?: string) => {
+    const modal = document.getElementById('staff-modal');
+    const title = document.getElementById('staff-modal-title');
+    const editId = document.getElementById('staff-edit-id') as HTMLInputElement;
+
+    if (id) {
+      const st = cachedStaff.find((item) => item.id === id);
+      if (!st) return;
+      if (title) title.textContent = 'Edit Tenaga Medis';
+      editId.value = st.id;
+      (document.getElementById('stf-name') as HTMLInputElement).value = st.name;
+      (document.getElementById('stf-role') as HTMLInputElement).value = st.role;
+      (document.getElementById('stf-phone') as HTMLInputElement).value = st.phone;
+      (document.getElementById('stf-status') as HTMLSelectElement).value = st.status;
+    } else {
+      if (title) title.textContent = 'Tambah Tenaga Medis Baru';
+      editId.value = '';
+      (document.getElementById('form-staff') as HTMLFormElement).reset();
+    }
+    modal?.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
+  };
+
+  document.getElementById('btn-add-staff')?.addEventListener('click', () => openStaffModal());
+  document.getElementById('btn-close-staff-modal')?.addEventListener('click', () => {
+    document.getElementById('staff-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  });
+  document.getElementById('btn-cancel-staff')?.addEventListener('click', () => {
+    document.getElementById('staff-modal')?.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  });
+
+  document.getElementById('form-staff')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const editId = (document.getElementById('staff-edit-id') as HTMLInputElement).value;
+    const payload = {
+      name: (document.getElementById('stf-name') as HTMLInputElement).value.trim(),
+      role: (document.getElementById('stf-role') as HTMLInputElement).value.trim(),
+      phone: (document.getElementById('stf-phone') as HTMLInputElement).value.trim(),
+      status: (document.getElementById('stf-status') as HTMLSelectElement).value,
+    };
+
+    try {
+      const url = editId ? `/api/staff/${editId}` : '/api/staff';
+      const method = editId ? 'PATCH' : 'POST';
+      const res = await authFetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan.');
+
+      document.getElementById('staff-modal')?.classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      await loadStaff();
+    } catch (err: any) {
+      alert(err.message || 'Gagal menyimpan.');
+    }
+  });
+
+  // Init
+  checkAuth();
+</script>

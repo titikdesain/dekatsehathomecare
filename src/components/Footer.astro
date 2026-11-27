@@ -1,0 +1,112 @@
+---
+import { getSettings } from '../lib/db';
+const settings = await getSettings();
+
+const clinicAddress = settings.clinicAddress || 'Jl. Mawar Medika No. 18, Jakarta Selatan';
+const mapsEmbedUrl = settings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(clinicAddress)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
+const mapsLink = settings.googleMapsLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`;
+const coverageText = settings.coverageAreaText || 'Wilayah Jangkauan Home Care Jabodetabek';
+---
+
+<footer class="bg-[#143d24] text-stone-300 pt-16 pb-10 border-t border-emerald-950">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-emerald-900/60">
+      <!-- Col 1: Contact Information (As in reference image) -->
+      <div class="lg:col-span-6 space-y-5">
+        <span class="text-xs font-bold text-[#4ade80] uppercase tracking-wider block">
+          ABOUT & LOCATION
+        </span>
+        <h3 class="text-2xl font-serif italic font-bold text-white tracking-tight">
+          Contact Information
+        </h3>
+        <p class="text-xs text-stone-300 leading-relaxed max-w-md">
+          {settings.tagline}. Melayani kunjungan perawat, bidan, dan fisioterapis ke rumah Anda dengan standar klinis higienis dan terpercaya.
+        </p>
+
+        <div class="space-y-2 text-xs text-stone-200 pt-2 font-medium">
+          <p class="flex items-start gap-2">
+            <span class="text-stone-400 min-w-[70px]">Alamat:</span>
+            <span class="text-stone-100">{clinicAddress}</span>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-stone-400 min-w-[70px]">WhatsApp:</span>
+            <a href={`https://wa.me/${settings.hotline.replace(/[^0-9]/g, '')}`} target="_blank" class="text-[#4ade80] hover:underline font-mono">
+              {settings.hotline}
+            </a>
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="text-stone-400 min-w-[70px]">Pelayanan:</span>
+            <span>{settings.serviceHours}</span>
+          </p>
+        </div>
+
+        <!-- Brand Serif in Footer -->
+        <div class="pt-4 border-t border-emerald-900/40">
+          {
+            settings.logoUrl ? (
+              <img src={settings.logoUrl} alt={settings.siteName} class="h-9 w-auto brightness-200" />
+            ) : (
+              <div>
+                <span class="font-serif italic font-bold text-2xl text-white block">
+                  {settings.siteName}
+                </span>
+                <span class="text-[10px] tracking-widest uppercase font-semibold text-[#4ade80] block">
+                  {settings.siteSubtitle || 'Integrated Healthcare'}
+                </span>
+              </div>
+            )
+          }
+          <p class="text-[11px] text-stone-400 mt-2">
+            &copy; {new Date().getFullYear()} {settings.siteName}. Seluruh hak cipta dilindungi undang-undang.
+          </p>
+        </div>
+      </div>
+
+      <!-- Col 2: Interactive Google Maps with Rounded Corners -->
+      <div class="lg:col-span-6 flex flex-col justify-center">
+        <div class="relative rounded-2xl overflow-hidden border border-emerald-800/80 shadow-2xl bg-emerald-950 h-64 sm:h-72 group">
+          <iframe
+            src={mapsEmbedUrl}
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="w-full h-full filter saturate-[1.3] contrast-[1.05] opacity-90 group-hover:opacity-100 transition-opacity"
+            title="Peta Lokasi Klinik Google Maps"
+          ></iframe>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#143d24] via-[#143d24]/85 to-transparent p-3.5 pt-8 flex flex-wrap items-center justify-between text-xs text-white gap-2 pointer-events-auto">
+            <div class="flex items-center gap-2 bg-[#143d24]/70 backdrop-blur-sm px-2.5 py-1 rounded-full border border-emerald-800/60">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] animate-ping"></span>
+              <span class="font-bold text-[11px] sm:text-xs text-emerald-100">{coverageText}</span>
+            </div>
+            <a
+              href={mapsLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[11px] bg-[#22C55E] hover:bg-[#16a34a] text-white px-3.5 py-1.5 rounded-full font-bold transition-all shadow-md flex items-center gap-1.5 hover:scale-105"
+            >
+              <span>Buka Google Maps</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <div class="pt-6 flex flex-wrap items-center justify-between text-xs text-stone-400 gap-4">
+      <div class="flex flex-wrap items-center gap-6 font-medium">
+        <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+        <a href="#tentang" class="hover:text-white transition-colors">Tentang Kami</a>
+        <a href="#layanan" class="hover:text-white transition-colors">Layanan Medis</a>
+        <a href="#misi" class="hover:text-white transition-colors">Standar & Misi</a>
+        <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+        <a href="/admin" class="hover:text-white text-emerald-400 font-semibold transition-colors">Portal Admin</a>
+      </div>
+    </div>
+  </div>
+</footer>
