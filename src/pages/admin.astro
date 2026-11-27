@@ -9,7 +9,7 @@ const initialSettings = await getSettings();
 
 <Layout title={`Portal Pengelola & Tenaga Medis - ${initialSettings.siteName}`}>
   <!-- Top Navigation Admin -->
-  <header class="bg-[#143d24] text-white border-b border-emerald-950 sticky top-0 z-40">
+  <header class="bg-[#0C2D4D] text-white border-b border-sky-950 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
@@ -18,16 +18,16 @@ const initialSettings = await getSettings();
               initialSettings.logoUrl ? (
                 <img src={initialSettings.logoUrl} alt={initialSettings.siteName} class="h-8 w-auto brightness-200" />
               ) : (
-                <div class="w-8 h-8 rounded-full bg-[#22C55E] text-[#143d24] flex items-center justify-center font-serif text-lg italic font-bold">
-                  A
+                <div class="w-8 h-8 rounded-full bg-[#36A496] text-white flex items-center justify-center font-serif text-lg italic font-bold shadow-sm">
+                  D
                 </div>
               )
             }
-            <span class="font-serif italic font-bold text-xl text-white group-hover:text-[#4ade80] transition-colors">
+            <span class="font-serif italic font-bold text-xl text-white group-hover:text-[#36A496] transition-colors">
               {initialSettings.siteName}
             </span>
           </a>
-          <span class="text-xs bg-[#1a4a2d] text-[#4ade80] px-2.5 py-1 rounded-full font-medium border border-emerald-800">
+          <span class="text-xs bg-sky-900/60 text-sky-200 px-2.5 py-1 rounded-full font-medium border border-sky-800">
             Pusat Kendali Pengelola
           </span>
         </div>
@@ -35,9 +35,9 @@ const initialSettings = await getSettings();
         <div class="flex items-center gap-3">
           <a
             href="/"
-            class="text-xs text-stone-200 hover:text-white px-3.5 py-1.5 rounded-full border border-emerald-800 hover:bg-[#1a4a2d] transition-all flex items-center gap-1.5"
+            class="text-xs text-slate-200 hover:text-white px-3.5 py-1.5 rounded-full border border-sky-800 hover:bg-sky-900/40 transition-all flex items-center gap-1.5"
           >
-            <svg class="w-3.5 h-3.5 text-stone-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <svg class="w-3.5 h-3.5 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
             </svg>
             Lihat Web Publik
@@ -54,19 +54,19 @@ const initialSettings = await getSettings();
     </div>
   </header>
 
-  <main class="flex-grow bg-[#F8F9F5] py-8 px-4 sm:px-6 lg:px-8">
+  <main class="flex-grow bg-[#F8FAFC] py-8 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto space-y-6">
 
       <!-- PIN AUTHENTICATION GATE -->
-      <div id="auth-gate" class="max-w-md mx-auto my-12 bg-white rounded-3xl border border-stone-200 shadow-xl p-8 space-y-6 text-center">
-        <div class="w-14 h-14 bg-emerald-50 text-[#164E2E] rounded-2xl flex items-center justify-center mx-auto border border-emerald-200 shadow-sm">
-          <svg class="w-7 h-7 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div id="auth-gate" class="max-w-md mx-auto my-12 bg-white rounded-3xl border border-slate-200 shadow-xl p-8 space-y-6 text-center">
+        <div class="w-14 h-14 bg-sky-50 text-[#1B64A7] rounded-2xl flex items-center justify-center mx-auto border border-sky-200 shadow-sm">
+          <svg class="w-7 h-7 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
           </svg>
         </div>
         <div>
-          <h2 class="text-xl font-serif font-bold text-[#164E2E]">Akses Masuk Pengelola</h2>
-          <p class="text-xs text-stone-500 mt-1">Masukkan 6 Digit PIN Admin untuk membuka panel kendali</p>
+          <h2 class="text-xl font-serif font-bold text-[#1B64A7]">Akses Masuk Pengelola</h2>
+          <p class="text-xs text-slate-500 mt-1">Masukkan 6 Digit PIN Admin untuk membuka panel kendali</p>
         </div>
 
         <form id="form-pin" class="space-y-4">
@@ -76,7 +76,7 @@ const initialSettings = await getSettings();
               id="input-pin"
               maxlength="6"
               placeholder="••••••"
-              class="w-full text-center tracking-widest text-2xl font-bold py-3 bg-stone-50 border border-stone-300 rounded-xl focus:ring-2 focus:ring-[#22C55E] outline-none"
+              class="w-full text-center tracking-widest text-2xl font-bold py-3 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1B64A7] outline-none"
               required
             />
           </div>
@@ -85,7 +85,7 @@ const initialSettings = await getSettings();
           </div>
           <button
             type="submit"
-            class="w-full bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold py-3 rounded-full shadow transition-colors text-xs tracking-wider uppercase"
+            class="w-full bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold py-3 rounded-full shadow transition-colors text-xs tracking-wider uppercase"
           >
             Buka Panel Kendali
           </button>
@@ -96,10 +96,10 @@ const initialSettings = await getSettings();
       <div id="dashboard-content" class="hidden space-y-6">
 
         <!-- Tab Navigation Bar -->
-        <div class="bg-white p-2 rounded-2xl border border-stone-200 shadow-sm flex flex-wrap gap-2">
+        <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap gap-2">
           <button
             type="button"
-            class="nav-tab active flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all bg-[#164E2E] text-white shadow-sm"
+            class="nav-tab active flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all bg-[#1B64A7] text-white shadow-sm"
             data-target="tab-bookings"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -110,7 +110,7 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-slate-600 hover:bg-slate-100"
             data-target="tab-settings"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -121,7 +121,7 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-slate-600 hover:bg-slate-100"
             data-target="tab-services"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -132,7 +132,7 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-stone-600 hover:bg-stone-100"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-xs transition-all text-slate-600 hover:bg-slate-100"
             data-target="tab-staff"
           >
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -147,38 +147,38 @@ const initialSettings = await getSettings();
         <!-- ========================================== -->
         <div id="tab-bookings" class="tab-pane space-y-6">
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
-              <span class="text-xs font-semibold text-stone-500">Total Reservasi</span>
-              <p id="metric-total" class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E]">0</p>
-              <p class="text-[11px] text-stone-400">Semua pesanan terdaftar</p>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-slate-500">Total Reservasi</span>
+              <p id="metric-total" class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7]">0</p>
+              <p class="text-[11px] text-slate-400">Semua pesanan terdaftar</p>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
               <span class="text-xs font-semibold text-amber-700">Perlu Penugasan</span>
               <p id="metric-waiting" class="text-2xl sm:text-3xl font-serif font-bold text-amber-700">0</p>
               <p class="text-[11px] text-amber-600">Menunggu nakes ditugaskan</p>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
               <span class="text-xs font-semibold text-blue-700">Sedang Berjalan</span>
               <p id="metric-in-progress" class="text-2xl sm:text-3xl font-serif font-bold text-blue-700">0</p>
               <p class="text-[11px] text-blue-600">Menuju lokasi & tindakan</p>
             </div>
-            <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm space-y-1">
-              <span class="text-xs font-semibold text-emerald-700">Kunjungan Selesai</span>
-              <p id="metric-completed" class="text-2xl sm:text-3xl font-serif font-bold text-[#22C55E]">0</p>
-              <p class="text-[11px] text-emerald-600">Tindakan tuntas terlaksana</p>
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-1">
+              <span class="text-xs font-semibold text-[#36A496]">Kunjungan Selesai</span>
+              <p id="metric-completed" class="text-2xl sm:text-3xl font-serif font-bold text-[#36A496]">0</p>
+              <p class="text-[11px] text-teal-600">Tindakan tuntas terlaksana</p>
             </div>
           </div>
 
           <!-- Filter & Search Toolbar -->
-          <div class="bg-white p-4 rounded-2xl border border-stone-200 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col md:flex-row gap-3 items-center justify-between">
             <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
-              <span class="text-xs font-bold text-stone-500 uppercase tracking-wider mr-1">Filter:</span>
-              <button type="button" class="btn-filter-status bg-[#164E2E] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="all">Semua</button>
-              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menunggu">Menunggu</button>
-              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Ditugaskan">Ditugaskan</button>
-              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menuju Lokasi">Menuju Lokasi</button>
-              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Tindakan">Tindakan</button>
-              <button type="button" class="btn-filter-status bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Selesai">Selesai</button>
+              <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mr-1">Filter:</span>
+              <button type="button" class="btn-filter-status bg-[#1B64A7] text-white text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="all">Semua</button>
+              <button type="button" class="btn-filter-status bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menunggu">Menunggu</button>
+              <button type="button" class="btn-filter-status bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Ditugaskan">Ditugaskan</button>
+              <button type="button" class="btn-filter-status bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Menuju Lokasi">Menuju Lokasi</button>
+              <button type="button" class="btn-filter-status bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Tindakan">Tindakan</button>
+              <button type="button" class="btn-filter-status bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all" data-status="Selesai">Selesai</button>
             </div>
 
             <div class="flex items-center gap-2 w-full md:w-auto">
@@ -186,9 +186,9 @@ const initialSettings = await getSettings();
                 type="text"
                 id="admin-search-input"
                 placeholder="Cari pasien / nomor booking..."
-                class="w-full md:w-64 pl-4 pr-4 py-2 bg-stone-50 border border-stone-300 rounded-full text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                class="w-full md:w-64 pl-4 pr-4 py-2 bg-slate-50 border border-slate-300 rounded-full text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
               />
-              <button type="button" id="btn-refresh-bookings" class="p-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-full border border-stone-200" title="Segarkan Data">
+              <button type="button" id="btn-refresh-bookings" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full border border-slate-200" title="Segarkan Data">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                 </svg>
@@ -221,7 +221,7 @@ const initialSettings = await getSettings();
             <div id="pagination-bar" class="p-4 bg-stone-50/80 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
               <div class="flex items-center gap-2 text-stone-600">
                 <span>Tampilkan:</span>
-                <select id="select-page-size" class="bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-semibold text-stone-800 outline-none focus:ring-2 focus:ring-[#22C55E]">
+                <select id="select-page-size" class="bg-white border border-stone-300 rounded-lg px-2 py-1 text-xs font-semibold text-stone-800 outline-none focus:ring-2 focus:ring-[#1B64A7]">
                   <option value="10">10 baris</option>
                   <option value="25">25 baris</option>
                   <option value="50">50 baris</option>
@@ -246,28 +246,28 @@ const initialSettings = await getSettings();
         <!-- TAB 2: PENGATURAN KONTEN, IDENTITAS & GAMBAR/LOGO        -->
         <!-- ======================================================== -->
         <div id="tab-settings" class="tab-pane hidden space-y-6">
-          <form id="form-settings" class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-10 space-y-8">
-            <div class="border-b border-stone-200 pb-4">
-              <h2 class="text-xl font-serif font-bold text-[#164E2E]">Pusat Pengaturan Identitas, Teks & Gambar</h2>
-              <p class="text-xs text-stone-500 mt-1">Ubah logo klinik, foto-foto tampilan depan, teks banner, dan PIN pengelola secara mandiri.</p>
+          <form id="form-settings" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-8">
+            <div class="border-b border-slate-200 pb-4">
+              <h2 class="text-xl font-serif font-bold text-[#1B64A7]">Pusat Pengaturan Identitas, Teks & Gambar</h2>
+              <p class="text-xs text-slate-500 mt-1">Ubah logo klinik, foto-foto tampilan depan, teks banner, dan PIN pengelola secara mandiri.</p>
             </div>
 
             <!-- Bagian 1: Logo & Identitas Klinik -->
             <div class="space-y-4">
-              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+              <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider border-b border-slate-100 pb-2">
                 1. Logo & Identitas Brand
               </h3>
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <!-- Kolom 1: Logo & File Upload & Google Drive -->
-                <div class="sm:col-span-2 bg-stone-50/80 border border-stone-200/90 rounded-2xl p-4 space-y-3">
+                <div class="sm:col-span-2 bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <label class="block text-xs font-bold text-stone-800">Logo Klinik</label>
-                      <p class="text-[11px] text-stone-500">Unggah berkas gambar langsung, atau tempel tautan Google Drive / URL gambar.</p>
+                      <label class="block text-xs font-bold text-slate-800">Logo Klinik</label>
+                      <p class="text-[11px] text-slate-500">Unggah berkas gambar langsung, atau tempel tautan Google Drive / URL gambar.</p>
                     </div>
-                    <span class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-100/80 border border-emerald-300 font-semibold px-2 py-0.5 rounded-full">
-                      <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                    <span class="inline-flex items-center gap-1 text-[10px] text-sky-800 bg-sky-100/80 border border-sky-300 font-semibold px-2 py-0.5 rounded-full">
+                      <svg class="w-3 h-3 text-sky-600" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
                       </svg>
                       Dukung Google Drive & File Upload
@@ -282,10 +282,10 @@ const initialSettings = await getSettings();
                           id="set-logo-url"
                           value={initialSettings.logoUrl || ''}
                           placeholder="Tempel tautan Google Drive atau URL gambar (https://...)"
-                          class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none pr-10"
+                          class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none pr-10"
                         />
                         <div id="logo-spinner" class="hidden absolute right-3 top-3">
-                          <svg class="animate-spin h-4 w-4 text-emerald-600" fill="none" viewBox="0 0 24 24">
+                          <svg class="animate-spin h-4 w-4 text-[#1B64A7]" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
                           </svg>
@@ -298,9 +298,9 @@ const initialSettings = await getSettings();
                         <button
                           type="button"
                           id="btn-upload-logo"
-                          class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-[#164E2E] hover:bg-[#143d24] text-white px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer"
+                          class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer"
                         >
-                          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
                           </svg>
                           <span>Pilih & Unggah File Logo</span>
@@ -309,7 +309,7 @@ const initialSettings = await getSettings();
                         <button
                           type="button"
                           id="btn-gdrive-help"
-                          class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                          class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
                         >
                           <svg class="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
@@ -320,7 +320,7 @@ const initialSettings = await getSettings();
                         <button
                           type="button"
                           id="btn-clear-logo"
-                          class="text-[11px] font-medium text-stone-500 hover:text-red-600 px-2 py-1 transition-colors"
+                          class="text-[11px] font-medium text-slate-500 hover:text-red-600 px-2 py-1 transition-colors"
                           title="Hapus Logo & Gunakan Teks"
                         >
                           Kosongkan (Gunakan Teks Saja)
@@ -329,14 +329,14 @@ const initialSettings = await getSettings();
                     </div>
 
                     <!-- Pratinjau Logo -->
-                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3 bg-white border border-stone-200 rounded-xl min-h-[72px]">
-                      <span class="text-[9px] uppercase tracking-wider text-stone-400 font-bold mb-1">Pratinjau Logo</span>
+                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3 bg-white border border-slate-200 rounded-xl min-h-[72px]">
+                      <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mb-1">Pratinjau Logo</span>
                       <div id="box-logo-preview" class="flex items-center justify-center max-h-12 w-full">
                         {
                           initialSettings.logoUrl ? (
                             <img id="img-logo-preview" src={initialSettings.logoUrl} alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" />
                           ) : (
-                            <span id="text-logo-preview" class="text-xs font-serif font-bold text-[#164E2E] italic">
+                            <span id="text-logo-preview" class="text-xs font-serif font-bold text-[#1B64A7] italic">
                               {initialSettings.siteName}
                             </span>
                           )
@@ -346,126 +346,126 @@ const initialSettings = await getSettings();
                   </div>
 
                   <!-- Google Drive Help Banner (Togglable) -->
-                  <div id="gdrive-help-box" class="hidden bg-emerald-50/90 border border-emerald-200 rounded-xl p-3 text-[11px] text-stone-700 space-y-1.5 animate-fadeIn">
-                    <p class="font-bold text-[#164E2E] flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+                  <div id="gdrive-help-box" class="hidden bg-sky-50/90 border border-sky-200 rounded-xl p-3 text-[11px] text-slate-700 space-y-1.5 animate-fadeIn">
+                    <p class="font-bold text-[#1B64A7] flex items-center gap-1.5">
+                      <span class="w-2 h-2 rounded-full bg-[#36A496]"></span>
                       Cara Menampilkan Gambar dari Google Drive:
                     </p>
-                    <ol class="list-decimal list-inside space-y-1 text-stone-600 pl-1 leading-relaxed">
+                    <ol class="list-decimal list-inside space-y-1 text-slate-600 pl-1 leading-relaxed">
                       <li>Buka file gambar/logo di Google Drive Anda.</li>
                       <li>Klik kanan &rarr; pilih <strong>Bagikan (Share)</strong>.</li>
                       <li>Ubah Akses Umum menjadi <strong>"Siapa saja yang memiliki tautan" (Anyone with the link)</strong>.</li>
-                      <li>Salin link tautan (contoh: <code class="bg-emerald-100/80 px-1.5 py-0.5 rounded text-[10px] text-emerald-900 font-mono">https://drive.google.com/file/d/1AbC.../view?usp=sharing</code>).</li>
+                      <li>Salin link tautan (contoh: <code class="bg-sky-100/80 px-1.5 py-0.5 rounded text-[10px] text-sky-900 font-mono">https://drive.google.com/file/d/1AbC.../view?usp=sharing</code>).</li>
                       <li>Tempelkan ke kolom URL di atas. Sistem kami secara otomatis mengonversinya menjadi tautan foto langsung yang jernih!</li>
                     </ol>
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Utama Klinik / Brand *</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Utama Klinik / Brand *</label>
                   <input
                     type="text"
                     id="set-site-name"
                     value={initialSettings.siteName}
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-serif font-bold text-base focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-serif font-bold text-base focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Sub-judul / Spesialisasi Brand</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sub-judul / Spesialisasi Brand</label>
                   <input
                     type="text"
                     id="set-site-subtitle"
                     value={initialSettings.siteSubtitle || 'Integrated Healthcare'}
                     placeholder="Integrated Healthcare"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Slogan / Tagline Singkat</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Slogan / Tagline Singkat</label>
                   <input
                     type="text"
                     id="set-tagline"
                     value={initialSettings.tagline}
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp Hotline Klinik *</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Hotline Klinik *</label>
                   <input
                     type="text"
                     id="set-hotline"
                     value={initialSettings.hotline}
                     required
                     placeholder="081234567890"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-mono font-bold text-[#164E2E]"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono font-bold text-[#1B64A7]"
                   />
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Jam Pelayanan *</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Jam Pelayanan *</label>
                   <input
                     type="text"
                     id="set-service-hours"
                     value={initialSettings.serviceHours}
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <!-- Pengaturan Lokasi & Google Maps Klinik -->
-                <div class="sm:col-span-2 space-y-4 pt-3 border-t border-stone-200/80">
+                <div class="sm:col-span-2 space-y-4 pt-3 border-t border-slate-200/80">
                   <div class="flex items-center justify-between">
                     <div>
-                      <h4 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider flex items-center gap-1.5">
-                        <svg class="w-4 h-4 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <h4 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                           <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                         </svg>
                         Lokasi Klinik & Peta Google Maps
                       </h4>
-                      <p class="text-[11px] text-stone-500">Tentukan alamat fisik klinik dan titik Google Maps yang tampil di footer halaman depan.</p>
+                      <p class="text-[11px] text-slate-500">Tentukan alamat fisik klinik dan titik Google Maps yang tampil di footer halaman depan.</p>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                     <div class="md:col-span-7 space-y-3">
                       <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">Alamat Lengkap Fisik Klinik *</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Alamat Lengkap Fisik Klinik *</label>
                         <input
                           type="text"
                           id="set-clinic-address"
                           value={initialSettings.clinicAddress || 'Jl. Mawar Medika No. 18, Jakarta Selatan'}
                           required
                           placeholder="Contoh: Jl. Mawar Medika No. 18, Jakarta Selatan"
-                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-medium"
+                          class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none font-medium"
                         />
                       </div>
 
                       <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">URL / Embed Google Maps</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">URL / Embed Google Maps</label>
                         <input
                           type="text"
                           id="set-maps-url"
                           value={initialSettings.googleMapsEmbedUrl || ''}
                           placeholder="Tempel tautan Google Maps, kode iframe, atau biarkan kosong untuk auto-generate"
-                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-mono text-[11px]"
+                          class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono text-[11px]"
                         />
-                        <p class="text-[10px] text-stone-500 mt-1">Kosongkan jika ingin sistem membuat peta otomatis dari Alamat Lengkap di atas.</p>
+                        <p class="text-[10px] text-slate-500 mt-1">Kosongkan jika ingin sistem membuat peta otomatis dari Alamat Lengkap di atas.</p>
                       </div>
 
                       <div>
-                        <label class="block text-xs font-semibold text-stone-700 mb-1">Label Wilayah Jangkauan Layanan</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Label Wilayah Jangkauan Layanan</label>
                         <input
                           type="text"
                           id="set-coverage-area"
                           value={initialSettings.coverageAreaText || 'Wilayah Jangkauan Home Care Jabodetabek'}
                           placeholder="Contoh: Wilayah Jangkauan Home Care Jabodetabek"
-                          class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                          class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                         />
                       </div>
 
@@ -473,9 +473,9 @@ const initialSettings = await getSettings();
                         <button
                           type="button"
                           id="btn-sync-maps"
-                          class="text-[11px] font-bold bg-[#164E2E] hover:bg-[#143d24] text-white px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
+                          class="text-[11px] font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-3.5 py-2 rounded-xl transition-all shadow-sm flex items-center gap-1.5 cursor-pointer"
                         >
-                          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                           </svg>
                           <span>Sinkronkan Peta Sesuai Alamat</span>
@@ -483,10 +483,10 @@ const initialSettings = await getSettings();
                         <button
                           type="button"
                           id="btn-test-maps-link"
-                          class="text-[11px] font-semibold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1"
+                          class="text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3.5 py-2 rounded-xl transition-all cursor-pointer flex items-center gap-1"
                         >
                           <span>Uji Buka di Google Maps</span>
-                          <svg class="w-3.5 h-3.5 text-stone-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
                           </svg>
                         </button>
@@ -496,10 +496,10 @@ const initialSettings = await getSettings();
                     <!-- Live Preview Peta -->
                     <div class="md:col-span-5 flex flex-col">
                       <div class="flex items-center justify-between mb-1">
-                        <span class="text-[10px] font-bold text-stone-600 uppercase tracking-wider">Pratinjau Live Google Maps</span>
-                        <span class="text-[10px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full">Akurat & Interaktif</span>
+                        <span class="text-[10px] font-bold text-slate-600 uppercase tracking-wider">Pratinjau Live Google Maps</span>
+                        <span class="text-[10px] text-[#1B64A7] font-semibold bg-sky-50 px-2 py-0.5 rounded-full">Akurat & Interaktif</span>
                       </div>
-                      <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-stone-300 shadow-inner bg-stone-100">
+                      <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-300 shadow-inner bg-slate-100">
                         <iframe
                           id="preview-maps-iframe"
                           src={initialSettings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(initialSettings.clinicAddress || 'Jakarta Selatan')}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
@@ -518,18 +518,18 @@ const initialSettings = await getSettings();
             </div>
 
             <!-- Bagian 2: Gambar-Gambar Utama Halaman Depan -->
-            <div class="space-y-4 pt-4 border-t border-stone-200">
+            <div class="space-y-4 pt-4 border-t border-slate-200">
               <div class="flex items-center justify-between">
                 <div>
-                  <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider">
+                  <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider">
                     2. Pengaturan Gambar & Foto Tampilan Web
                   </h3>
-                  <p class="text-[11px] text-stone-500">Mendukung unggah file langsung dari perangkat atau tautan Google Drive.</p>
+                  <p class="text-[11px] text-slate-500">Mendukung unggah file langsung dari perangkat atau tautan Google Drive.</p>
                 </div>
                 <button
                   type="button"
                   id="btn-preset-images"
-                  class="text-[11px] font-bold text-[#164E2E] hover:text-[#22C55E] bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full transition-colors"
+                  class="text-[11px] font-bold text-[#1B64A7] hover:text-[#36A496] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full transition-colors"
                 >
                   Gunakan Foto Medis HD Standar
                 </button>
@@ -538,8 +538,8 @@ const initialSettings = await getSettings();
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-stone-700">1. Foto Utama Hero Banner</label>
-                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                    <label class="block text-xs font-semibold text-slate-700">1. Foto Utama Hero Banner</label>
+                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
                       <span>Unggah File</span>
                       <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-hero" />
                     </label>
@@ -549,14 +549,14 @@ const initialSettings = await getSettings();
                     id="set-img-hero"
                     value={initialSettings.images?.heroImage || ''}
                     placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-stone-700">2. Foto Galeri Tentang Kami 1</label>
-                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                    <label class="block text-xs font-semibold text-slate-700">2. Foto Galeri Tentang Kami 1</label>
+                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
                       <span>Unggah File</span>
                       <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about1" />
                     </label>
@@ -566,14 +566,14 @@ const initialSettings = await getSettings();
                     id="set-img-about1"
                     value={initialSettings.images?.aboutImage1 || ''}
                     placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-stone-700">3. Foto Galeri Tentang Kami 2</label>
-                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                    <label class="block text-xs font-semibold text-slate-700">3. Foto Galeri Tentang Kami 2</label>
+                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
                       <span>Unggah File</span>
                       <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about2" />
                     </label>
@@ -583,14 +583,14 @@ const initialSettings = await getSettings();
                     id="set-img-about2"
                     value={initialSettings.images?.aboutImage2 || ''}
                     placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div>
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-stone-700">4. Foto Banner Misi Hijau (Nakes Oval)</label>
-                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                    <label class="block text-xs font-semibold text-slate-700">4. Foto Banner Misi Hijau (Nakes Oval)</label>
+                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
                       <span>Unggah File</span>
                       <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-mission" />
                     </label>
@@ -600,14 +600,14 @@ const initialSettings = await getSettings();
                     id="set-img-mission"
                     value={initialSettings.images?.missionImage || ''}
                     placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div class="sm:col-span-2">
                   <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-stone-700">5. Foto Samping Formulir Reservasi / Kontak</label>
-                    <label class="text-[10px] font-bold text-[#164E2E] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
+                    <label class="block text-xs font-semibold text-slate-700">5. Foto Samping Formulir Reservasi / Kontak</label>
+                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
                       <span>Unggah File</span>
                       <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-contact" />
                     </label>
@@ -617,78 +617,78 @@ const initialSettings = await getSettings();
                     id="set-img-contact"
                     value={initialSettings.images?.contactImage || ''}
                     placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
               </div>
             </div>
 
             <!-- Bagian 3: Teks Headline Hero -->
-            <div class="space-y-4 pt-4 border-t border-stone-200">
-              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+            <div class="space-y-4 pt-4 border-t border-slate-200">
+              <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider border-b border-slate-100 pb-2">
                 3. Teks Banner Hero Utama
               </h3>
 
               <div class="space-y-4">
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Badge Teks Kecil</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Badge Teks Kecil</label>
                   <input
                     type="text"
                     id="set-hero-badge"
                     value={initialSettings.hero.badge}
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">Judul Baris 1 (Contoh: Caring for You)</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Baris 1 (Contoh: Caring for You)</label>
                     <input
                       type="text"
                       id="set-hero-prefix"
                       value={initialSettings.hero.headlinePrefix || 'Caring for You'}
                       required
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-serif italic focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-serif italic focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-stone-700 mb-1">Aksen Miring Hijau (Contoh: Family)</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Aksen Miring Toska (Contoh: Family)</label>
                     <input
                       type="text"
                       id="set-hero-accent"
                       value={initialSettings.hero.headlineAccent || 'Family'}
                       required
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-[#22C55E] font-serif italic font-bold focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-[#36A496] font-serif italic font-bold focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Singkat Hero</label>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat Hero</label>
                   <textarea
                     id="set-hero-subheadline"
                     rows="2"
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   >{initialSettings.hero.subheadline}</textarea>
                 </div>
 
                 <!-- 3 Stats -->
                 <div>
-                  <label class="block text-xs font-bold text-stone-600 mb-2">3 Metrik Kepercayaan di Bawah Banner</label>
+                  <label class="block text-xs font-bold text-slate-600 mb-2">3 Metrik Kepercayaan di Bawah Banner</label>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
-                      <input type="text" id="set-stat1-val" value={initialSettings.hero.stat1Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
-                      <input type="text" id="set-stat1-lbl" value={initialSettings.hero.stat1Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+                      <input type="text" id="set-stat1-val" value={initialSettings.hero.stat1Value} class="w-full font-serif font-bold text-sm bg-white border border-slate-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat1-lbl" value={initialSettings.hero.stat1Label} class="w-full text-xs text-slate-600 bg-white border border-slate-200 rounded px-2 py-1" />
                     </div>
-                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
-                      <input type="text" id="set-stat2-val" value={initialSettings.hero.stat2Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
-                      <input type="text" id="set-stat2-lbl" value={initialSettings.hero.stat2Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+                      <input type="text" id="set-stat2-val" value={initialSettings.hero.stat2Value} class="w-full font-serif font-bold text-sm bg-white border border-slate-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat2-lbl" value={initialSettings.hero.stat2Label} class="w-full text-xs text-slate-600 bg-white border border-slate-200 rounded px-2 py-1" />
                     </div>
-                    <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 space-y-1.5">
-                      <input type="text" id="set-stat3-val" value={initialSettings.hero.stat3Value} class="w-full font-serif font-bold text-sm bg-white border border-stone-200 rounded px-2 py-1" />
-                      <input type="text" id="set-stat3-lbl" value={initialSettings.hero.stat3Label} class="w-full text-xs text-stone-600 bg-white border border-stone-200 rounded px-2 py-1" />
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+                      <input type="text" id="set-stat3-val" value={initialSettings.hero.stat3Value} class="w-full font-serif font-bold text-sm bg-white border border-slate-200 rounded px-2 py-1" />
+                      <input type="text" id="set-stat3-lbl" value={initialSettings.hero.stat3Label} class="w-full text-xs text-slate-600 bg-white border border-slate-200 rounded px-2 py-1" />
                     </div>
                   </div>
                 </div>
@@ -696,28 +696,28 @@ const initialSettings = await getSettings();
             </div>
 
             <!-- Bagian 4: Keamanan PIN -->
-            <div class="space-y-4 pt-4 border-t border-stone-200">
-              <h3 class="text-xs font-bold text-[#164E2E] uppercase tracking-wider border-b border-stone-100 pb-2">
+            <div class="space-y-4 pt-4 border-t border-slate-200">
+              <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider border-b border-slate-100 pb-2">
                 4. Keamanan PIN Pengelola
               </h3>
               <div class="max-w-xs">
-                <label class="block text-xs font-semibold text-stone-700 mb-1">Ganti PIN Masuk (6 Digit Angka)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Ganti PIN Masuk (6 Digit Angka)</label>
                 <input
                   type="password"
                   id="set-admin-pin"
                   maxlength="6"
                   value={initialSettings.adminPin}
                   required
-                  class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-center font-mono font-bold text-lg tracking-widest text-stone-900 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                  class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-center font-mono font-bold text-lg tracking-widest text-slate-900 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                 />
               </div>
             </div>
 
-            <div class="pt-4 border-t border-stone-200 flex items-center justify-end">
+            <div class="pt-4 border-t border-slate-200 flex items-center justify-end">
               <button
                 type="submit"
                 id="btn-save-settings"
-                class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-8 py-3 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase"
+                class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-8 py-3 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase"
               >
                 Simpan Seluruh Pengaturan & Gambar
               </button>
@@ -729,15 +729,15 @@ const initialSettings = await getSettings();
         <!-- TAB 3: KELOLA PAKET LAYANAN                -->
         <!-- ========================================== -->
         <div id="tab-services" class="tab-pane hidden space-y-6">
-          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div>
-              <h2 class="text-base font-serif font-bold text-[#164E2E]">Katalog Paket Layanan Medis</h2>
-              <p class="text-xs text-stone-500">Kelola foto tindakan, tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
+              <h2 class="text-base font-serif font-bold text-[#1B64A7]">Katalog Paket Layanan Medis</h2>
+              <p class="text-xs text-slate-500">Kelola foto tindakan, tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
             </div>
             <button
               type="button"
               id="btn-add-service"
-              class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
+              class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -755,15 +755,15 @@ const initialSettings = await getSettings();
         <!-- TAB 4: KELOLA TENAGA MEDIS (NAKES)         -->
         <!-- ========================================== -->
         <div id="tab-staff" class="tab-pane hidden space-y-6">
-          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div>
-              <h2 class="text-base font-serif font-bold text-[#164E2E]">Daftar Tenaga Medis (Perawat / Terapis)</h2>
-              <p class="text-xs text-stone-500">Kelola data nakes ber-STR aktif dan status kesiapan kunjungan.</p>
+              <h2 class="text-base font-serif font-bold text-[#1B64A7]">Daftar Tenaga Medis (Perawat / Terapis)</h2>
+              <p class="text-xs text-slate-500">Kelola data nakes ber-STR aktif dan status kesiapan kunjungan.</p>
             </div>
             <button
               type="button"
               id="btn-add-staff"
-              class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
+              class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-1.5 shadow-sm"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -772,11 +772,11 @@ const initialSettings = await getSettings();
             </button>
           </div>
 
-          <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="bg-stone-50 border-b border-stone-200 text-stone-600 font-bold uppercase tracking-wider text-[11px]">
+                  <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[11px]">
                     <th class="py-3.5 px-4">ID</th>
                     <th class="py-3.5 px-4">Nama & Gelar</th>
                     <th class="py-3.5 px-4">Peran STR</th>
@@ -785,7 +785,7 @@ const initialSettings = await getSettings();
                     <th class="py-3.5 px-4 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="staff-tbody" class="divide-y divide-stone-100"></tbody>
+                <tbody id="staff-tbody" class="divide-y divide-slate-100"></tbody>
               </table>
             </div>
           </div>
@@ -796,14 +796,14 @@ const initialSettings = await getSettings();
   </main>
 
   <!-- MODAL ACTION RESERVASI (MANAGE & TTV) -->
-  <div id="action-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-2xl w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
-      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+  <div id="action-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 class="font-serif italic font-bold text-base">Kelola Disposisi & Rekam Tindakan</h3>
-          <p id="modal-sub-id" class="text-xs font-mono text-[#4ade80]">HC-000000-000</p>
+          <p id="modal-sub-id" class="text-xs font-mono text-sky-200">HC-000000-000</p>
         </div>
-        <button type="button" id="btn-close-action" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+        <button type="button" id="btn-close-action" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -813,45 +813,45 @@ const initialSettings = await getSettings();
       <form id="form-action" class="p-6 space-y-5">
         <input type="hidden" id="action-booking-id" />
 
-        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-xs space-y-2">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2">
           <div class="flex justify-between">
-            <span class="text-stone-500">Nama Pasien:</span>
-            <span id="act-patient-name" class="font-bold text-stone-900">-</span>
+            <span class="text-slate-500">Nama Pasien:</span>
+            <span id="act-patient-name" class="font-bold text-slate-900">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-stone-500">Layanan:</span>
-            <span id="act-service-name" class="font-semibold text-stone-800">-</span>
+            <span class="text-slate-500">Layanan:</span>
+            <span id="act-service-name" class="font-semibold text-slate-800">-</span>
           </div>
           <div class="flex justify-between">
-            <span class="text-stone-500">Alamat:</span>
-            <span id="act-patient-address" class="text-stone-700 text-right max-w-sm">-</span>
+            <span class="text-slate-500">Alamat:</span>
+            <span id="act-patient-address" class="text-slate-700 text-right max-w-sm">-</span>
           </div>
-          <div class="flex justify-between border-t border-stone-200 pt-2">
-            <span class="text-stone-500">Catatan Keluhan:</span>
-            <span id="act-medical-notes" class="text-stone-800 font-medium text-right max-w-sm">-</span>
+          <div class="flex justify-between border-t border-slate-200 pt-2">
+            <span class="text-slate-500">Catatan Keluhan:</span>
+            <span id="act-medical-notes" class="text-slate-800 font-medium text-right max-w-sm">-</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Pilih Tenaga Medis (Nakes)
             </label>
             <select
               id="action-staff-id"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#22C55E] outline-none"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#1B64A7] outline-none"
             >
               <option value="">-- Belum Ditugaskan --</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
               Status Kunjungan
             </label>
             <select
               id="action-status"
-              class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#22C55E] outline-none"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#1B64A7] outline-none"
             >
               <option value="Menunggu">Menunggu Konfirmasi</option>
               <option value="Ditugaskan">Ditugaskan</option>
@@ -863,59 +863,59 @@ const initialSettings = await getSettings();
           </div>
         </div>
 
-        <div class="border-t border-stone-200 pt-4 space-y-3">
+        <div class="border-t border-slate-200 pt-4 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-stone-800 uppercase tracking-wider">
+            <span class="text-xs font-bold text-slate-800 uppercase tracking-wider">
               Pemeriksaan Tanda Vital (TTV)
             </span>
-            <span class="text-[11px] text-[#22C55E] font-semibold">Diisi oleh Nakes di lokasi</span>
+            <span class="text-[11px] text-[#36A496] font-semibold">Diisi oleh Nakes di lokasi</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div>
-              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Tensi Darah</label>
-              <input type="text" id="ttv-bp" placeholder="120/80 mmHg" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">Tensi Darah</label>
+              <input type="text" id="ttv-bp" placeholder="120/80 mmHg" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Nadi (x/mnt)</label>
-              <input type="number" id="ttv-hr" placeholder="78" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">Nadi (x/mnt)</label>
+              <input type="number" id="ttv-hr" placeholder="78" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-stone-500 font-semibold mb-1">Suhu (°C)</label>
-              <input type="number" step="0.1" id="ttv-temp" placeholder="36.5" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">Suhu (°C)</label>
+              <input type="number" step="0.1" id="ttv-temp" placeholder="36.5" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
             </div>
             <div>
-              <label class="block text-[11px] text-stone-500 font-semibold mb-1">SpO2 (%)</label>
-              <input type="number" id="ttv-spo2" placeholder="98" class="w-full border border-stone-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
+              <label class="block text-[11px] text-slate-500 font-semibold mb-1">SpO2 (%)</label>
+              <input type="number" id="ttv-spo2" placeholder="98" class="w-full border border-slate-300 rounded-lg px-2.5 py-2 text-xs outline-none" />
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1">
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
             Catatan Tindakan Medis & Evaluasi Nakes
           </label>
           <textarea
             id="action-clinical-notes"
             rows="3"
             placeholder="Catatan perkembangan klinis pasien..."
-            class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+            class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
           ></textarea>
         </div>
 
-        <div class="pt-2 flex items-center justify-between border-t border-stone-200">
+        <div class="pt-2 flex items-center justify-between border-t border-slate-200">
           <button
             type="button"
             id="btn-print-kuitansi"
-            class="text-xs font-semibold text-stone-700 hover:text-[#164E2E] px-4 py-2 rounded-full border border-stone-200 hover:bg-stone-50 transition-colors"
+            class="text-xs font-semibold text-slate-700 hover:text-[#1B64A7] px-4 py-2 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors"
           >
             Cetak Kuitansi Digital
           </button>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-cancel-action" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">
+            <button type="button" id="btn-cancel-action" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">
               Tutup
             </button>
-            <button type="submit" id="btn-save-action" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">
+            <button type="submit" id="btn-save-action" class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">
               Simpan Perubahan
             </button>
           </div>
@@ -925,11 +925,11 @@ const initialSettings = await getSettings();
   </div>
 
   <!-- MODAL TAMBAH / EDIT PAKET LAYANAN DENGAN FOTO -->
-  <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-lg w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
-      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+  <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <h3 id="service-modal-title" class="font-serif italic font-bold text-base">Tambah Paket Layanan Medis</h3>
-        <button type="button" id="btn-close-service-modal" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+        <button type="button" id="btn-close-service-modal" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -939,53 +939,53 @@ const initialSettings = await getSettings();
       <form id="form-service" class="p-6 space-y-4">
         <input type="hidden" id="service-edit-id" />
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Paket Layanan *</label>
-          <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Paket Layanan *</label>
+          <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto Paket Layanan</label>
-          <input type="url" id="srv-image" placeholder="https://images.unsplash.com/... (atau kosongkan)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">URL Foto Paket Layanan</label>
+          <input type="url" id="srv-image" placeholder="https://images.unsplash.com/... (atau kosongkan)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Kategori *</label>
-            <input type="text" id="srv-category" required placeholder="Wound Care / Injeksi / Geriatri" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+            <input type="text" id="srv-category" required placeholder="Wound Care / Injeksi / Geriatri" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-stone-700 mb-1">Tarif (Rp) *</label>
-            <input type="number" id="srv-price" required placeholder="150000" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none font-mono" />
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Tarif (Rp) *</label>
+            <input type="number" id="srv-price" required placeholder="150000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Estimasi Durasi Tindakan *</label>
-          <input type="text" id="srv-duration" required placeholder="45 - 60 Menit" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Durasi Tindakan *</label>
+          <input type="text" id="srv-duration" required placeholder="45 - 60 Menit" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Deskripsi Singkat</label>
-          <textarea id="srv-desc" rows="2" placeholder="Jelaskan prosedur medis paket ini..." class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none"></textarea>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat</label>
+          <textarea id="srv-desc" rows="2" placeholder="Jelaskan prosedur medis paket ini..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Fasilitas / Alat Steril (Koma)</label>
-          <input type="text" id="srv-items" placeholder="Kassa steril, NaCl, Plester anti-air" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Fasilitas / Alat Steril (Koma)</label>
+          <input type="text" id="srv-items" placeholder="Kassa steril, NaCl, Plester anti-air" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div class="flex items-center gap-2 pt-1">
-          <input type="checkbox" id="srv-active" checked class="w-4 h-4 text-[#22C55E] rounded" />
-          <label for="srv-active" class="text-xs font-semibold text-stone-700">Tampilkan di Halaman Pasien (Aktif)</label>
+          <input type="checkbox" id="srv-active" checked class="w-4 h-4 text-[#1B64A7] rounded" />
+          <label for="srv-active" class="text-xs font-semibold text-slate-700">Tampilkan di Halaman Pasien (Aktif)</label>
         </div>
-        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2">
-          <button type="button" id="btn-cancel-service" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
-          <button type="submit" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Paket</button>
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-service" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Paket</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL TAMBAH / EDIT TENAGA MEDIS -->
-  <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-md w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
-      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+  <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
+      <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <h3 id="staff-modal-title" class="font-serif italic font-bold text-base">Tambah Tenaga Medis</h3>
-        <button type="button" id="btn-close-staff-modal" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+        <button type="button" id="btn-close-staff-modal" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -995,28 +995,28 @@ const initialSettings = await getSettings();
       <form id="form-staff" class="p-6 space-y-4">
         <input type="hidden" id="staff-edit-id" />
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Nama Lengkap & Gelar *</label>
-          <input type="text" id="stf-name" required placeholder="Contoh: Ns. Rian Hidayat, S.Kep" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap & Gelar *</label>
+          <input type="text" id="stf-name" required placeholder="Contoh: Ns. Rian Hidayat, S.Kep" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Peran & Keahlian STR *</label>
-          <input type="text" id="stf-role" required placeholder="Contoh: Perawat Medikal Bedah (Certified Wound Care)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Peran & Keahlian STR *</label>
+          <input type="text" id="stf-role" required placeholder="Contoh: Perawat Medikal Bedah (Certified Wound Care)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Nomor WhatsApp *</label>
-          <input type="text" id="stf-phone" required placeholder="081987654321" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none font-mono" />
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp *</label>
+          <input type="text" id="stf-phone" required placeholder="081987654321" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-stone-700 mb-1">Status Kesiapan</label>
-          <select id="stf-status" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#22C55E] outline-none">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Status Kesiapan</label>
+          <select id="stf-status" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none">
             <option value="Tersedia">Tersedia (Siap Ditugaskan)</option>
             <option value="Sedang Bertugas">Sedang Bertugas</option>
             <option value="Libur">Libur / Cuti</option>
           </select>
         </div>
-        <div class="pt-3 border-t border-stone-200 flex items-center justify-end gap-2">
-          <button type="button" id="btn-cancel-staff" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
-          <button type="submit" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Nakes</button>
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-staff" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+          <button type="submit" class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-6 py-2 rounded-full text-xs shadow-sm">Simpan Nakes</button>
         </div>
       </form>
     </div>
@@ -1062,7 +1062,7 @@ const initialSettings = await getSettings();
           </tr>
           <tr>
             <td class="py-2 font-bold text-stone-900">Total Biaya</td>
-            <td class="py-2 font-extrabold text-sm text-[#164E2E]" id="print-price">Rp 0</td>
+            <td class="py-2 font-extrabold text-sm text-[#1B64A7]" id="print-price">Rp 0</td>
           </tr>
         </table>
       </div>
@@ -1216,11 +1216,11 @@ const initialSettings = await getSettings();
   document.querySelectorAll('.nav-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.nav-tab').forEach((t) => {
-        t.classList.remove('bg-[#164E2E]', 'text-white', 'shadow-sm');
+        t.classList.remove('bg-[#1B64A7]', 'text-white', 'shadow-sm');
         t.classList.add('text-stone-600', 'hover:bg-stone-100');
       });
       tab.classList.remove('text-stone-600', 'hover:bg-stone-100');
-      tab.classList.add('bg-[#164E2E]', 'text-white', 'shadow-sm');
+      tab.classList.add('bg-[#1B64A7]', 'text-white', 'shadow-sm');
 
       const targetId = tab.getAttribute('data-target');
       document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.add('hidden'));
@@ -1275,7 +1275,7 @@ const initialSettings = await getSettings();
       case 'Tindakan':
         return '<span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded-full text-[11px]">Tindakan</span>';
       case 'Selesai':
-        return '<span class="bg-[#22C55E]/20 text-[#164E2E] font-bold px-2 py-0.5 rounded-full text-[11px]">Selesai</span>';
+        return '<span class="bg-[#36A496]/20 text-[#1B64A7] font-bold px-2 py-0.5 rounded-full text-[11px]">Selesai</span>';
       default:
         return `<span class="bg-stone-100 text-stone-800 font-bold px-2 py-0.5 rounded-full text-[11px]">${st}</span>`;
     }
@@ -1337,7 +1337,7 @@ const initialSettings = await getSettings();
           pageHtml += `
             <button
               type="button"
-              class="btn-page-num w-7 h-7 rounded-lg text-xs font-bold transition-all ${p === currentPage ? 'bg-[#164E2E] text-white shadow-sm' : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200'}"
+              class="btn-page-num w-7 h-7 rounded-lg text-xs font-bold transition-all ${p === currentPage ? 'bg-[#1B64A7] text-white shadow-sm' : 'bg-white hover:bg-stone-100 text-stone-700 border border-stone-200'}"
               data-page="${p}"
             >
               ${p}
@@ -1369,19 +1369,19 @@ const initialSettings = await getSettings();
           </td>
           <td class="py-3 px-4 align-top max-w-xs">
             <span class="font-bold text-stone-900 block">${b.patientName} (${b.patientAge || '-'} th)</span>
-            <a href="https://wa.me/${b.patientPhone.replace(/[^0-9]/g, '')}" target="_blank" class="text-[#22C55E] hover:underline font-mono text-[11px]">${b.patientPhone}</a>
+            <a href="https://wa.me/${b.patientPhone.replace(/[^0-9]/g, '')}" target="_blank" class="text-[#36A496] hover:underline font-mono text-[11px]">${b.patientPhone}</a>
             <span class="text-stone-500 text-[11px] block mt-0.5">${b.patientAddress}</span>
           </td>
           <td class="py-3 px-4 align-top">
             <span class="font-bold text-stone-800 block">${b.serviceName}</span>
-            <span class="text-[#164E2E] font-extrabold text-[11px] block">Rp ${Number(b.servicePrice).toLocaleString('id-ID')}</span>
+            <span class="text-[#1B64A7] font-extrabold text-[11px] block">Rp ${Number(b.servicePrice).toLocaleString('id-ID')}</span>
           </td>
           <td class="py-3 px-4 align-top">
             <span class="font-bold text-stone-800 block">${b.bookingDate}</span>
             <span class="text-stone-500 text-[11px] block">${b.bookingTime}</span>
           </td>
           <td class="py-3 px-4 align-top">
-            <span class="font-bold ${b.assignedStaffName ? 'text-[#164E2E]' : 'text-stone-400'} block">
+            <span class="font-bold ${b.assignedStaffName ? 'text-[#1B64A7]' : 'text-stone-400'} block">
               ${b.assignedStaffName || 'Belum ditugaskan'}
             </span>
           </td>
@@ -1389,7 +1389,7 @@ const initialSettings = await getSettings();
           <td class="py-3 px-4 align-top text-right">
             <button
               type="button"
-              class="btn-manage-booking bg-[#164E2E] hover:bg-[#143d24] text-white font-bold px-3 py-1.5 rounded-full text-xs shadow-sm"
+              class="btn-manage-booking bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-3 py-1.5 rounded-full text-xs shadow-sm"
               data-id="${b.id}"
             >
               Kelola
@@ -1501,9 +1501,9 @@ const initialSettings = await getSettings();
 
   document.querySelectorAll('.btn-filter-status').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.btn-filter-status').forEach((b) => b.classList.replace('bg-[#164E2E]', 'bg-stone-100'));
+      document.querySelectorAll('.btn-filter-status').forEach((b) => b.classList.replace('bg-[#1B64A7]', 'bg-stone-100'));
       document.querySelectorAll('.btn-filter-status').forEach((b) => b.classList.replace('text-white', 'text-stone-700'));
-      btn.classList.replace('bg-stone-100', 'bg-[#164E2E]');
+      btn.classList.replace('bg-stone-100', 'bg-[#1B64A7]');
       btn.classList.replace('text-stone-700', 'text-white');
       currentFilter = btn.getAttribute('data-status') || 'all';
       currentPage = 1;
@@ -1571,7 +1571,7 @@ const initialSettings = await getSettings();
     if (url) {
       box.innerHTML = `<img id="img-logo-preview" src="${url}" alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" onerror="this.onerror=null; this.src=''; this.alt='Gagal memuat gambar';" />`;
     } else {
-      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-serif font-bold text-[#164E2E] italic">${siteName}</span>`;
+      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-serif font-bold text-[#1B64A7] italic">${siteName}</span>`;
     }
   };
 
@@ -1908,18 +1908,18 @@ const initialSettings = await getSettings();
             <div class="p-5 space-y-2">
               <div class="flex items-center justify-between">
                 <span class="text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-700 px-2 py-0.5 rounded">${s.category}</span>
-                <span class="text-[10px] font-bold ${s.isActive ? 'text-[#164E2E] bg-emerald-100' : 'text-stone-500 bg-stone-200'} px-2 py-0.5 rounded-full">
+                <span class="text-[10px] font-bold ${s.isActive ? 'text-[#2C857A] bg-[#E6F7F5]' : 'text-stone-500 bg-stone-200'} px-2 py-0.5 rounded-full">
                   ${s.isActive ? 'Aktif' : 'Nonaktif'}
                 </span>
               </div>
               <h3 class="font-serif font-bold text-stone-900 text-base">${s.name}</h3>
-              <p class="text-[#164E2E] font-extrabold text-base">Rp ${Number(s.price).toLocaleString('id-ID')}</p>
+              <p class="text-[#1B64A7] font-extrabold text-base">Rp ${Number(s.price).toLocaleString('id-ID')}</p>
               <p class="text-xs text-stone-500">${s.duration}</p>
               <p class="text-xs text-stone-600 line-clamp-2">${s.description || '-'}</p>
             </div>
           </div>
           <div class="p-5 pt-0 border-t border-stone-100 mt-2 flex items-center justify-end gap-2">
-            <button type="button" class="btn-edit-service text-xs font-semibold text-[#164E2E] hover:text-emerald-700 px-3 py-1.5 rounded-full border border-stone-200 hover:bg-stone-50" data-id="${s.id}">Edit</button>
+            <button type="button" class="btn-edit-service text-xs font-semibold text-[#1B64A7] hover:text-[#134B80] px-3 py-1.5 rounded-full border border-stone-200 hover:bg-stone-50" data-id="${s.id}">Edit</button>
             <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-full border border-rose-200 hover:bg-rose-50" data-id="${s.id}">Hapus</button>
           </div>
         </div>
@@ -2045,14 +2045,14 @@ const initialSettings = await getSettings();
           <td class="py-3 px-4 font-mono font-bold text-stone-800">${st.id}</td>
           <td class="py-3 px-4 font-bold text-stone-900">${st.name}</td>
           <td class="py-3 px-4 text-stone-600">${st.role}</td>
-          <td class="py-3 px-4 font-mono text-[#22C55E]">${st.phone}</td>
+          <td class="py-3 px-4 font-mono text-[#36A496]">${st.phone}</td>
           <td class="py-3 px-4">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.status === 'Tersedia' ? 'bg-emerald-100 text-[#164E2E]' : st.status === 'Sedang Bertugas' ? 'bg-blue-100 text-blue-800' : 'bg-stone-200 text-stone-700'}">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.status === 'Tersedia' ? 'bg-[#E6F7F5] text-[#2C857A]' : st.status === 'Sedang Bertugas' ? 'bg-blue-100 text-blue-800' : 'bg-stone-200 text-stone-700'}">
               ${st.status}
             </span>
           </td>
           <td class="py-3 px-4 text-right">
-            <button type="button" class="btn-edit-staff text-xs font-semibold text-[#164E2E] hover:text-emerald-700 mr-2" data-id="${st.id}">Edit</button>
+            <button type="button" class="btn-edit-staff text-xs font-semibold text-[#1B64A7] hover:text-[#134B80] mr-2" data-id="${st.id}">Edit</button>
             <button type="button" class="btn-delete-staff text-xs font-semibold text-rose-600 hover:text-rose-700" data-id="${st.id}">Hapus</button>
           </td>
         </tr>

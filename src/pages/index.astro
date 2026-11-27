@@ -35,8 +35,8 @@ const settings = await getSettings();
 
             <!-- Floating Badge Accent -->
             <div class="absolute -bottom-4 -right-2 sm:bottom-6 sm:-right-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-xl border border-stone-100 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-[#22C55E]/15 text-[#164E2E] flex items-center justify-center font-bold">
-                <svg class="w-5 h-5 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <div class="w-10 h-10 rounded-full bg-[#36A496]/15 text-[#1B64A7] flex items-center justify-center font-bold">
+                <svg class="w-5 h-5 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                 </svg>
               </div>
@@ -49,14 +49,14 @@ const settings = await getSettings();
 
           <!-- Right: Editorial Serif Headline & CTA -->
           <div class="lg:col-span-6 space-y-6 text-center lg:text-left pt-4 lg:pt-0">
-            <div class="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-200/80 text-[#164E2E] text-xs font-semibold px-3.5 py-1.5 rounded-full">
-              <span class="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse"></span>
+            <div class="inline-flex items-center gap-2 bg-sky-50 border border-sky-200/80 text-[#1B64A7] text-xs font-semibold px-3.5 py-1.5 rounded-full">
+              <span class="w-2 h-2 rounded-full bg-[#36A496] animate-pulse"></span>
               {settings.hero.badge || 'Layanan Home Care Medis Bersertifikasi'}
             </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#164E2E] leading-[1.15] tracking-tight scroll-split-words">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-[#1B64A7] leading-[1.15] tracking-tight scroll-split-words">
               <em class="font-serif italic font-normal text-stone-700">{settings.hero.headlinePrefix || 'Caring for You'}</em><br />
-              Like <span class="font-serif italic text-[#22C55E]">{settings.hero.headlineAccent || 'Family'}</span>
+              Like <span class="font-serif italic text-[#36A496]">{settings.hero.headlineAccent || 'Family'}</span>
             </h1>
 
             <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-xl mx-auto lg:mx-0">
@@ -67,7 +67,7 @@ const settings = await getSettings();
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
               <a
                 href="#layanan"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-[#22C55E]/25 hover:shadow-xl transition-all text-sm tracking-wide"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-[#1B64A7]/25 hover:shadow-xl transition-all text-sm tracking-wide"
               >
                 <span>Pesan Layanan Medis</span>
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -80,7 +80,7 @@ const settings = await getSettings();
                 id="btn-hero-lacak"
                 class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-stone-50 text-stone-700 font-semibold px-7 py-4 rounded-full border border-stone-300 shadow-sm transition-all text-sm"
               >
-                <svg class="w-4 h-4 text-[#22C55E]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <svg class="w-4 h-4 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
                 </svg>
                 <span>Lacak Reservasi</span>
@@ -90,15 +90,15 @@ const settings = await getSettings();
             <!-- 3 Stat Metrics with Animated Count-up -->
             <div id="hero-stats-container" class="grid grid-cols-3 gap-4 pt-8 border-t border-stone-200 text-left">
               <div>
-                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E] stat-number" data-target={settings.hero.stat1Value}>{settings.hero.stat1Value}</p>
+                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7] stat-number" data-target={settings.hero.stat1Value}>{settings.hero.stat1Value}</p>
                 <p class="text-[11px] text-stone-500 font-medium">{settings.hero.stat1Label}</p>
               </div>
               <div>
-                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E] stat-number" data-target={settings.hero.stat2Value}>{settings.hero.stat2Value}</p>
+                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7] stat-number" data-target={settings.hero.stat2Value}>{settings.hero.stat2Value}</p>
                 <p class="text-[11px] text-stone-500 font-medium">{settings.hero.stat2Label}</p>
               </div>
               <div>
-                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E] stat-number" data-target={settings.hero.stat3Value}>{settings.hero.stat3Value}</p>
+                <p class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7] stat-number" data-target={settings.hero.stat3Value}>{settings.hero.stat3Value}</p>
                 <p class="text-[11px] text-stone-500 font-medium">{settings.hero.stat3Label}</p>
               </div>
             </div>
@@ -118,7 +118,7 @@ const settings = await getSettings();
           <!-- Card 1 -->
           <div class="quick-action-card motion-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm space-y-3">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-full bg-emerald-50 text-[#22C55E] flex items-center justify-center font-bold text-sm">
+              <span class="w-8 h-8 rounded-full bg-sky-50 text-[#1B64A7] flex items-center justify-center font-bold text-sm">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
                 </svg>
@@ -128,7 +128,7 @@ const settings = await getSettings();
             <p class="text-xs text-stone-500 leading-relaxed">
               Tim nakes kami lulus uji kompetensi dan memiliki STR aktif dari Kemenkes RI.
             </p>
-            <a href="#layanan" class="inline-block text-xs font-bold bg-[#22C55E] hover:bg-[#16a34a] text-white px-4 py-1.5 rounded-full transition-colors">
+            <a href="#layanan" class="inline-block text-xs font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-4 py-1.5 rounded-full transition-colors">
               Pilih Layanan
             </a>
           </div>
@@ -136,7 +136,7 @@ const settings = await getSettings();
           <!-- Card 2 -->
           <div class="quick-action-card motion-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm space-y-3">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-full bg-emerald-50 text-[#22C55E] flex items-center justify-center font-bold text-sm">
+              <span class="w-8 h-8 rounded-full bg-sky-50 text-[#1B64A7] flex items-center justify-center font-bold text-sm">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 0 1-2.555-.337A5.972 5.972 0 0 1 5.41 20.97a5.969 5.969 0 0 1-.474-.065 4.48 4.48 0 0 0 .978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25Z" />
                 </svg>
@@ -146,7 +146,7 @@ const settings = await getSettings();
             <p class="text-xs text-stone-500 leading-relaxed">
               Konsultasikan keluhan pasien via WhatsApp langsung dengan tim medis klinik.
             </p>
-            <a href={`https://wa.me/${settings.hotline.replace(/[^0-9]/g, '')}`} target="_blank" class="inline-block text-xs font-bold bg-[#22C55E] hover:bg-[#16a34a] text-white px-4 py-1.5 rounded-full transition-colors">
+            <a href={`https://wa.me/${settings.hotline.replace(/[^0-9]/g, '')}`} target="_blank" class="inline-block text-xs font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-4 py-1.5 rounded-full transition-colors">
               Chat WhatsApp
             </a>
           </div>
@@ -154,7 +154,7 @@ const settings = await getSettings();
           <!-- Card 3 -->
           <div class="quick-action-card motion-card bg-white rounded-2xl p-6 border border-stone-200/80 shadow-sm space-y-3">
             <div class="flex items-center gap-3">
-              <span class="w-8 h-8 rounded-full bg-emerald-50 text-[#22C55E] flex items-center justify-center font-bold text-sm">
+              <span class="w-8 h-8 rounded-full bg-sky-50 text-[#1B64A7] flex items-center justify-center font-bold text-sm">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 9v7.5" />
                 </svg>
@@ -164,7 +164,7 @@ const settings = await getSettings();
             <p class="text-xs text-stone-500 leading-relaxed">
               Tentukan hari dan jam kedatangan perawat ke rumah sesuai kenyamanan Anda.
             </p>
-            <a href="#kontak" class="inline-block text-xs font-bold bg-[#22C55E] hover:bg-[#16a34a] text-white px-4 py-1.5 rounded-full transition-colors">
+            <a href="#kontak" class="inline-block text-xs font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-4 py-1.5 rounded-full transition-colors">
               Booking Jadwal
             </a>
           </div>
@@ -180,10 +180,10 @@ const settings = await getSettings();
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-5 space-y-2">
-            <span class="text-xs font-bold uppercase tracking-widest text-[#22C55E] block">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#36A496] block">
               BEGIN YOUR JOURNEY AT
             </span>
-            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#164E2E] leading-tight scroll-split-words">
+            <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#1B64A7] leading-tight scroll-split-words">
               {settings.siteName} <span class="font-serif italic font-normal text-stone-700">{settings.siteSubtitle || 'Integrated Healthcare'}</span>
             </h2>
           </div>
@@ -224,13 +224,13 @@ const settings = await getSettings();
     <!-- ======================================================== -->
     <!-- SECTION 3: COMPREHENSIVE SERVICES (Photo Cards + 01-04)  -->
     <!-- ======================================================== -->
-    <section id="layanan" class="py-20 bg-stone-50 border-y border-stone-200/80 scroll-mt-12 scroll-reveal-section">
+    <section id="layanan" class="py-20 bg-slate-50 border-y border-slate-200/80 scroll-mt-12 scroll-reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         <div class="text-center max-w-2xl mx-auto space-y-2">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#22C55E] block">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#36A496] block">
             DISCOVER OUR EXPERTISE
           </span>
-          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#164E2E] scroll-split-words">
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#1B64A7] scroll-split-words">
             Our Comprehensive <span class="font-serif italic font-normal text-stone-700">Services</span>
           </h2>
           <p class="text-xs sm:text-sm text-stone-500">
@@ -238,7 +238,7 @@ const settings = await getSettings();
           </p>
         </div>
 
-        <!-- 4 Photo Cards Grid with Green Number Pills (As in reference image) -->
+        <!-- 4 Photo Cards Grid with Teal/Blue Number Pills -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {
             services.map((service, index) => {
@@ -252,9 +252,9 @@ const settings = await getSettings();
               const photo = service.imageUrl || defaultPhotos[index % defaultPhotos.length];
 
               return (
-                <div class="service-card motion-card bg-white rounded-3xl overflow-hidden border border-stone-200/90 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group">
+                <div class="service-card motion-card bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between group">
                   <!-- Image Header -->
-                  <div class="relative h-48 overflow-hidden bg-stone-100">
+                  <div class="relative h-48 overflow-hidden bg-slate-100">
                     <img
                       src={photo}
                       alt={service.name}
@@ -262,17 +262,17 @@ const settings = await getSettings();
                       decoding="async"
                       class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-[#164E2E] uppercase">
+                    <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2.5 py-1 rounded-full text-[10px] font-bold text-[#1B64A7] uppercase">
                       {service.category}
                     </div>
                   </div>
 
                   <!-- Content Body -->
                   <div class="p-6 space-y-3 flex-grow">
-                    <h3 class="font-serif font-bold text-base text-stone-900 group-hover:text-[#164E2E] transition-colors leading-snug">
+                    <h3 class="font-serif font-bold text-base text-stone-900 group-hover:text-[#1B64A7] transition-colors leading-snug">
                       {service.name}
                     </h3>
-                    <p class="text-lg font-extrabold text-[#164E2E]">
+                    <p class="text-lg font-extrabold text-[#1B64A7]">
                       Rp {service.price.toLocaleString('id-ID')}
                     </p>
                     <p class="text-xs text-stone-500 line-clamp-2">
@@ -280,14 +280,14 @@ const settings = await getSettings();
                     </p>
                   </div>
 
-                  <!-- Footer with Green Number Pill & Button -->
-                  <div class="p-6 pt-0 flex items-center justify-between border-t border-stone-100 mt-2">
-                    <span class="service-num-pill w-8 h-8 rounded-full border-2 border-[#22C55E] text-[#164E2E] font-bold text-xs flex items-center justify-center">
+                  <!-- Footer with Teal Number Pill & Blue Button -->
+                  <div class="p-6 pt-0 flex items-center justify-between border-t border-slate-100 mt-2">
+                    <span class="service-num-pill w-8 h-8 rounded-full border-2 border-[#36A496] text-[#1B64A7] font-bold text-xs flex items-center justify-center">
                       {numStr}
                     </span>
                     <button
                       type="button"
-                      class="btn-select-service bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold text-xs px-4 py-2 rounded-full shadow-sm transition-colors"
+                      class="btn-select-service bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold text-xs px-4 py-2 rounded-full shadow-sm transition-colors"
                       data-id={service.id}
                       data-name={service.name}
                       data-price={service.price}
@@ -304,27 +304,27 @@ const settings = await getSettings();
     </section>
 
     <!-- ======================================================== -->
-    <!-- SECTION 4: MISSION STATEMENT (Forest Green Banner)       -->
+    <!-- SECTION 4: MISSION STATEMENT (Deep Blue Gradient Banner) -->
     <!-- ======================================================== -->
     <section id="misi" class="py-16 scroll-reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="relative bg-[#164E2E] text-white rounded-3xl p-8 sm:p-14 overflow-hidden shadow-2xl">
+        <div class="relative bg-gradient-to-br from-[#1B64A7] via-[#134B80] to-[#0C2D4D] text-white rounded-3xl p-8 sm:p-14 overflow-hidden shadow-2xl">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
             
             <div class="lg:col-span-8 space-y-4">
-              <span class="text-xs font-bold text-[#4ade80] uppercase tracking-widest block">
+              <span class="text-xs font-bold text-[#36A496] uppercase tracking-widest block">
                 OUR CORE COMMITMENT
               </span>
               <h2 class="text-3xl sm:text-4xl font-serif font-bold text-white leading-tight scroll-split-words">
-                Our Mission <span class="font-serif italic font-normal text-emerald-200">Statement</span>
+                Our Mission <span class="font-serif italic font-normal text-sky-200">Statement</span>
               </h2>
-              <p class="text-sm text-emerald-100/90 leading-relaxed max-w-2xl">
+              <p class="text-sm text-sky-100/90 leading-relaxed max-w-2xl">
                 Memberikan ketenangan bagi keluarga melalui pelayanan home care berkualitas tinggi, berintegritas medis, dan berstandar rumah sakit. Kami percaya setiap pasien berhak mendapatkan perawatan terbaik dalam kehangatan rumah sendiri.
               </p>
               <div class="pt-2">
                 <a
                   href="#kontak"
-                  class="inline-flex items-center gap-2 bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2.5 rounded-full text-xs shadow-md transition-all"
+                  class="inline-flex items-center gap-2 bg-[#36A496] hover:bg-[#2C857A] text-white font-bold px-6 py-2.5 rounded-full text-xs shadow-md transition-all"
                 >
                   Konsultasi Sekarang
                 </a>
@@ -336,7 +336,7 @@ const settings = await getSettings();
               <!-- Overlapping Circular Badge -->
               <a
                 href="#layanan"
-                class="absolute -left-2 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#22C55E] text-white flex flex-col items-center justify-center p-2 text-center shadow-xl border-4 border-[#164E2E] hover:scale-105 transition-transform cursor-pointer group"
+                class="absolute -left-2 sm:-left-6 top-1/2 -translate-y-1/2 z-20 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-[#36A496] text-white flex flex-col items-center justify-center p-2 text-center shadow-xl border-4 border-[#0C2D4D] hover:scale-105 transition-transform cursor-pointer group"
               >
                 <span class="text-[10px] sm:text-[11px] font-bold uppercase leading-tight group-hover:underline">
                   Pelajari Layanan Kami
@@ -347,7 +347,7 @@ const settings = await getSettings();
               </a>
 
               <!-- Oval Nurse Photo Container with Fallback Protection -->
-              <div class="relative w-44 h-60 sm:w-52 sm:h-72 rounded-[40px] overflow-hidden border-4 border-[#22C55E]/50 shadow-2xl bg-emerald-950 flex items-center justify-center">
+              <div class="relative w-44 h-60 sm:w-52 sm:h-72 rounded-[40px] overflow-hidden border-4 border-[#36A496]/50 shadow-2xl bg-sky-950 flex items-center justify-center">
                 <img
                   src={settings.images?.missionImage || 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80'}
                   alt="Tenaga perawat berdedikasi"
@@ -398,10 +398,10 @@ const settings = await getSettings();
             <!-- Right: Clean Booking Form -->
             <div class="lg:col-span-7 p-8 sm:p-12 space-y-6">
               <div>
-                <span class="text-xs font-bold text-[#22C55E] uppercase tracking-widest block">
+                <span class="text-xs font-bold text-[#36A496] uppercase tracking-widest block">
                   NEED ASSISTANCE?
                 </span>
-                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#164E2E] scroll-split-words">
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7] scroll-split-words">
                   Send Us a <span class="font-serif italic font-normal text-stone-700">Message / Booking</span>
                 </h2>
                 <p class="text-xs text-stone-500 mt-1">
@@ -417,7 +417,7 @@ const settings = await getSettings();
                     id="emb-service-id"
                     name="serviceId"
                     required
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-medium"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none font-medium"
                   >
                     {services.map((s) => (
                       <option value={s.id} data-price={s.price}>
@@ -435,7 +435,7 @@ const settings = await getSettings();
                       name="patientName"
                       required
                       placeholder="Nama lengkap pasien"
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                   <div>
@@ -444,7 +444,7 @@ const settings = await getSettings();
                       type="number"
                       name="patientAge"
                       placeholder="60"
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                 </div>
@@ -456,7 +456,7 @@ const settings = await getSettings();
                     name="patientPhone"
                     required
                     placeholder="081234567890"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none font-mono"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono"
                   />
                 </div>
 
@@ -467,7 +467,7 @@ const settings = await getSettings();
                     required
                     rows="2"
                     placeholder="Jalan, nomor rumah, RT/RW, kelurahan..."
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   ></textarea>
                 </div>
 
@@ -479,7 +479,7 @@ const settings = await getSettings();
                       name="bookingDate"
                       id="emb-booking-date"
                       required
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                   <div>
@@ -487,7 +487,7 @@ const settings = await getSettings();
                     <select
                       name="bookingTime"
                       required
-                      class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     >
                       <option value="08:00 WIB">Pagi (08:00 WIB)</option>
                       <option value="10:00 WIB">Pagi (10:00 WIB)</option>
@@ -504,14 +504,14 @@ const settings = await getSettings();
                     type="text"
                     name="medicalNotes"
                     placeholder="Contoh: Ganti balutan post-op diabetes hari ke-3"
-                    class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
                   />
                 </div>
 
                 <div class="pt-2">
                   <button
                     type="submit"
-                    class="w-full bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold py-3.5 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase"
+                    class="w-full bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold py-3.5 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase"
                   >
                     Kirim Permintaan Booking &rarr;
                   </button>
@@ -530,14 +530,14 @@ const settings = await getSettings();
       class="fixed bottom-6 right-6 z-40 transform translate-y-24 opacity-0 transition-all duration-500 pointer-events-none"
       aria-label="Aksi Cepat Pesan Layanan"
     >
-      <div class="bg-[#164E2E]/95 backdrop-blur-md text-white p-2 pl-4 rounded-full shadow-2xl border border-emerald-500/40 flex items-center gap-3 pointer-events-auto hover:shadow-[#22C55E]/30 transition-all">
+      <div class="bg-[#0C2D4D]/95 backdrop-blur-md text-white p-2 pl-4 rounded-full shadow-2xl border border-sky-500/40 flex items-center gap-3 pointer-events-auto hover:shadow-[#1B64A7]/30 transition-all">
         <div class="flex items-center gap-2">
-          <span class="w-2.5 h-2.5 rounded-full bg-[#22C55E] animate-ping"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-[#36A496] animate-ping"></span>
           <span class="text-xs font-bold tracking-wide">Butuh Perawat Segera?</span>
         </div>
         <a
           href="#kontak"
-          class="bg-[#22C55E] hover:bg-[#16a34a] text-white text-xs font-bold px-4 py-2 rounded-full transition-transform active:scale-95 flex items-center gap-1.5 shadow"
+          class="bg-[#36A496] hover:bg-[#2C857A] text-white text-xs font-bold px-4 py-2 rounded-full transition-transform active:scale-95 flex items-center gap-1.5 shadow"
         >
           <span>Pesan Sekarang</span>
           <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -552,14 +552,14 @@ const settings = await getSettings();
   <Footer />
 
   <!-- MODAL FAST BOOKING (Ketika klik tombol 'Pesan Layanan' di kartu layanan) -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-xl w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200" data-lenis-prevent>
-      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200" data-lenis-prevent>
+      <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 class="font-serif italic font-bold text-lg">Pesan Kunjungan Nakes</h3>
-          <p class="text-xs text-emerald-200">Kunjungan langsung ke rumah tanpa perlu registrasi</p>
+          <p class="text-xs text-sky-200">Kunjungan langsung ke rumah tanpa perlu registrasi</p>
         </div>
-        <button type="button" id="btn-close-booking" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white transition-colors">
+        <button type="button" id="btn-close-booking" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white transition-colors">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -575,7 +575,7 @@ const settings = await getSettings();
             id="input-service-id"
             name="serviceId"
             required
-            class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#22C55E] outline-none"
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-stone-800 font-medium focus:ring-2 focus:ring-[#1B64A7] outline-none"
           >
             {services.map((s) => (
               <option value={s.id} data-price={s.price}>
@@ -633,37 +633,37 @@ const settings = await getSettings();
           <input type="text" name="medicalNotes" placeholder="Keluhan medis yang perlu ditangani..." class="w-full bg-white border border-stone-300 rounded-xl px-3.5 py-2 text-xs outline-none" />
         </div>
 
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between">
-          <span class="text-xs text-[#164E2E] font-medium">Tarif Kunjungan:</span>
-          <p id="label-estimated-price" class="text-lg font-extrabold text-[#164E2E]">Rp 150.000</p>
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 flex items-center justify-between">
+          <span class="text-xs text-[#1B64A7] font-medium">Tarif Kunjungan:</span>
+          <p id="label-estimated-price" class="text-lg font-extrabold text-[#1B64A7]">Rp 150.000</p>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-3">
           <button type="button" id="btn-cancel-booking" class="px-4 py-2 rounded-full text-xs font-semibold text-stone-600 hover:bg-stone-100">Batal</button>
-          <button type="submit" id="btn-submit-booking" class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2.5 rounded-full text-xs shadow-md transition-all">Konfirmasi Reservasi</button>
+          <button type="submit" id="btn-submit-booking" class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-6 py-2.5 rounded-full text-xs shadow-md transition-all">Konfirmasi Reservasi</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- MODAL SUKSES BOOKING -->
-  <div id="success-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-lg w-full border border-stone-200 shadow-2xl p-6 sm:p-8 space-y-6 text-center animate-in zoom-in-95 duration-200" data-lenis-prevent>
-      <div class="w-16 h-16 bg-emerald-100 text-[#22C55E] rounded-full flex items-center justify-center mx-auto shadow-inner">
-        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+  <div id="success-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl p-6 sm:p-8 space-y-6 text-center animate-in zoom-in-95 duration-200" data-lenis-prevent>
+      <div class="w-16 h-16 bg-sky-100 text-[#1B64A7] rounded-full flex items-center justify-center mx-auto shadow-inner">
+        <svg class="w-8 h-8 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
           <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
         </svg>
       </div>
 
       <div class="space-y-1">
-        <h3 class="text-xl font-serif font-bold text-[#164E2E]">Reservasi Kunjungan Berhasil!</h3>
+        <h3 class="text-xl font-serif font-bold text-[#1B64A7]">Reservasi Kunjungan Berhasil!</h3>
         <p class="text-xs text-stone-500">Nomor pesanan Anda telah tersimpan di sistem.</p>
       </div>
 
-      <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-left space-y-2 text-xs">
-        <div class="flex justify-between border-b border-stone-200 pb-2">
+      <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2 text-xs">
+        <div class="flex justify-between border-b border-slate-200 pb-2">
           <span class="text-stone-500">Nomor Reservasi:</span>
-          <span id="succ-booking-id" class="font-mono font-bold text-[#164E2E] text-sm">HC-XXXX</span>
+          <span id="succ-booking-id" class="font-mono font-bold text-[#1B64A7] text-sm">HC-XXXX</span>
         </div>
         <div class="flex justify-between">
           <span class="text-stone-500">Nama Pasien:</span>
@@ -684,14 +684,14 @@ const settings = await getSettings();
           id="btn-whatsapp-confirm"
           href="#"
           target="_blank"
-          class="w-full inline-flex items-center justify-center gap-2 bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold py-3.5 px-4 rounded-full text-xs shadow-md transition-colors tracking-wide"
+          class="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold py-3.5 px-4 rounded-full text-xs shadow-md transition-colors tracking-wide"
         >
           Kirim Rincian ke WhatsApp Admin
         </a>
         <button
           type="button"
           id="btn-succ-lacak"
-          class="w-full bg-stone-100 hover:bg-stone-200 text-stone-800 font-semibold py-2.5 px-4 rounded-full text-xs transition-colors"
+          class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 px-4 rounded-full text-xs transition-colors"
         >
           Lihat & Lacak Status Reservasi Ini
         </button>
@@ -700,14 +700,14 @@ const settings = await getSettings();
   </div>
 
   <!-- MODAL PELACAKAN MANDIRI -->
-  <div id="tracking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-stone-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white rounded-3xl max-w-xl w-full border border-stone-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200" data-lenis-prevent>
-      <div class="bg-[#164E2E] text-white px-6 py-4 flex items-center justify-between">
+  <div id="tracking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200" data-lenis-prevent>
+      <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h3 class="font-serif italic font-bold text-base">Pelacakan Status Reservasi</h3>
-          <p class="text-xs text-emerald-200">Pantau penugasan perawat dan rekam tanda vital</p>
+          <p class="text-xs text-sky-200">Pantau penugasan perawat dan rekam tanda vital</p>
         </div>
-        <button type="button" id="btn-close-tracking" class="p-1 rounded-full hover:bg-[#143d24] text-emerald-200 hover:text-white">
+        <button type="button" id="btn-close-tracking" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -720,12 +720,12 @@ const settings = await getSettings();
             type="text"
             id="input-track-query"
             placeholder="Masukkan Kode Booking (HC-...) atau No. WA"
-            class="flex-1 bg-stone-50 border border-stone-300 rounded-full px-4 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#22C55E] outline-none"
+            class="flex-1 bg-slate-50 border border-slate-300 rounded-full px-4 py-2.5 text-xs text-stone-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
           />
           <button
             type="button"
             id="btn-do-track"
-            class="bg-[#22C55E] hover:bg-[#16a34a] text-white font-bold px-6 py-2.5 rounded-full text-xs transition-colors flex items-center gap-1.5"
+            class="bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold px-6 py-2.5 rounded-full text-xs transition-colors flex items-center gap-1.5"
           >
             Lacak
           </button>
@@ -1132,22 +1132,22 @@ const settings = await getSettings();
       const item = json.data[0];
       if (resultBox) {
         resultBox.innerHTML = `
-          <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 text-xs space-y-3">
-            <div class="flex justify-between items-center border-b border-stone-200 pb-2">
-              <span class="font-mono font-bold text-stone-900">${item.id}</span>
-              <span class="bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded text-[11px]">${item.status}</span>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-3">
+            <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+              <span class="font-mono font-bold text-slate-900">${item.id}</span>
+              <span class="bg-sky-100 text-[#1B64A7] font-bold px-2 py-0.5 rounded text-[11px]">${item.status}</span>
             </div>
-            <div class="grid grid-cols-2 gap-2 text-stone-700">
+            <div class="grid grid-cols-2 gap-2 text-slate-700">
               <div><strong>Pasien:</strong> ${item.patientName}</div>
               <div><strong>Layanan:</strong> ${item.serviceName}</div>
               <div><strong>Jadwal:</strong> ${item.bookingDate} (${item.bookingTime})</div>
               <div><strong>Nakes:</strong> ${item.assignedStaffName || 'Sedang proses penugasan...'}</div>
             </div>
             ${item.vitalSigns ? `
-              <div class="bg-white p-2.5 rounded-xl border border-emerald-100 text-[11px] space-y-1">
-                <span class="font-bold text-[#164E2E]">Rekam TTV:</span>
+              <div class="bg-white p-2.5 rounded-xl border border-sky-100 text-[11px] space-y-1">
+                <span class="font-bold text-[#1B64A7]">Rekam TTV:</span>
                 <p>TD: ${item.vitalSigns.bloodPressure || '-'} | Nadi: ${item.vitalSigns.heartRate || '-'}x/m | Suhu: ${item.vitalSigns.temperature || '-'}°C | SpO2: ${item.vitalSigns.spO2 || '-'}%</p>
-                ${item.clinicalNotes ? `<p class="text-stone-500"><em>${item.clinicalNotes}</em></p>` : ''}
+                ${item.clinicalNotes ? `<p class="text-slate-500"><em>${item.clinicalNotes}</em></p>` : ''}
               </div>
             ` : ''}
           </div>
