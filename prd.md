@@ -162,7 +162,7 @@ ZONA BAWAH: MASTER CONTEXT & LOGIKA SISTEM TERKINI (LIVING CONTEXT)
 ================================================================================
 - Status Lingkungan: Development Lokal (Astro JS v4/v5 Hybrid SSR)
 - Jalur Penyimpanan: Embedded JSON DB (`src/data/db.json` dengan adapter mutasi atomik)
-- Autentikasi Pengelola: Dynamic PIN di `db.json` (`settings.adminPin`, default: `123456`)
+- Autentikasi Pengelola: Dynamic Single PIN di `db.json` / Neon (`settings.adminPin`, PIN aktif saat ini: `748596`, terupdate instan via Dashboard)
 - Struktur Pengaturan Web: Site Name, Tagline, Hotline WhatsApp, Jam Pelayanan, Hero Headline/Subheadline/Badge, dan 3 Metrik Kepercayaan.
 - Koleksi Tambahan: `settings` (Konfigurasi umum & CMS halaman utama)
 - API CMS Tambahan: `/api/settings` (GET/PATCH), `/api/services` (POST), `/api/services/[id]` (PATCH/DELETE), `/api/staff` (POST), `/api/staff/[id]` (PATCH/DELETE).
