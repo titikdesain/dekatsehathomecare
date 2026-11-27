@@ -5,15 +5,28 @@ import type { DatabaseSchema, Service, Staff, Booking, Settings } from './db';
 let cachedSql: any = null;
 let initialized = false;
 
+// Helper to get Neon connection URL across all standard Vercel variable variations
+export function getNeonDatabaseUrl(): string | undefined {
+  return (
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.STORAGE_URL ||
+    process.env.STORAGE_DATABASE_URL ||
+    process.env.STORAGE_POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL
+  );
+}
+
 export function isNeonConfigured(): boolean {
-  const url = process.env.DATABASE_URL;
+  const url = getNeonDatabaseUrl();
   return typeof url === 'string' && url.trim().length > 0 && url.startsWith('postgres');
 }
 
 export function getNeonSql() {
   if (!isNeonConfigured()) return null;
   if (!cachedSql) {
-    cachedSql = neon(process.env.DATABASE_URL!);
+    const url = getNeonDatabaseUrl()!;
+    cachedSql = neon(url);
   }
   return cachedSql;
 }
