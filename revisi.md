@@ -62,8 +62,15 @@ Agar aplikasi fleksibel, kita buat lapisan database "Dual-Engine":
 - Kompilasi build Astro diuji lolos 0 error sebelum siap di-push ke GitHub.
 
 --------------------------------------------------------------------------------
-5. PERSETUJUAN PENGGUNA
+5. LOG PERBAIKAN STABILITAS & FITUR UPLOAD (v1.8.2)
 --------------------------------------------------------------------------------
-Jika rancangan implementasi ini sudah sesuai dengan yang Anda harapkan, silakan berikan konfirmasi dengan mengetik:
-"OKE TERAPKAN"
-Maka saya akan segera mengeksekusi instalasi adapter Vercel, driver Neon, setup database hybrid, dan pembaruan nama brand Dekat Sehat Home Care.
+1. Perbaikan Upload Logo & Foto:
+   - Akar masalah: Di Vercel Serverless, filesystem bersifat read-only sehingga penulisan ke /public/uploads gagal (EROFS). Selain itu, perubahan belum tersimpan jika tombol simpan di bawah belum diklik.
+   - Solusi: Menggunakan FileReader API berbasis browser untuk mengonversi gambar ke Base64 Data URL secara instan, melakukan optimasi/kompresi kanvas, dan auto-save seketika via PATCH /api/settings.
+   - Fallback tangguh: /api/upload kini aman dari crash pada lingkungan serverless.
+2. Token Autentikasi Stateless HMAC-SHA256:
+   - Sesi admin menggunakan cryptographic signed token mandiri sehingga tidak terputus saat request berpindah antar instans lambda Vercel.
+3. Kebijakan PIN Tunggal:
+   - PIN aktif tunggal: 748596, dapat diperbarui kapan saja melalui Dashboard Admin.
+4. Kompatibilitas Node.js 26 Vercel:
+   - Script patch runtime otomatis (scripts/patch-vercel.js) memastikan build di Vercel selalu sukses.
