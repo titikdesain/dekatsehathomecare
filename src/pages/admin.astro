@@ -1132,7 +1132,13 @@ const initialSettings = await getSettings();
     try {
       const res = await authFetch('/api/settings');
       const json = await res.json();
-      if (res.ok && json.success) currentSettings = json.data;
+      if (res.ok && json.success) {
+        currentSettings = json.data;
+        if (currentSettings.adminPin) {
+          const pinInput = document.getElementById('set-admin-pin') as HTMLInputElement | null;
+          if (pinInput) pinInput.value = currentSettings.adminPin;
+        }
+      }
     } catch (e) {
       console.error('Failed to load settings:', e);
     }

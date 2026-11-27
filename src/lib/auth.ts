@@ -77,28 +77,23 @@ export function revokeAdminSession(request: Request): void {
 }
 
 /**
- * Memverifikasi PIN input terhadap PIN aktif di database atau PIN bawaan
+ * Memverifikasi PIN input terhadap PIN aktif di database.
+ * Default tunggal: '748596'.
+ * Jika diganti melalui dashboard admin, otomatis langsung menggunakan PIN baru yang tersimpan di database.
  */
 export async function verifyAdminPin(pin: string): Promise<boolean> {
   if (!pin || typeof pin !== 'string') return false;
   const trimmed = pin.trim();
 
-  // 1. Cek environment variable jika disetel di Vercel
+  // 1. Cek environment variable jika secara eksplisit disetel di hosting
   if (process.env.ADMIN_PIN && trimmed === process.env.ADMIN_PIN.trim()) {
     return true;
   }
 
-  // 2. Cek database
+  // 2. Ambil PIN aktif dari database (Neon Postgres / db.json)
   const settings = await getSettings();
-  const validDbPin = (settings.adminPin || '').trim();
+  const validDbPin = (settings.adminPin || '748596').trim();
 
-  // 3. Verifikasi terhadap PIN database aktif, PIN khusus "748596", atau PIN default "123456"
-  if (validDbPin && trimmed === validDbPin) {
-    return true;
-  }
-  if (trimmed === '748596' || trimmed === '123456') {
-    return true;
-  }
-
-  return false;
+  // 3. Hanya cocokkan secara presisi dengan PIN aktif di database (Tunggal)
+  return trimmed === validDbPin;
 }

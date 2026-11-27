@@ -135,7 +135,7 @@ export const DEFAULT_SETTINGS: Settings = {
   googleMapsEmbedUrl: 'https://maps.google.com/maps?q=Jl.%20Mawar%20Medika%20No.%2018%2C%20Jakarta%20Selatan&t=&z=15&ie=UTF8&iwloc=&output=embed',
   googleMapsLink: 'https://www.google.com/maps/search/?api=1&query=Jl.+Mawar+Medika+No.+18,+Jakarta+Selatan',
   coverageAreaText: 'Wilayah Jangkauan Home Care Jabodetabek',
-  adminPin: '123456',
+  adminPin: '748596',
   hero: {
     badge: 'Layanan Home Care Medis Bersertifikasi Resmi',
     headlinePrefix: 'Dekat Sehat,',
