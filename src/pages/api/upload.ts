@@ -17,8 +17,13 @@ export const POST: APIRoute = async ({ request }) => {
     const contentType = request.headers.get('content-type') || '';
     const uploadsDir = path.resolve(process.cwd(), 'public/uploads');
 
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
+    let canWriteFs = true;
+    try {
+      if (!fs.existsSync(uploadsDir)) {
+        fs.mkdirSync(uploadsDir, { recursive: true });
+      }
+    } catch {
+      canWriteFs = false;
     }
 
     // Skenario 1: FormData (multipart file upload)
@@ -50,12 +55,20 @@ export const POST: APIRoute = async ({ request }) => {
       const filename = `img_${Date.now()}_${safeName}`;
       const fullPath = path.join(uploadsDir, filename);
 
-      fs.writeFileSync(fullPath, buffer);
+      let fileUrl = `data:${file.type || 'image/png'};base64,${buffer.toString('base64')}`;
+      if (canWriteFs) {
+        try {
+          fs.writeFileSync(fullPath, buffer);
+          fileUrl = `/uploads/${filename}`;
+        } catch {
+          // Tetap gunakan Data URL jika penulisan disk gagal
+        }
+      }
 
       return new Response(
         JSON.stringify({
           success: true,
-          url: `/uploads/${filename}`,
+          url: fileUrl,
           filename,
           size: file.size,
         }),
@@ -91,12 +104,20 @@ export const POST: APIRoute = async ({ request }) => {
       const filename = `img_${Date.now()}_${safeName}.${ext}`;
       const fullPath = path.join(uploadsDir, filename);
 
-      fs.writeFileSync(fullPath, buffer);
+      let fileUrl = data;
+      if (canWriteFs) {
+        try {
+          fs.writeFileSync(fullPath, buffer);
+          fileUrl = `/uploads/${filename}`;
+        } catch {
+          // Tetap gunakan Data URL jika penulisan disk gagal
+        }
+      }
 
       return new Response(
         JSON.stringify({
           success: true,
-          url: `/uploads/${filename}`,
+          url: fileUrl,
           filename,
           size: buffer.length,
         }),
