@@ -3,12 +3,13 @@
   "type": "module",
   "version": "1.0.0",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/patch-vercel.js && astro build",
+    "postinstall": "node scripts/patch-vercel.js",
     "preview": "astro preview"
   },
   "dependencies": {
