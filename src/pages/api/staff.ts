@@ -16,7 +16,10 @@ export const GET: APIRoute = async ({ request }) => {
     const staff = await getAllStaff();
     return new Response(JSON.stringify({ success: true, data: staff }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal mengambil daftar tenaga medis' }), {

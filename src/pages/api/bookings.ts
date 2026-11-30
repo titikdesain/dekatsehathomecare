@@ -31,7 +31,10 @@ export const GET: APIRoute = async ({ request, url }) => {
       const bookings = await getAllBookings({ search: query });
       return new Response(JSON.stringify({ success: true, count: bookings.length, data: bookings }), {
         status: 200,
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
       });
     }
 
@@ -50,7 +53,13 @@ export const GET: APIRoute = async ({ request, url }) => {
           totalPages: paginated.totalPages,
           data: paginated.data,
         }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
+        {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json',
+            'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+          },
+        }
       );
     }
 
@@ -58,7 +67,10 @@ export const GET: APIRoute = async ({ request, url }) => {
     const bookings = await getAllBookings({ status, search, phone });
     return new Response(JSON.stringify({ success: true, count: bookings.length, total: bookings.length, data: bookings }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal memuat data reservasi' }), {

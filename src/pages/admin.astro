@@ -1,4 +1,7 @@
 ---
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+
 import Layout from '../layouts/Layout.astro';
 import { getAllServices, getAllStaff, getSettings } from '../lib/db';
 
@@ -23,7 +26,7 @@ const initialSettings = await getSettings();
                 </div>
               )
             }
-            <span class="font-sans font-extrabold text-xl text-white group-hover:text-[#36A496] transition-colors tracking-tight">
+            <span id="header-brand-name" class="font-sans font-extrabold text-xl text-white group-hover:text-[#36A496] transition-colors tracking-tight">
               {initialSettings.siteName}
             </span>
           </a>
@@ -1138,16 +1141,72 @@ const initialSettings = await getSettings();
     return response;
   };
 
+  // Update Live Logo Preview
+  function updateLogoPreview(url: string) {
+    const box = document.getElementById('box-logo-preview');
+    if (!box) return;
+    const siteName = (document.getElementById('set-site-name') as HTMLInputElement)?.value || 'Dekat Sehat Home Care';
+    if (url) {
+      box.innerHTML = `<img id="img-logo-preview" src="${url}" alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" onerror="this.onerror=null; this.src=''; this.alt='Gagal memuat gambar';" />`;
+    } else {
+      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-sans font-extrabold text-[#1B64A7] tracking-tight">${siteName}</span>`;
+    }
+  }
+
+  // Full Auto-Hydration for Settings Form
+  function populateSettingsForm(data: any) {
+    if (!data) return;
+    const setVal = (id: string, val: any) => {
+      const el = document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement | null;
+      if (el && val !== undefined && val !== null) el.value = String(val);
+    };
+
+    setVal('set-site-name', data.siteName);
+    setVal('set-site-subtitle', data.siteSubtitle);
+    setVal('set-tagline', data.tagline);
+    setVal('set-hotline', data.hotline);
+    setVal('set-service-hours', data.serviceHours);
+    setVal('set-clinic-address', data.clinicAddress);
+    setVal('set-maps-embed', data.googleMapsEmbedUrl);
+    setVal('set-maps-link', data.googleMapsLink);
+    setVal('set-coverage-area', data.coverageAreaText);
+    setVal('set-logo-url', data.logoUrl);
+    if (data.adminPin) setVal('set-admin-pin', data.adminPin);
+
+    if (data.hero) {
+      setVal('set-hero-badge', data.hero.badge);
+      setVal('set-hero-prefix', data.hero.headlinePrefix);
+      setVal('set-hero-accent', data.hero.headlineAccent);
+      setVal('set-hero-subheadline', data.hero.subheadline);
+      setVal('set-stat1-val', data.hero.stat1Value);
+      setVal('set-stat1-lbl', data.hero.stat1Label);
+      setVal('set-stat2-val', data.hero.stat2Value);
+      setVal('set-stat2-lbl', data.hero.stat2Label);
+      setVal('set-stat3-val', data.hero.stat3Value);
+      setVal('set-stat3-lbl', data.hero.stat3Label);
+    }
+
+    if (data.images) {
+      setVal('set-img-hero', data.images.heroImage);
+      setVal('set-img-about1', data.images.aboutImage1);
+      setVal('set-img-about2', data.images.aboutImage2);
+      setVal('set-img-mission', data.images.missionImage);
+      setVal('set-img-contact', data.images.contactImage);
+    }
+
+    updateLogoPreview(data.logoUrl || '');
+
+    const headerName = document.getElementById('header-brand-name');
+    if (headerName && data.siteName) headerName.textContent = data.siteName;
+  }
+
   const loadSettings = async () => {
     try {
-      const res = await authFetch('/api/settings');
+      const res = await authFetch('/api/settings?_t=' + Date.now());
       const json = await res.json();
       if (res.ok && json.success) {
         currentSettings = json.data;
-        if (currentSettings.adminPin) {
-          const pinInput = document.getElementById('set-admin-pin') as HTMLInputElement | null;
-          if (pinInput) pinInput.value = currentSettings.adminPin;
-        }
+        populateSettingsForm(currentSettings);
       }
     } catch (e) {
       console.error('Failed to load settings:', e);
@@ -1573,18 +1632,7 @@ const initialSettings = await getSettings();
     return trimmed;
   };
 
-  // Update Live Logo Preview
-  const updateLogoPreview = (url: string) => {
-    const box = document.getElementById('box-logo-preview');
-    if (!box) return;
-    const siteName = (document.getElementById('set-site-name') as HTMLInputElement)?.value || 'Alliance';
-    if (url) {
-      box.innerHTML = `<img id="img-logo-preview" src="${url}" alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" onerror="this.onerror=null; this.src=''; this.alt='Gagal memuat gambar';" />`;
-    } else {
-      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-sans font-extrabold text-[#1B64A7] tracking-tight">${siteName}</span>`;
-    }
-  };
-
+  // Live logo preview setup
   const logoInput = document.getElementById('set-logo-url') as HTMLInputElement | null;
   const logoSpinner = document.getElementById('logo-spinner');
   const uploadLogoFile = document.getElementById('upload-logo-file') as HTMLInputElement | null;
@@ -1654,11 +1702,16 @@ const initialSettings = await getSettings();
         updateLogoPreview('');
       }
       try {
-        await authFetch('/api/settings', {
+        const res = await authFetch('/api/settings', {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ logoUrl: '' }),
         });
+        const json = await res.json();
+        if (json.data) {
+          currentSettings = json.data;
+          populateSettingsForm(currentSettings);
+        }
         alert('Logo berhasil dihapus. Website kini menampilkan teks nama klinik.');
       } catch (err) {
         console.warn('Gagal autosave hapus logo:', err);
@@ -1701,6 +1754,11 @@ const initialSettings = await getSettings();
       });
       const json = await res.json();
       if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan logo ke database.');
+
+      if (json.data) {
+        currentSettings = json.data;
+        populateSettingsForm(currentSettings);
+      }
 
       alert('Logo berhasil diunggah dan langsung aktif tersimpan di seluruh website!');
     } catch (err: any) {
@@ -1877,6 +1935,7 @@ const initialSettings = await getSettings();
       if (!res.ok || !json.success) throw new Error(json.error || 'Gagal menyimpan pengaturan.');
 
       currentSettings = json.data;
+      populateSettingsForm(currentSettings);
       alert('Pengaturan konten, alamat klinik & peta Google Maps berhasil disimpan! Perubahan langsung aktif di web publik.');
     } catch (err: any) {
       alert(err.message || 'Gagal menyimpan.');

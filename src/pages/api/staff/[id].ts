@@ -41,7 +41,10 @@ export const PATCH: APIRoute = async ({ params, request }) => {
 
     return new Response(JSON.stringify({ success: true, data: updated }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal memperbarui data tenaga medis' }), {
@@ -77,6 +80,9 @@ export const DELETE: APIRoute = async ({ params, request }) => {
 
   return new Response(JSON.stringify({ success: true, message: 'Tenaga medis berhasil dihapus' }), {
     status: 200,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    },
   });
 };

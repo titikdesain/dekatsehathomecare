@@ -32,7 +32,13 @@ export const POST: APIRoute = async ({ request }) => {
         expiresIn: session.expiresIn,
         message: 'Autentikasi pengelola berhasil.',
       }),
-      { status: 200, headers: { 'Content-Type': 'application/json' } }
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
     );
   } catch (error) {
     console.error('Login error:', error);

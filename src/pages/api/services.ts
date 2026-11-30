@@ -12,7 +12,10 @@ export const GET: APIRoute = async ({ request, url }) => {
     const services = await getAllServices(includeInactive);
     return new Response(JSON.stringify({ success: true, data: services }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal mengambil daftar layanan' }), {

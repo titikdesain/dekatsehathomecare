@@ -17,7 +17,10 @@ export const GET: APIRoute = async ({ request }) => {
 
     return new Response(JSON.stringify({ success: true, data: safeSettings }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal mengambil pengaturan situs' }), {
@@ -49,7 +52,10 @@ export const PATCH: APIRoute = async ({ request }) => {
     const updated = await updateSettings(body);
     return new Response(JSON.stringify({ success: true, data: updated }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     console.error('API Error update settings:', error);

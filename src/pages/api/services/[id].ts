@@ -50,7 +50,10 @@ export const PATCH: APIRoute = async ({ params, request }) => {
 
     return new Response(JSON.stringify({ success: true, data: updated }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     return new Response(JSON.stringify({ success: false, error: 'Gagal memperbarui paket layanan' }), {
@@ -86,6 +89,9 @@ export const DELETE: APIRoute = async ({ params, request }) => {
 
   return new Response(JSON.stringify({ success: true, message: 'Layanan berhasil dihapus' }), {
     status: 200,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    },
   });
 };

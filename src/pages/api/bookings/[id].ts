@@ -30,7 +30,10 @@ export const GET: APIRoute = async ({ params, request }) => {
 
   return new Response(JSON.stringify({ success: true, data: booking }), {
     status: 200,
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+    },
   });
 };
 
@@ -103,7 +106,10 @@ export const PATCH: APIRoute = async ({ params, request }) => {
     const updated = await updateBooking(id, updates);
     return new Response(JSON.stringify({ success: true, data: updated }), {
       status: 200,
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+      },
     });
   } catch (error) {
     console.error('API Error update booking:', error);
