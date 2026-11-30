@@ -117,7 +117,7 @@ const initialSettings = await getSettings();
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
             </svg>
-            Pengaturan Konten & Gambar
+            Pengaturan Konten & Informasi Klinik
           </button>
 
           <button
@@ -463,116 +463,10 @@ const initialSettings = await getSettings();
               </div>
             </div>
 
-            <!-- Bagian 2: Gambar-Gambar Utama Halaman Depan -->
-            <div class="space-y-4 pt-4 border-t border-slate-200">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider">
-                    2. Pengaturan Gambar & Foto Tampilan Web
-                  </h3>
-                  <p class="text-[11px] text-slate-500">Mendukung unggah file langsung dari perangkat atau tautan Google Drive.</p>
-                </div>
-                <button
-                  type="button"
-                  id="btn-preset-images"
-                  class="text-[11px] font-bold text-[#1B64A7] hover:text-[#36A496] bg-sky-50 border border-sky-200 px-3 py-1.5 rounded-full transition-colors"
-                >
-                  Gunakan Foto Medis HD Standar
-                </button>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-700">1. Foto Utama Hero Banner</label>
-                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
-                      <span>Unggah File</span>
-                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-hero" />
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    id="set-img-hero"
-                    value={initialSettings.images?.heroImage || ''}
-                    placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-700">2. Foto Galeri Tentang Kami 1</label>
-                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
-                      <span>Unggah File</span>
-                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about1" />
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    id="set-img-about1"
-                    value={initialSettings.images?.aboutImage1 || ''}
-                    placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-700">3. Foto Galeri Tentang Kami 2</label>
-                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
-                      <span>Unggah File</span>
-                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-about2" />
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    id="set-img-about2"
-                    value={initialSettings.images?.aboutImage2 || ''}
-                    placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
-                  />
-                </div>
-
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-700">4. Foto Banner Misi Hijau (Nakes Oval)</label>
-                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
-                      <span>Unggah File</span>
-                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-mission" />
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    id="set-img-mission"
-                    value={initialSettings.images?.missionImage || ''}
-                    placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
-                  />
-                </div>
-
-                <div class="sm:col-span-2">
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs font-semibold text-slate-700">5. Foto Samping Formulir Reservasi / Kontak</label>
-                    <label class="text-[10px] font-bold text-[#1B64A7] bg-sky-50 hover:bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-lg cursor-pointer transition-colors">
-                      <span>Unggah File</span>
-                      <input type="file" accept="image/*" class="hidden file-uploader-trigger" data-target="set-img-contact" />
-                    </label>
-                  </div>
-                  <input
-                    type="text"
-                    id="set-img-contact"
-                    value={initialSettings.images?.contactImage || ''}
-                    placeholder="URL gambar atau tautan Google Drive"
-                    class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <!-- Bagian 3: Teks Headline Hero -->
+            <!-- Bagian 2: Teks Headline Hero -->
             <div class="space-y-4 pt-4 border-t border-slate-200">
               <h3 class="text-xs font-bold text-[#1B64A7] uppercase tracking-wider border-b border-slate-100 pb-2">
-                3. Teks Banner Hero Utama
+                2. Teks Banner Hero Utama
               </h3>
 
               <div class="space-y-4">
@@ -1123,14 +1017,6 @@ const initialSettings = await getSettings();
       setVal('set-stat2-lbl', data.hero.stat2Label);
       setVal('set-stat3-val', data.hero.stat3Value);
       setVal('set-stat3-lbl', data.hero.stat3Label);
-    }
-
-    if (data.images) {
-      setVal('set-img-hero', data.images.heroImage);
-      setVal('set-img-about1', data.images.aboutImage1);
-      setVal('set-img-about2', data.images.aboutImage2);
-      setVal('set-img-mission', data.images.missionImage);
-      setVal('set-img-contact', data.images.contactImage);
     }
 
     updateLogoPreview(data.logoUrl || '');
@@ -1723,47 +1609,6 @@ const initialSettings = await getSettings();
     }
   });
 
-  // Auto Convert Google Drive Links on Web Gallery Inputs
-  ['set-img-hero', 'set-img-about1', 'set-img-about2', 'set-img-mission', 'set-img-contact', 'srv-image'].forEach((id) => {
-    const inp = document.getElementById(id) as HTMLInputElement | null;
-    inp?.addEventListener('input', () => {
-      const conv = convertGoogleDriveUrl(inp.value);
-      if (conv !== inp.value) inp.value = conv;
-    });
-    inp?.addEventListener('blur', () => {
-      const conv = convertGoogleDriveUrl(inp.value);
-      if (conv !== inp.value) inp.value = conv;
-    });
-  });
-
-  // Generic File Upload Handler for Web Gallery Photos (Client-side Data URL)
-  document.querySelectorAll('.file-uploader-trigger').forEach((trigger) => {
-    trigger.addEventListener('change', async (e) => {
-      const targetInput = e.target as HTMLInputElement;
-      const file = targetInput.files?.[0];
-      const targetId = targetInput.getAttribute('data-target');
-      if (!file || !targetId) return;
-
-      if (file.size > 10 * 1024 * 1024) {
-        alert('Ukuran berkas melebihi 10MB. Harap gunakan gambar yang lebih kecil.');
-        return;
-      }
-
-      try {
-        const dataUrl = await fileToDataUrl(file, 1600, 1600);
-        const destInp = document.getElementById(targetId) as HTMLInputElement | null;
-        if (destInp) {
-          destInp.value = dataUrl;
-          alert(`Gambar berhasil diunggah! Kolom ${targetId} telah diperbarui. Klik "Simpan Seluruh Pengaturan" untuk menerapkan ke web.`);
-        }
-      } catch (err: any) {
-        alert(err.message || 'Gagal mengunggah gambar.');
-      } finally {
-        targetInput.value = '';
-      }
-    });
-  });
-
   // ==========================================
   // GOOGLE MAPS PREVIEW & SYNC HANDLERS
   // ==========================================
@@ -1818,15 +1663,6 @@ const initialSettings = await getSettings();
 
   mapsUrlInput?.addEventListener('change', updateMapsPreview);
 
-  document.getElementById('btn-preset-images')?.addEventListener('click', () => {
-    (document.getElementById('set-img-hero') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80';
-    (document.getElementById('set-img-about1') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=800&q=80';
-    (document.getElementById('set-img-about2') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80';
-    (document.getElementById('set-img-mission') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?auto=format&fit=crop&w=800&q=80';
-    (document.getElementById('set-img-contact') as HTMLInputElement).value = 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80';
-    alert('Preset gambar standar HD terpasang di formulir. Klik tombol "Simpan Seluruh Pengaturan" untuk menerapkan.');
-  });
-
   document.getElementById('form-settings')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = document.getElementById('btn-save-settings') as HTMLButtonElement | null;
@@ -1871,11 +1707,11 @@ const initialSettings = await getSettings();
           stat3Label: (document.getElementById('set-stat3-lbl') as HTMLInputElement).value.trim(),
         },
         images: {
-          heroImage: (document.getElementById('set-img-hero') as HTMLInputElement).value.trim(),
-          aboutImage1: (document.getElementById('set-img-about1') as HTMLInputElement).value.trim(),
-          aboutImage2: (document.getElementById('set-img-about2') as HTMLInputElement).value.trim(),
-          missionImage: (document.getElementById('set-img-mission') as HTMLInputElement).value.trim(),
-          contactImage: (document.getElementById('set-img-contact') as HTMLInputElement).value.trim(),
+          heroImage: (document.getElementById('set-img-hero') as HTMLInputElement | null)?.value?.trim() || currentSettings?.images?.heroImage || '',
+          aboutImage1: (document.getElementById('set-img-about1') as HTMLInputElement | null)?.value?.trim() || currentSettings?.images?.aboutImage1 || '',
+          aboutImage2: (document.getElementById('set-img-about2') as HTMLInputElement | null)?.value?.trim() || currentSettings?.images?.aboutImage2 || '',
+          missionImage: (document.getElementById('set-img-mission') as HTMLInputElement | null)?.value?.trim() || currentSettings?.images?.missionImage || '',
+          contactImage: (document.getElementById('set-img-contact') as HTMLInputElement | null)?.value?.trim() || currentSettings?.images?.contactImage || '',
         },
       };
 
