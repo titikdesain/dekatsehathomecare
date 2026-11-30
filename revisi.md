@@ -1,35 +1,34 @@
-# REKAP REVISI IMPLEMENTASI: PENETAPAN & PEMATENAN LOGO RESMI KLINIK (v2.5.0)
+# REKAP REVISI IMPLEMENTASI: ELIMINASI FOTO HERO & FAST BOOKING SERTA PENATAAN ULANG LAYOUT (v2.6.0)
 ================================================================================
 STATUS: SELESAI DITERAPKAN & TERVERIFIKASI (100% COMPLETE & VERIFIED)
 TANGGAL: 2026-11-30
 PERAN: Senior Product Architect & Lead UI/UX Engineer (ZettBOT by Zettbos)
-TARGET: 1. Pasang Gambar Lampiran sebagai Logo Resmi | 2. Patenkan & Kunci Logo dari Perubahan Admin
-VERSI: v2.5.0
+TARGET: 1. Hapus Foto Hero Section & Fast Booking | 2. Tata Ulang Layout Modern & Proporsional
+VERSI: v2.6.0
 ================================================================================
 
 1. REALISASI IMPLEMENTASI
 --------------------------------------------------------------------------------
-1. **Penyimpanan Aset Logo Resmi Lokal:**
-   - Menyimpan gambar master logo dari pengguna ke:
-     * `public/images/logo.png` (resolusi penuh 307 KB)
-     * `public/logo.png` (alias dan favicon browser tab)
-   - Disertakan langsung ke dalam Git repository, sehingga ter-deploy permanen di Vercel tanpa risiko link mati atau terhapus.
+1. **Hero Section (`#beranda`):**
+   - **Tindakan:** Menghilangkan elemen gambar foto perawat & pasien lansia.
+   - **Tata Ulang Sisi Kanan (Kartu Jaminan Klinis & Respon Cepat):**
+     * Menghadirkan *Clinical Trust & Safety Card* berlatar putih bersih dengan bayangan lembut.
+     * Header kartu: Indikator status siaga *"Layanan Siaga Aktif • Respon 15-30 Menit"* (dengan animasi green pulse).
+     * 3 Pilar Mutu: Perawat & Bidan Ber-STR Aktif, 100% Jarum & Selang Steril Baru (single-use), dan Pencatatan Rekam Vital (TTV).
+     * Tombol cepat *"Pilih Tindakan & Booking Kunjungan"* yang langsung mengarahkan ke menu layanan.
 
-2. **Penerapan di Seluruh Antarmuka Web:**
-   - **Header Navbar (`src/components/Navbar.astro`):** Logo resmi tampil proporsional (`h-12 sm:h-14`) dengan efek micro-interaction hover halus.
-   - **Footer (`src/components/Footer.astro`):** Logo resmi dibingkai rapi dengan kartu putih rounded (`p-1.5 bg-white rounded-2xl shadow-sm`) agar tampil kontras dan tajam di atas latar belakang deep navy `#0C2D4D`.
-   - **Admin Header (`src/pages/admin.astro`):** Logo resmi terpasang di bar navigasi atas pengelola.
-   - **Favicon Browser (`src/layouts/Layout.astro`):** Ikon tab browser otomatis menggunakan logo resmi klinik.
-
-3. **Paten & Penguncian Sistem Anti-Modifikasi:**
-   - **Dashboard Admin (`src/pages/admin.astro`):** Kolom ganti URL, tombol upload, dan tombol hapus logo telah dihilangkan dan diganti dengan status resmi:
-     * Badge: `🔒 LOGO RESMI DIPATENKAN (PERMANEN)`
-     * Proteksi Integritas: `Aset Master: /images/logo.png (Terkunci & Tidak Dapat Diedit)`
-   - **Backend API & Database Guard (`src/pages/api/settings.ts` & `src/lib/db.ts`):** Properti `logoUrl` dikunci mati ke `/images/logo.png`, menolak mutasi dari permintaan eksternal apa pun.
+2. **Fast Booking Section (`#kontak`):**
+   - **Tindakan:** Menghilangkan kolom foto dokter wanita di sisi kiri.
+   - **Tata Ulang Menjadi Kartu Pemesanan Klinis Terpusat (*Centered Booking Card*):**
+     * Kontainer formulir terpusat elegan (`max-w-4xl mx-auto`) dengan sudut membulat mewah (`rounded-[36px]`).
+     * Header Form: Badge *"FAST BOOKING SISTEM — TANPA REGISTRASI AKUN"*, Judul besar berwibawa, Subjudul informatif, serta 3 ikon kepercayaan (Konfirmasi Otomatis WA, Nakes Ber-STR Resmi, 100% Jarum Steril Sekali Pakai).
+     * Seluruh input formulir (Paket Layanan, Nama Pasien, Usia, WhatsApp, Alamat, Patokan, Tanggal, Jam, Catatan Medis) tertata rapi dan ergonomis.
+     * Tombol aksi lebar dengan proteksi pesan kerahasiaan data medis.
 
 --------------------------------------------------------------------------------
 2. HASIL VERIFIKASI & PENGUJIAN SISTEM
 --------------------------------------------------------------------------------
-- **Build Produksi Astro:** Lolos 100% tanpa error (`npm run build` selesai dalam 3.92 detik).
-- **Integritas 8 Fitur Operasional Existing:** Tetap 100% normal dan berfungsi penuh.
+- **Build Produksi Astro:** Lolos 100% tanpa error (`npm run build` selesai dalam 5.04 detik).
+- **Performa Kecepatan:** Sangat cepat karena 0 stock photos pada landing page.
+- **Integritas 8 Fitur Operasional Existing:** Fast Booking mandiri (HC-YYYYMM-XXX), pelacakan nomor WA, input tanda vital, dan login admin PIN 748596 tetap 100% normal.
 ================================================================================

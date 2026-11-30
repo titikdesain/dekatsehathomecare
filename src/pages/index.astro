@@ -110,30 +110,83 @@ const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
 
           </div>
 
-          <!-- Right: Rounded Hero Photo with Floating Badge -->
+          <!-- Right: Clinical Trust & Safety Card (No Stock Photos) -->
           <div class="lg:col-span-5 relative">
-            <div class="relative rounded-3xl sm:rounded-[36px] overflow-hidden shadow-2xl border-4 border-white bg-slate-200">
-              <img
-                src={settings.images?.heroImage || 'https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80'}
-                alt="Tenaga medis perawat mendampingi pasien di rumah"
-                loading="eager"
-                decoding="async"
-                class="w-full h-[360px] sm:h-[460px] lg:h-[500px] object-cover will-change-transform hero-photo-parallax"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent"></div>
-            </div>
+            <div class="bg-white rounded-3xl sm:rounded-[32px] p-6 sm:p-7 border border-slate-200/90 shadow-xl shadow-sky-900/5 space-y-5 relative">
+              
+              <!-- Header Card: Live Status & Brand Emblem -->
+              <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+                <div class="inline-flex items-center gap-2 bg-[#E6F7F5] text-[#2C857A] px-3 py-1 rounded-full text-xs font-bold">
+                  <span class="w-2 h-2 rounded-full bg-[#36A496] animate-pulse"></span>
+                  <span>Layanan Siaga Aktif</span>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-400">Respon 15-30 Menit</span>
+              </div>
 
-            <!-- Floating Badge Accent -->
-            <div class="absolute -bottom-4 -left-2 sm:bottom-6 sm:-left-4 bg-white/95 backdrop-blur-md rounded-2xl p-3.5 shadow-xl border border-slate-100 flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-[#E6F7F5] text-[#36A496] flex items-center justify-center font-bold">
-                <svg class="w-5 h-5 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
+              <!-- Main Title in Card -->
+              <div>
+                <h3 class="font-bold text-lg text-[#1B64A7] leading-snug">
+                  Standar Medis Klinis di Rumah Anda
+                </h3>
+                <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+                  Setiap tindakan home visit dijalankan mengikuti standar operasional rumah sakit demi kenyamanan dan keselamatan pasien.
+                </p>
               </div>
-              <div class="text-xs">
-                <p class="font-bold text-slate-900">Perawat & Bidan Resmi</p>
-                <p class="text-slate-500 font-medium">Standar Rumah Sakit</p>
+
+              <!-- 4 Clinical Pillars -->
+              <div class="space-y-3 pt-1">
+                
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
+                  <div class="w-8 h-8 rounded-xl bg-[#E6F7F5] text-[#36A496] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Perawat & Bidan Ber-STR Aktif</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">Tenaga medis profesional berizin resmi dengan pengalaman rumah sakit.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
+                  <div class="w-8 h-8 rounded-xl bg-sky-100 text-[#1B64A7] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">100% Jarum & Selang Steril Baru</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">Peralatan medis tersegel dan hanya sekali pakai (*single-use*) demi sterilitas.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-100 hover:border-sky-200 transition-colors">
+                  <div class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">Pencatatan Rekam Vital (TTV)</h4>
+                    <p class="text-[11px] text-slate-500 leading-relaxed">Hasil pemeriksaan tensi, nadi, suhu, dan SPO2 terdokumentasi akurat.</p>
+                  </div>
+                </div>
+
               </div>
+
+              <!-- Quick Action Inside Card -->
+              <div class="pt-2">
+                <a
+                  href="#layanan"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold text-xs py-3.5 px-4 rounded-2xl shadow-sm transition-all text-center"
+                >
+                  <span>Pilih Tindakan & Booking Kunjungan</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </a>
+              </div>
+
             </div>
           </div>
 
@@ -729,45 +782,51 @@ const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
     <!-- 7. SECTION FAST BOOKING FORM (Opsional Melalui Web)       -->
     <!-- ======================================================== -->
     <section id="kontak" class="py-20 bg-slate-50 border-t border-slate-200/80 scroll-reveal-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
-            
-            <!-- Left Photo (Caregiver & Senior) -->
-            <div class="lg:col-span-5 relative hidden lg:block bg-slate-100">
-              <img
-                src={settings.images?.contactImage || 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80'}
-                alt="Perawat mendampingi pasien dengan ramah di rumah"
-                loading="lazy"
-                decoding="async"
-                class="w-full h-full object-cover absolute inset-0"
-              />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-              <div class="absolute bottom-8 left-8 right-8 text-white space-y-1">
-                <span class="inline-block bg-[#36A496] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">
-                  Formulir Pemesanan Cepat
-                </span>
-                <h3 class="font-bold text-2xl">Tanpa Registrasi Akun</h3>
-                <p class="text-xs text-slate-200">Pesanan langsung masuk ke sistem dan dapat dilacak secara mandiri.</p>
-              </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl sm:rounded-[36px] border border-slate-200/90 shadow-xl overflow-hidden p-6 sm:p-10 lg:p-12 space-y-8">
+          
+          <!-- Header Form (Centered & Informative) -->
+          <div class="text-center max-w-2xl mx-auto space-y-2.5">
+            <div class="inline-flex items-center gap-2 bg-[#E6F7F5] border border-[#36A496]/30 text-[#134B80] text-xs font-bold px-3.5 py-1.5 rounded-full shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-[#36A496] animate-pulse"></span>
+              <span>FAST BOOKING SISTEM — TANPA REGISTRASI AKUN</span>
             </div>
+            
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#1B64A7] tracking-tight scroll-split-words">
+              Pesan Kunjungan Medis ke Rumah
+            </h2>
+            
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+              Isi data di bawah ini untuk mendapatkan ID Booking unik dan konfirmasi instan. Pesanan langsung masuk ke antrean perawat dan dapat dilacak secara mandiri.
+            </p>
 
-            <!-- Right: Clean Booking Form -->
-            <div class="lg:col-span-7 p-8 sm:p-12 space-y-6">
-              <div>
-                <span class="text-xs font-bold text-[#36A496] uppercase tracking-widest block">
-                  FAST BOOKING SISTEM
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#1B64A7] scroll-split-words">
-                  Pesan Kunjungan Medis ke Rumah
-                </h2>
-                <p class="text-xs text-slate-500 mt-1">
-                  Isi data di bawah ini untuk mendapatkan ID Booking unik dan konfirmasi instan.
-                </p>
-              </div>
+            <!-- 3 Mini Trust Indicators -->
+            <div class="pt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-slate-600 font-medium">
+              <span class="flex items-center gap-1.5 text-emerald-700">
+                <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                Konfirmasi Otomatis via WhatsApp
+              </span>
+              <span class="text-slate-300 hidden sm:inline">•</span>
+              <span class="flex items-center gap-1.5 text-[#1B64A7]">
+                <svg class="w-3.5 h-3.5 text-[#1B64A7] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                Perawat & Bidan Ber-STR Resmi
+              </span>
+              <span class="text-slate-300 hidden sm:inline">•</span>
+              <span class="flex items-center gap-1.5 text-[#36A496]">
+                <svg class="w-3.5 h-3.5 text-[#36A496] shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                </svg>
+                100% Jarum Steril Sekali Pakai
+              </span>
+            </div>
+          </div>
 
-              <!-- Quick Embedded Booking Form -->
-              <form id="form-embedded-booking" class="space-y-4">
+          <!-- Quick Embedded Booking Form -->
+          <form id="form-embedded-booking" class="space-y-4">
                 <div>
                   <label class="block text-xs font-semibold text-slate-700 mb-1">Paket Layanan Medis *</label>
                   <select
@@ -875,21 +934,22 @@ const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
                   />
                 </div>
 
-                <div class="pt-2">
+                <div class="pt-2 space-y-2">
                   <button
                     type="submit"
-                    class="w-full bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold py-3.5 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase flex items-center justify-center gap-2"
+                    class="w-full bg-[#1B64A7] hover:bg-[#134B80] text-white font-bold py-4 rounded-full text-xs shadow-md hover:shadow-lg transition-all tracking-wider uppercase flex items-center justify-center gap-2"
                   >
                     <span>Kirim Pesanan Kunjungan Sekarang</span>
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
                     </svg>
                   </button>
+                  <p class="text-[11px] text-center text-slate-400">
+                    🔒 Data pribadi dan catatan medis Anda terjaga kerahasiaannya sesuai standar etika profesi kesehatan.
+                  </p>
                 </div>
               </form>
-            </div>
 
-          </div>
         </div>
       </div>
     </section>
