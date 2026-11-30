@@ -45,9 +45,9 @@ const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
             </div>
 
             <!-- Main Headline -->
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1B64A7] leading-[1.2] tracking-tight scroll-split-words">
-              Layanan Kesehatan Profesional Langsung di Rumah Anda.<br />
-              <span class="font-serif italic text-[#36A496]">Tanpa Antre, Tanpa Macet.</span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1B64A7] leading-[1.3] sm:leading-[1.35] tracking-tight">
+              <span class="block pb-1 sm:pb-2">Layanan Kesehatan Profesional Langsung di Rumah Anda.</span>
+              <span class="block font-serif italic text-[#36A496] pt-1 sm:pt-1.5">Tanpa Antre, Tanpa Macet.</span>
             </h1>
 
             <!-- Sub-headline -->
@@ -1140,15 +1140,15 @@ const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
       gsap.fromTo(
         wordTokens,
         {
-          y: 28,
+          y: 16,
           opacity: 0,
         },
         {
           y: 0,
           opacity: 1,
-          duration: 0.65,
-          stagger: 0.04,
-          ease: 'power3.out',
+          duration: 0.55,
+          stagger: 0.03,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: heading,
             start: 'top 88%',
