@@ -18,12 +18,12 @@ const initialSettings = await getSettings();
               initialSettings.logoUrl ? (
                 <img src={initialSettings.logoUrl} alt={initialSettings.siteName} class="h-8 w-auto brightness-200" />
               ) : (
-                <div class="w-8 h-8 rounded-full bg-[#36A496] text-white flex items-center justify-center font-serif text-lg italic font-bold shadow-sm">
+                <div class="w-8 h-8 rounded-lg bg-[#36A496] text-white flex items-center justify-center font-sans text-base font-black shadow-sm">
                   D
                 </div>
               )
             }
-            <span class="font-serif italic font-bold text-xl text-white group-hover:text-[#36A496] transition-colors">
+            <span class="font-sans font-extrabold text-xl text-white group-hover:text-[#36A496] transition-colors tracking-tight">
               {initialSettings.siteName}
             </span>
           </a>
@@ -336,7 +336,7 @@ const initialSettings = await getSettings();
                           initialSettings.logoUrl ? (
                             <img id="img-logo-preview" src={initialSettings.logoUrl} alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" />
                           ) : (
-                            <span id="text-logo-preview" class="text-xs font-serif font-bold text-[#1B64A7] italic">
+                            <span id="text-logo-preview" class="text-xs font-sans font-extrabold text-[#1B64A7] tracking-tight">
                               {initialSettings.siteName}
                             </span>
                           )
@@ -1037,7 +1037,7 @@ const initialSettings = await getSettings();
     <div class="max-w-xl mx-auto border border-stone-300 p-8 space-y-6 text-stone-800 text-xs">
       <div class="flex justify-between items-start border-b border-stone-300 pb-4">
         <div>
-          <h1 class="text-xl font-serif font-bold text-stone-900" id="print-site-name">{initialSettings.siteName}</h1>
+          <h1 class="text-xl font-sans font-extrabold text-stone-900 tracking-tight" id="print-site-name">{initialSettings.siteName}</h1>
           <p class="text-[11px] text-stone-500">{initialSettings.tagline}</p>
           <p class="text-[10px] text-stone-400">Hotline: {initialSettings.hotline} | Jam: {initialSettings.serviceHours}</p>
         </div>
@@ -1581,7 +1581,7 @@ const initialSettings = await getSettings();
     if (url) {
       box.innerHTML = `<img id="img-logo-preview" src="${url}" alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" onerror="this.onerror=null; this.src=''; this.alt='Gagal memuat gambar';" />`;
     } else {
-      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-serif font-bold text-[#1B64A7] italic">${siteName}</span>`;
+      box.innerHTML = `<span id="text-logo-preview" class="text-xs font-sans font-extrabold text-[#1B64A7] tracking-tight">${siteName}</span>`;
     }
   };
 
