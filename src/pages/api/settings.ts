@@ -49,6 +49,9 @@ export const PATCH: APIRoute = async ({ request }) => {
       );
     }
 
+    // Proteksi Paten Logo: Selalu terkunci ke /images/logo.png
+    body.logoUrl = '/images/logo.png';
+
     const updated = await updateSettings(body);
     return new Response(JSON.stringify({ success: true, data: updated }), {
       status: 200,

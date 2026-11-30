@@ -16,16 +16,10 @@ const initialSettings = await getSettings();
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16">
         <div class="flex items-center gap-3">
-          <a href="/" class="flex items-center gap-2 group">
-            {
-              initialSettings.logoUrl ? (
-                <img src={initialSettings.logoUrl} alt={initialSettings.siteName} class="h-8 w-auto brightness-200" />
-              ) : (
-                <div class="w-8 h-8 rounded-lg bg-[#36A496] text-white flex items-center justify-center font-sans text-base font-black shadow-sm">
-                  D
-                </div>
-              )
-            }
+          <a href="/" class="flex items-center gap-2.5 group">
+            <div class="p-1 bg-white rounded-xl shadow-sm inline-flex items-center justify-center">
+              <img src="/images/logo.png" alt={initialSettings.siteName} class="h-8 w-auto object-contain" />
+            </div>
             <span id="header-brand-name" class="font-sans font-extrabold text-xl text-white group-hover:text-[#36A496] transition-colors tracking-tight">
               {initialSettings.siteName}
             </span>
@@ -263,104 +257,49 @@ const initialSettings = await getSettings();
               
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <!-- Kolom 1: Logo & File Upload & Google Drive -->
-                <div class="sm:col-span-2 bg-slate-50/80 border border-slate-200/90 rounded-2xl p-4 space-y-3">
+                <!-- Kolom 1: Logo Resmi Dipatenkan (Locked) -->
+                <div class="sm:col-span-2 bg-gradient-to-r from-emerald-50/60 via-slate-50 to-sky-50/60 border border-emerald-200/90 rounded-2xl p-4 space-y-3">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <label class="block text-xs font-bold text-slate-800">Logo Klinik</label>
-                      <p class="text-[11px] text-slate-500">Unggah berkas gambar langsung, atau tempel tautan Google Drive / URL gambar.</p>
-                    </div>
-                    <span class="inline-flex items-center gap-1 text-[10px] text-sky-800 bg-sky-100/80 border border-sky-300 font-semibold px-2 py-0.5 rounded-full">
-                      <svg class="w-3 h-3 text-sky-600" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
-                      </svg>
-                      Dukung Google Drive & File Upload
-                    </span>
-                  </div>
-
-                  <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                    <div class="md:col-span-8 space-y-2">
-                      <div class="relative">
-                        <input
-                          type="text"
-                          id="set-logo-url"
-                          value={initialSettings.logoUrl || ''}
-                          placeholder="Tempel tautan Google Drive atau URL gambar (https://...)"
-                          class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-[#1B64A7] outline-none pr-10"
-                        />
-                        <div id="logo-spinner" class="hidden absolute right-3 top-3">
-                          <svg class="animate-spin h-4 w-4 text-[#1B64A7]" fill="none" viewBox="0 0 24 24">
-                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                          </svg>
-                        </div>
-                      </div>
-
-                      <!-- Buttons: Upload file, Google Drive help, clear -->
-                      <div class="flex flex-wrap items-center gap-2">
-                        <input type="file" id="upload-logo-file" accept="image/png,image/jpeg,image/svg+xml,image/webp" class="hidden" />
-                        <button
-                          type="button"
-                          id="btn-upload-logo"
-                          class="inline-flex items-center gap-1.5 text-[11px] font-bold bg-[#1B64A7] hover:bg-[#134B80] text-white px-3 py-1.5 rounded-xl transition-all shadow-sm cursor-pointer"
-                        >
-                          <svg class="w-3.5 h-3.5 text-sky-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-                          </svg>
-                          <span>Pilih & Unggah File Logo</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          id="btn-gdrive-help"
-                          class="inline-flex items-center gap-1.5 text-[11px] font-semibold bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl transition-all cursor-pointer"
-                        >
-                          <svg class="w-3.5 h-3.5 text-blue-600" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
-                          </svg>
-                          <span>Panduan Google Drive</span>
-                        </button>
-
-                        <button
-                          type="button"
-                          id="btn-clear-logo"
-                          class="text-[11px] font-medium text-slate-500 hover:text-red-600 px-2 py-1 transition-colors"
-                          title="Hapus Logo & Gunakan Teks"
-                        >
-                          Kosongkan (Gunakan Teks Saja)
-                        </button>
-                      </div>
-                    </div>
-
-                    <!-- Pratinjau Logo -->
-                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3 bg-white border border-slate-200 rounded-xl min-h-[72px]">
-                      <span class="text-[9px] uppercase tracking-wider text-slate-400 font-bold mb-1">Pratinjau Logo</span>
-                      <div id="box-logo-preview" class="flex items-center justify-center max-h-12 w-full">
-                        {
-                          initialSettings.logoUrl ? (
-                            <img id="img-logo-preview" src={initialSettings.logoUrl} alt="Pratinjau Logo" class="max-h-10 max-w-full object-contain" />
-                          ) : (
-                            <span id="text-logo-preview" class="text-xs font-sans font-extrabold text-[#1B64A7] tracking-tight">
-                              {initialSettings.siteName}
-                            </span>
-                          )
-                        }
+                    <div class="flex items-center gap-2">
+                      <span class="p-1.5 rounded-xl bg-emerald-100 text-emerald-700">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                      </span>
+                      <div>
+                        <label class="block text-xs font-bold text-slate-800 flex items-center gap-2">
+                          Logo Resmi Brand Klinik
+                          <span class="inline-flex items-center gap-1 text-[10px] text-emerald-800 bg-emerald-100 border border-emerald-300 font-bold px-2 py-0.5 rounded-full uppercase tracking-wider">
+                            Paten Terkunci (Permanen)
+                          </span>
+                        </label>
+                        <p class="text-[11px] text-slate-500">Logo identitas Dekat Sehat Home Care telah dipatenkan dan terkunci secara permanen di dalam sistem agar tidak dapat diubah atau terhapus.</p>
                       </div>
                     </div>
                   </div>
 
-                  <!-- Google Drive Help Banner (Togglable) -->
-                  <div id="gdrive-help-box" class="hidden bg-sky-50/90 border border-sky-200 rounded-xl p-3 text-[11px] text-slate-700 space-y-1.5 animate-fadeIn">
-                    <p class="font-bold text-[#1B64A7] flex items-center gap-1.5">
-                      <span class="w-2 h-2 rounded-full bg-[#36A496]"></span>
-                      Cara Menampilkan Gambar dari Google Drive:
-                    </p>
-                    <ol class="list-decimal list-inside space-y-1 text-slate-600 pl-1 leading-relaxed">
-                      <li>Buka file gambar/logo di Google Drive Anda.</li>
-                      <li>Klik kanan &rarr; pilih <strong>Bagikan (Share)</strong>.</li>
-                      <li>Ubah Akses Umum menjadi <strong>"Siapa saja yang memiliki tautan" (Anyone with the link)</strong>.</li>
-                      <li>Salin link tautan (contoh: <code class="bg-sky-100/80 px-1.5 py-0.5 rounded text-[10px] text-sky-900 font-mono">https://drive.google.com/file/d/1AbC.../view?usp=sharing</code>).</li>
-                      <li>Tempelkan ke kolom URL di atas. Sistem kami secara otomatis mengonversinya menjadi tautan foto langsung yang jernih!</li>
-                    </ol>
+                  <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center pt-1">
+                    <div class="md:col-span-8 flex items-center gap-3 p-3 bg-white border border-slate-200 rounded-xl">
+                      <div class="p-1.5 bg-white border border-slate-200 rounded-xl shadow-sm inline-flex items-center justify-center shrink-0">
+                        <img src="/images/logo.png" alt="Logo Resmi Dekat Sehat" class="h-12 w-auto object-contain" />
+                      </div>
+                      <div class="text-xs space-y-0.5">
+                        <p class="font-bold text-slate-800">Aset Master: <code class="text-sky-700 font-mono bg-sky-50 px-1 py-0.5 rounded">/images/logo.png</code></p>
+                        <p class="text-[11px] text-slate-500 leading-relaxed">Aktif permanen di Header Navbar, Footer, Favicon, Lembar Kuitansi, dan Portal Admin.</p>
+                      </div>
+                      <input type="hidden" id="set-logo-url" value="/images/logo.png" />
+                    </div>
+
+                    <!-- Status Kunci -->
+                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3 bg-emerald-50/70 border border-emerald-200 rounded-xl min-h-[72px] text-center">
+                      <span class="text-[11px] font-bold text-emerald-800 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                        </svg>
+                        Proteksi Integritas Aktif
+                      </span>
+                      <span class="text-[10px] text-emerald-700 mt-0.5">Terkunci & Tidak Dapat Diedit</span>
+                    </div>
                   </div>
                 </div>
 

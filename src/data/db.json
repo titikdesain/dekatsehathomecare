@@ -321,7 +321,7 @@
   "settings": {
     "siteName": "Dekat Sehat Home Care",
     "siteSubtitle": "Layanan Medis ke Rumah",
-    "logoUrl": "",
+    "logoUrl": "/images/logo.png",
     "tagline": "Layanan Kesehatan Profesional Langsung di Rumah Anda",
     "hotline": "081234567890",
     "serviceHours": "Setiap Hari (06:00 - 22:00 WIB)",

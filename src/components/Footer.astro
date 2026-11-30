@@ -13,21 +13,18 @@ const coverageText = settings.coverageAreaText || 'Melayani area Depok, Jakarta 
       
       <!-- Col 1: Brand & Kepercayaan (Span 4) -->
       <div class="lg:col-span-4 space-y-4">
-        <a href="/" class="flex items-center gap-2.5">
-          {
-            settings.logoUrl ? (
-              <img src={settings.logoUrl} alt={settings.siteName} class="h-9 w-auto brightness-200" />
-            ) : (
-              <div>
-                <span class="font-sans font-extrabold text-2xl text-white tracking-tight block">
-                  {settings.siteName}
-                </span>
-                <span class="text-[10px] tracking-widest uppercase font-bold text-[#36A496] block mt-0.5">
-                  {settings.siteSubtitle || 'Layanan Medis ke Rumah'}
-                </span>
-              </div>
-            )
-          }
+        <a href="/" class="flex items-center gap-3 group">
+          <div class="p-1.5 bg-white rounded-2xl shadow-sm inline-flex items-center justify-center">
+            <img src="/images/logo.png" alt={settings.siteName} class="h-11 w-auto object-contain" />
+          </div>
+          <div>
+            <span class="font-sans font-extrabold text-xl text-white tracking-tight block group-hover:text-[#36A496] transition-colors">
+              {settings.siteName}
+            </span>
+            <span class="text-[10px] tracking-widest uppercase font-bold text-[#36A496] block mt-0.5">
+              {settings.siteSubtitle || 'Layanan Medis ke Rumah'}
+            </span>
+          </div>
         </a>
         <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
           {settings.tagline}. Melayani kunjungan perawat, bidan, dan fisioterapis profesional ke rumah Anda dengan standar klinis higienis dan terpercaya.

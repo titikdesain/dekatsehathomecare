@@ -130,7 +130,7 @@ export const DEFAULT_IMAGES: WebImages = {
 export const DEFAULT_SETTINGS: Settings = {
   siteName: 'Dekat Sehat Home Care',
   siteSubtitle: 'Layanan Medis & Perawat ke Rumah',
-  logoUrl: '',
+  logoUrl: '/images/logo.png',
   tagline: 'Layanan Medis & Perawat Profesional ke Rumah Anda',
   hotline: '081234567890',
   serviceHours: 'Setiap Hari (06:00 - 22:00 WIB)',
@@ -266,13 +266,18 @@ export function generateBookingId(existingBookings: Booking[]): string {
 
 // SETTINGS CRUD (Dual-Engine)
 export async function getSettings(): Promise<Settings> {
+  let settings: Settings;
   if (isNeonConfigured()) {
     await checkNeonInit();
     const localFallback = readDatabase().settings || DEFAULT_SETTINGS;
-    return await neonGetSettings(localFallback);
+    settings = await neonGetSettings(localFallback);
+  } else {
+    const db = readDatabase();
+    settings = db.settings || DEFAULT_SETTINGS;
   }
-  const db = readDatabase();
-  return db.settings || DEFAULT_SETTINGS;
+  // Patenkan logo resmi klinik ke /images/logo.png
+  settings.logoUrl = '/images/logo.png';
+  return settings;
 }
 
 export async function updateSettings(updates: Partial<Settings>): Promise<Settings> {
@@ -280,6 +285,7 @@ export async function updateSettings(updates: Partial<Settings>): Promise<Settin
   const updated: Settings = {
     ...current,
     ...updates,
+    logoUrl: '/images/logo.png', // Terkunci paten
     hero: {
       ...current.hero,
       ...(updates.hero || {}),
