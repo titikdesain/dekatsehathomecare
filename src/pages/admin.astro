@@ -649,17 +649,17 @@ const initialSettings = await getSettings();
                       id="set-hero-prefix"
                       value={initialSettings.hero.headlinePrefix || 'Caring for You'}
                       required
-                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-serif italic focus:ring-2 focus:ring-[#1B64A7] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-slate-800 font-medium focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Aksen Miring Toska (Contoh: Family)</label>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Aksen Judul Toska (Contoh: Tanpa Antre, Tanpa Macet.)</label>
                     <input
                       type="text"
                       id="set-hero-accent"
                       value={initialSettings.hero.headlineAccent || 'Family'}
                       required
-                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-[#36A496] font-serif italic font-bold focus:ring-2 focus:ring-[#1B64A7] outline-none"
+                      class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-xs text-[#36A496] font-bold focus:ring-2 focus:ring-[#1B64A7] outline-none"
                     />
                   </div>
                 </div>
@@ -800,7 +800,7 @@ const initialSettings = await getSettings();
     <div class="bg-white rounded-3xl max-w-2xl w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
       <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
         <div>
-          <h3 class="font-serif italic font-bold text-base">Kelola Disposisi & Rekam Tindakan</h3>
+          <h3 class="font-bold text-base">Kelola Disposisi & Rekam Tindakan</h3>
           <p id="modal-sub-id" class="text-xs font-mono text-sky-200">HC-000000-000</p>
         </div>
         <button type="button" id="btn-close-action" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
@@ -928,7 +928,7 @@ const initialSettings = await getSettings();
   <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
     <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
       <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
-        <h3 id="service-modal-title" class="font-serif italic font-bold text-base">Tambah Paket Layanan Medis</h3>
+        <h3 id="service-modal-title" class="font-bold text-base">Tambah Paket Layanan Medis</h3>
         <button type="button" id="btn-close-service-modal" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
@@ -994,7 +994,7 @@ const initialSettings = await getSettings();
   <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
     <div class="bg-white rounded-3xl max-w-md w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
       <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
-        <h3 id="staff-modal-title" class="font-serif italic font-bold text-base">Tambah Tenaga Medis</h3>
+        <h3 id="staff-modal-title" class="font-bold text-base">Tambah Tenaga Medis</h3>
         <button type="button" id="btn-close-staff-modal" class="p-1 rounded-full hover:bg-[#134B80] text-sky-200 hover:text-white">
           <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
