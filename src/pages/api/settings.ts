@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getSettings, updateSettings } from '../../lib/db';
 import { validateAdminSession } from '../../lib/auth';
+import { isNeonConfigured } from '../../lib/neon';
 
 export const prerender = false;
 
@@ -15,7 +16,7 @@ export const GET: APIRoute = async ({ request }) => {
       delete (safeSettings as any).adminPin;
     }
 
-    return new Response(JSON.stringify({ success: true, data: safeSettings }), {
+    return new Response(JSON.stringify({ success: true, data: safeSettings, isCloudConnected: isNeonConfigured() }), {
       status: 200,
       headers: {
         'Content-Type': 'application/json',
@@ -53,7 +54,7 @@ export const PATCH: APIRoute = async ({ request }) => {
     body.logoUrl = '/images/logo.png';
 
     const updated = await updateSettings(body);
-    return new Response(JSON.stringify({ success: true, data: updated }), {
+    return new Response(JSON.stringify({ success: true, data: updated, isCloudConnected: isNeonConfigured() }), {
       status: 200,
       headers: {
         'Content-Type': 'application/json',

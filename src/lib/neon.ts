@@ -114,7 +114,7 @@ export async function ensureNeonTables(initialData: DatabaseSchema) {
       for (const s of initialData.services) {
         await sql`
           INSERT INTO dekat_services (id, name, category, price, duration, description, included_items, icon, image_url, is_active)
-          VALUES (${s.id}, ${s.name}, ${s.category}, ${s.price}, ${s.duration}, ${s.description}, ${JSON.stringify(s.includedItems)}, ${s.icon}, ${s.imageUrl || ''}, ${s.isActive})
+          VALUES (${s.id}, ${s.name}, ${s.category}, ${s.price}, ${s.duration}, ${s.description}, ${JSON.stringify(s.includedItems || [])}::jsonb, ${s.icon}, ${s.imageUrl || ''}, ${s.isActive})
           ON CONFLICT (id) DO NOTHING;
         `;
       }
@@ -137,8 +137,8 @@ export async function ensureNeonTables(initialData: DatabaseSchema) {
     if (Number(settingRows[0]?.count || 0) === 0 && initialData.settings) {
       await sql`
         INSERT INTO dekat_settings (id, data)
-        VALUES ('app_settings', ${JSON.stringify(initialData.settings)})
-        ON CONFLICT (id) DO UPDATE SET data = ${JSON.stringify(initialData.settings)};
+        VALUES ('app_settings', ${JSON.stringify(initialData.settings)}::jsonb)
+        ON CONFLICT (id) DO UPDATE SET data = ${JSON.stringify(initialData.settings)}::jsonb;
       `;
     }
 
@@ -156,7 +156,7 @@ export async function ensureNeonTables(initialData: DatabaseSchema) {
             ${b.id}, ${b.patientName}, ${b.patientAge}, ${b.patientPhone}, ${b.patientAddress}, ${b.landmark || ''},
             ${b.serviceId}, ${b.serviceName}, ${b.servicePrice}, ${b.bookingDate}, ${b.bookingTime},
             ${b.medicalNotes || ''}, ${b.allergies || ''}, ${b.status}, ${b.assignedStaffId || null}, ${b.assignedStaffName || null},
-            ${b.vitalSigns ? JSON.stringify(b.vitalSigns) : null}, ${b.clinicalNotes || null}, ${b.createdAt}, ${b.updatedAt}
+            ${b.vitalSigns ? JSON.stringify(b.vitalSigns) : null}::jsonb, ${b.clinicalNotes || null}, ${b.createdAt}, ${b.updatedAt}
           ) ON CONFLICT (id) DO NOTHING;
         `;
       }
@@ -178,7 +178,21 @@ export async function neonGetSettings(fallback: Settings): Promise<Settings> {
   try {
     const rows = await sql`SELECT data FROM dekat_settings WHERE id = 'app_settings' LIMIT 1;`;
     if (rows.length > 0 && rows[0].data) {
-      return rows[0].data as Settings;
+      const d = rows[0].data;
+      const parsed = typeof d === 'string' ? JSON.parse(d) : d;
+      return {
+        ...fallback,
+        ...parsed,
+        hero: {
+          ...fallback.hero,
+          ...(parsed.hero || {}),
+        },
+        images: {
+          ...fallback.images,
+          ...(parsed.images || {}),
+        },
+        logoUrl: '/images/logo.png', // Terkunci paten
+      };
     }
     return fallback;
   } catch (err) {
@@ -193,8 +207,8 @@ export async function neonUpdateSettings(newSettings: Settings): Promise<boolean
   try {
     await sql`
       INSERT INTO dekat_settings (id, data, updated_at)
-      VALUES ('app_settings', ${JSON.stringify(newSettings)}, NOW())
-      ON CONFLICT (id) DO UPDATE SET data = ${JSON.stringify(newSettings)}, updated_at = NOW();
+      VALUES ('app_settings', ${JSON.stringify(newSettings)}::jsonb, NOW())
+      ON CONFLICT (id) DO UPDATE SET data = ${JSON.stringify(newSettings)}::jsonb, updated_at = NOW();
     `;
     return true;
   } catch (err) {
@@ -238,7 +252,7 @@ export async function neonSaveService(service: Service): Promise<boolean> {
       INSERT INTO dekat_services (id, name, category, price, price_prefix, duration, description, included_items, icon, image_url, is_active)
       VALUES (
         ${service.id}, ${service.name}, ${service.category}, ${service.price}, ${service.pricePrefix || null},
-        ${service.duration}, ${service.description}, ${JSON.stringify(service.includedItems)},
+        ${service.duration}, ${service.description}, ${JSON.stringify(service.includedItems || [])}::jsonb,
         ${service.icon}, ${service.imageUrl || ''}, ${service.isActive}
       )
       ON CONFLICT (id) DO UPDATE SET
@@ -248,7 +262,7 @@ export async function neonSaveService(service: Service): Promise<boolean> {
         price_prefix = ${service.pricePrefix || null},
         duration = ${service.duration},
         description = ${service.description},
-        included_items = ${JSON.stringify(service.includedItems)},
+        included_items = ${JSON.stringify(service.includedItems || [])}::jsonb,
         icon = ${service.icon},
         image_url = ${service.imageUrl || ''},
         is_active = ${service.isActive};
@@ -367,7 +381,7 @@ export async function neonSaveBooking(booking: Booking): Promise<boolean> {
         ${booking.id}, ${booking.patientName}, ${booking.patientAge}, ${booking.patientPhone}, ${booking.patientAddress}, ${booking.landmark || ''},
         ${booking.serviceId}, ${booking.serviceName}, ${booking.servicePrice}, ${booking.bookingDate}, ${booking.bookingTime},
         ${booking.medicalNotes || ''}, ${booking.allergies || ''}, ${booking.status}, ${booking.assignedStaffId || null}, ${booking.assignedStaffName || null},
-        ${booking.vitalSigns ? JSON.stringify(booking.vitalSigns) : null}, ${booking.clinicalNotes || null}, ${booking.createdAt}, ${booking.updatedAt}
+        ${booking.vitalSigns ? JSON.stringify(booking.vitalSigns) : null}::jsonb, ${booking.clinicalNotes || null}, ${booking.createdAt}, ${booking.updatedAt}
       )
       ON CONFLICT (id) DO UPDATE SET
         patient_name = ${booking.patientName},
@@ -385,7 +399,7 @@ export async function neonSaveBooking(booking: Booking): Promise<boolean> {
         status = ${booking.status},
         assigned_staff_id = ${booking.assignedStaffId || null},
         assigned_staff_name = ${booking.assignedStaffName || null},
-        vital_signs = ${booking.vitalSigns ? JSON.stringify(booking.vitalSigns) : null},
+        vital_signs = ${booking.vitalSigns ? JSON.stringify(booking.vitalSigns) : null}::jsonb,
         clinical_notes = ${booking.clinicalNotes || null},
         updated_at = ${booking.updatedAt};
     `;

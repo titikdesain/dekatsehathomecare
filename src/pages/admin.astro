@@ -27,6 +27,10 @@ const initialSettings = await getSettings();
           <span class="text-xs bg-sky-900/60 text-sky-200 px-2.5 py-1 rounded-full font-medium border border-sky-800">
             Pusat Kendali Pengelola
           </span>
+          <span id="badge-db-status" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full border border-sky-800 bg-sky-950/60 text-sky-300">
+            <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span>Memeriksa Database...</span>
+          </span>
         </div>
 
         <div class="flex items-center gap-3">
@@ -1103,8 +1107,7 @@ const initialSettings = await getSettings();
     setVal('set-hotline', data.hotline);
     setVal('set-service-hours', data.serviceHours);
     setVal('set-clinic-address', data.clinicAddress);
-    setVal('set-maps-embed', data.googleMapsEmbedUrl);
-    setVal('set-maps-link', data.googleMapsLink);
+    setVal('set-maps-url', data.googleMapsEmbedUrl);
     setVal('set-coverage-area', data.coverageAreaText);
     setVal('set-logo-url', data.logoUrl);
     if (data.adminPin) setVal('set-admin-pin', data.adminPin);
@@ -1136,6 +1139,20 @@ const initialSettings = await getSettings();
     if (headerName && data.siteName) headerName.textContent = data.siteName;
   }
 
+  const updateDatabaseStatusBadge = (isCloud: boolean) => {
+    const badge = document.getElementById('badge-db-status');
+    if (!badge) return;
+    if (isCloud) {
+      badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800/80 shadow-sm';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Cloud DB Aktif (Neon)</span>';
+      badge.title = 'Terhubung ke database Neon PostgreSQL. Seluruh perubahan tersimpan permanen.';
+    } else {
+      badge.className = 'hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-950/80 text-amber-300 border border-amber-800/80 shadow-sm';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>Penyimpanan Lokal (Belum Cloud)</span>';
+      badge.title = 'Perhatian Vercel: Perubahan akan kembali ke awal saat logout/refresh jika DATABASE_URL belum disetel di Vercel.';
+    }
+  };
+
   const loadSettings = async () => {
     try {
       const res = await authFetch('/api/settings?_t=' + Date.now());
@@ -1143,6 +1160,7 @@ const initialSettings = await getSettings();
       if (res.ok && json.success) {
         currentSettings = json.data;
         populateSettingsForm(currentSettings);
+        updateDatabaseStatusBadge(Boolean(json.isCloudConnected));
       }
     } catch (e) {
       console.error('Failed to load settings:', e);
@@ -1872,6 +1890,7 @@ const initialSettings = await getSettings();
 
       currentSettings = json.data;
       populateSettingsForm(currentSettings);
+      updateDatabaseStatusBadge(Boolean(json.isCloudConnected));
       alert('Pengaturan konten, alamat klinik & peta Google Maps berhasil disimpan! Perubahan langsung aktif di web publik.');
     } catch (err: any) {
       alert(err.message || 'Gagal menyimpan.');
