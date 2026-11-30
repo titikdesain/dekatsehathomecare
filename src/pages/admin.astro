@@ -674,7 +674,7 @@ const initialSettings = await getSettings();
           <div class="flex items-center justify-between bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
             <div>
               <h2 class="text-base font-serif font-bold text-[#1B64A7]">Katalog Paket Layanan Medis</h2>
-              <p class="text-xs text-slate-500">Kelola foto tindakan, tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
+              <p class="text-xs text-slate-500">Kelola tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
             </div>
             <button
               type="button"
@@ -866,7 +866,7 @@ const initialSettings = await getSettings();
     </div>
   </div>
 
-  <!-- MODAL TAMBAH / EDIT PAKET LAYANAN DENGAN FOTO -->
+  <!-- MODAL TAMBAH / EDIT PAKET LAYANAN -->
   <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
     <div class="bg-white rounded-3xl max-w-lg w-full border border-slate-200 shadow-2xl overflow-hidden my-8 animate-in fade-in duration-200">
       <div class="bg-[#1B64A7] text-white px-6 py-4 flex items-center justify-between">
@@ -880,13 +880,10 @@ const initialSettings = await getSettings();
 
       <form id="form-service" class="p-6 space-y-4">
         <input type="hidden" id="service-edit-id" />
+        <input type="hidden" id="srv-image" />
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Paket Layanan *</label>
           <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">URL Foto Paket Layanan</label>
-          <input type="url" id="srv-image" placeholder="https://images.unsplash.com/... (atau kosongkan)" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -1906,31 +1903,33 @@ const initialSettings = await getSettings();
     container.innerHTML = cachedServices
       .map(
         (s) => `
-        <div class="bg-white rounded-3xl border ${s.isActive ? 'border-stone-200' : 'border-stone-200 opacity-60 bg-stone-50'} overflow-hidden shadow-sm flex flex-col justify-between">
-          <div>
-            ${s.imageUrl ? `
-              <div class="h-36 w-full overflow-hidden bg-stone-100">
-                <img src="${s.imageUrl}" alt="${s.name}" class="w-full h-full object-cover" />
-              </div>
-            ` : ''}
-            <div class="p-5 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-stone-100 text-stone-700 px-2 py-0.5 rounded">${s.category}</span>
-                <span class="text-[10px] font-bold ${s.isActive ? 'text-[#2C857A] bg-[#E6F7F5]' : 'text-stone-500 bg-stone-200'} px-2 py-0.5 rounded-full">
-                  ${s.isActive ? 'Aktif' : 'Nonaktif'}
-                </span>
-              </div>
-              <h3 class="font-serif font-bold text-stone-900 text-base">${s.name}</h3>
-              <p class="text-[#1B64A7] font-extrabold text-base">
+        <div class="bg-white rounded-3xl border ${s.isActive ? 'border-slate-200 shadow-sm' : 'border-slate-200 opacity-60 bg-slate-50'} p-5 sm:p-6 flex flex-col justify-between hover:shadow-md transition-all space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider bg-[#E6F7F5] text-[#2C857A] px-2.5 py-1 rounded-full">
+                ${s.category}
+              </span>
+              <span class="text-[10px] font-bold ${s.isActive ? 'text-[#2C857A] bg-[#E6F7F5] border border-[#36A496]/20' : 'text-slate-500 bg-slate-200'} px-2.5 py-0.5 rounded-full">
+                ${s.isActive ? '● Aktif' : '○ Nonaktif'}
+              </span>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-900 text-base leading-snug">${s.name}</h3>
+              <p class="text-[#1B64A7] font-extrabold text-base mt-1">
                 ${s.price === 0 ? '<span class="text-teal-600 font-extrabold">GRATIS (FREE)</span>' : `${s.pricePrefix || ''}Rp ${Number(s.price).toLocaleString('id-ID')}`}
               </p>
-              <p class="text-xs text-stone-500">${s.duration}</p>
-              <p class="text-xs text-stone-600 line-clamp-2">${s.description || '-'}</p>
             </div>
+            <div class="flex items-center gap-1.5 text-xs text-slate-500">
+              <svg class="w-3.5 h-3.5 text-[#36A496]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              <span>${s.duration || '30 - 45 Menit'}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${s.description || '-'}</p>
           </div>
-          <div class="p-5 pt-0 border-t border-stone-100 mt-2 flex items-center justify-end gap-2">
-            <button type="button" class="btn-edit-service text-xs font-semibold text-[#1B64A7] hover:text-[#134B80] px-3 py-1.5 rounded-full border border-stone-200 hover:bg-stone-50" data-id="${s.id}">Edit</button>
-            <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-1.5 rounded-full border border-rose-200 hover:bg-rose-50" data-id="${s.id}">Hapus</button>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2">
+            <button type="button" class="btn-edit-service text-xs font-semibold text-[#1B64A7] hover:text-[#134B80] px-3.5 py-1.5 rounded-full border border-slate-200 hover:bg-slate-50 transition-colors" data-id="${s.id}">Edit</button>
+            <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-rose-700 px-3.5 py-1.5 rounded-full border border-rose-200 hover:bg-rose-50 transition-colors" data-id="${s.id}">Hapus</button>
           </div>
         </div>
       `
