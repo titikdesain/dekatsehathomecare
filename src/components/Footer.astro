@@ -2,46 +2,18 @@
 import { getSettings } from '../lib/db';
 const settings = await getSettings();
 
-const clinicAddress = settings.clinicAddress || 'Jl. Mawar Medika No. 18, Jakarta Selatan';
-const mapsEmbedUrl = settings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(clinicAddress)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
-const mapsLink = settings.googleMapsLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(clinicAddress)}`;
-const coverageText = settings.coverageAreaText || 'Wilayah Jangkauan Home Care Jabodetabek';
+const clinicAddress = settings.clinicAddress || 'Dekat Sehat Home Care - Depok & Jakarta Selatan';
+const cleanHotline = settings.hotline.replace(/[^0-9]/g, '');
+const coverageText = settings.coverageAreaText || 'Melayani area Depok, Jakarta Selatan, dan sekitarnya';
 ---
 
-<footer class="bg-[#0C2D4D] text-slate-300 pt-16 pb-10 border-t border-sky-950">
+<footer class="bg-[#0C2D4D] text-slate-300 pt-16 pb-12 border-t border-sky-950" id="kontak">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-sky-900/60">
-      <!-- Col 1: Contact Information (As in reference image) -->
-      <div class="lg:col-span-6 space-y-5">
-        <span class="text-xs font-bold text-[#36A496] uppercase tracking-wider block">
-          ABOUT & LOCATION
-        </span>
-        <h3 class="text-2xl font-bold text-white tracking-tight">
-          Contact Information
-        </h3>
-        <p class="text-xs text-slate-300 leading-relaxed max-w-md">
-          {settings.tagline}. Melayani kunjungan perawat, bidan, dan fisioterapis ke rumah Anda dengan standar klinis higienis dan terpercaya.
-        </p>
-
-        <div class="space-y-2 text-xs text-slate-200 pt-2 font-medium">
-          <p class="flex items-start gap-2">
-            <span class="text-slate-400 min-w-[70px]">Alamat:</span>
-            <span class="text-slate-100">{clinicAddress}</span>
-          </p>
-          <p class="flex items-center gap-2">
-            <span class="text-slate-400 min-w-[70px]">WhatsApp:</span>
-            <a href={`https://wa.me/${settings.hotline.replace(/[^0-9]/g, '')}`} target="_blank" class="text-[#36A496] hover:underline font-mono">
-              {settings.hotline}
-            </a>
-          </p>
-          <p class="flex items-center gap-2">
-            <span class="text-slate-400 min-w-[70px]">Pelayanan:</span>
-            <span>{settings.serviceHours}</span>
-          </p>
-        </div>
-
-        <!-- Brand Logo in Footer -->
-        <div class="pt-4 border-t border-sky-900/40">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10 pb-12 border-b border-sky-900/60">
+      
+      <!-- Col 1: Brand & Kepercayaan (Span 4) -->
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="flex items-center gap-2.5">
           {
             settings.logoUrl ? (
               <img src={settings.logoUrl} alt={settings.siteName} class="h-9 w-auto brightness-200" />
@@ -56,56 +28,110 @@ const coverageText = settings.coverageAreaText || 'Wilayah Jangkauan Home Care J
               </div>
             )
           }
-          <p class="text-[11px] text-slate-400 mt-2">
-            &copy; {new Date().getFullYear()} {settings.siteName}. Seluruh hak cipta dilindungi undang-undang.
-          </p>
-        </div>
-      </div>
+        </a>
+        <p class="text-xs text-slate-300 leading-relaxed max-w-sm">
+          {settings.tagline}. Melayani kunjungan perawat, bidan, dan fisioterapis profesional ke rumah Anda dengan standar klinis higienis dan terpercaya.
+        </p>
 
-      <!-- Col 2: Interactive Google Maps with Rounded Corners -->
-      <div class="lg:col-span-6 flex flex-col justify-center">
-        <div class="relative rounded-2xl overflow-hidden border border-sky-800/80 shadow-2xl bg-sky-950 h-64 sm:h-72 group">
-          <iframe
-            src={mapsEmbedUrl}
-            width="100%"
-            height="100%"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            class="w-full h-full filter saturate-[1.3] contrast-[1.05] opacity-90 group-hover:opacity-100 transition-opacity"
-            title="Peta Lokasi Klinik Google Maps"
-          ></iframe>
-          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0C2D4D] via-[#0C2D4D]/85 to-transparent p-3.5 pt-8 flex flex-wrap items-center justify-between text-xs text-white gap-2 pointer-events-auto">
-            <div class="flex items-center gap-2 bg-[#0C2D4D]/80 backdrop-blur-sm px-2.5 py-1 rounded-full border border-sky-800/60">
-              <span class="w-2.5 h-2.5 rounded-full bg-[#36A496] animate-ping"></span>
-              <span class="font-bold text-[11px] sm:text-xs text-sky-100">{coverageText}</span>
-            </div>
-            <a
-              href={mapsLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="text-[11px] bg-[#36A496] hover:bg-[#2C857A] text-white px-3.5 py-1.5 rounded-full font-bold transition-all shadow-md flex items-center gap-1.5 hover:scale-105"
-            >
-              <span>Buka Google Maps</span>
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-              </svg>
-            </a>
+        <!-- Trust Badges Mini -->
+        <div class="pt-2 space-y-1.5 text-xs text-sky-200">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#36A496] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span>Tenaga Medis Berlisensi (STR Aktif)</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#36A496] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span>100% Jarum & Selang Steril Sekali Pakai</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#36A496] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span>{coverageText}</span>
           </div>
         </div>
       </div>
+
+      <!-- Col 2: Navigasi Cepat (Span 2) -->
+      <div class="lg:col-span-2 space-y-3">
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+          Navigasi Cepat
+        </h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#beranda" class="hover:text-[#36A496] transition-colors">Beranda</a></li>
+          <li><a href="#kendala" class="hover:text-[#36A496] transition-colors">Kenapa Kami</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Daftar Layanan</a></li>
+          <li><a href="#keunggulan" class="hover:text-[#36A496] transition-colors">Keunggulan Medis</a></li>
+          <li><a href="#cara-pesan" class="hover:text-[#36A496] transition-colors">Cara Pemesanan</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Layanan Populer (Span 3) -->
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+          Layanan Medis
+        </h4>
+        <ul class="space-y-2 text-xs">
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Pemeriksaan Tensi Darah (FREE)</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Cek Gula, Kolesterol, Asam Urat</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Terapi Infus Vitamin C & Booster</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Perawatan Luka & Ganti Perban</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Memandikan & Tindik Bayi</a></li>
+          <li><a href="#layanan" class="hover:text-[#36A496] transition-colors">Layanan Suntik KB Mandiri</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Kontak & Operasional (Span 3) -->
+      <div class="lg:col-span-3 space-y-3">
+        <h4 class="text-xs font-bold text-white uppercase tracking-wider">
+          Hubungi Admin
+        </h4>
+        <div class="space-y-2.5 text-xs text-slate-200">
+          <div>
+            <span class="text-slate-400 block text-[11px]">Area Layanan & Pos:</span>
+            <span class="text-slate-100 font-medium">{clinicAddress}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">Jam Operasional:</span>
+            <span class="text-slate-100 font-medium">{settings.serviceHours}</span>
+          </div>
+          <div>
+            <span class="text-slate-400 block text-[11px]">WhatsApp Hotline:</span>
+            <a href={`https://wa.me/${cleanHotline}`} target="_blank" class="text-[#36A496] hover:underline font-mono font-bold text-sm">
+              {settings.hotline}
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-2">
+          <a
+            href={`https://wa.me/${cleanHotline}?text=${encodeURIComponent('Halo Admin DEKAT SEHAT, saya ingin konsultasi jadwal kunjungan medis ke rumah.')}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs py-2.5 px-4 rounded-full shadow-md transition-all"
+          >
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+              <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+            </svg>
+            <span>Chat WhatsApp</span>
+          </a>
+        </div>
+      </div>
+
     </div>
 
-    <!-- Bottom Navigation Bar -->
+    <!-- Bottom Bar -->
     <div class="pt-6 flex flex-wrap items-center justify-between text-xs text-slate-400 gap-4">
-      <div class="flex flex-wrap items-center gap-6 font-medium">
-        <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
-        <a href="#kendala" class="hover:text-white transition-colors">Kenapa Kami</a>
-        <a href="#layanan" class="hover:text-white transition-colors">Layanan Medis</a>
-        <a href="#keunggulan" class="hover:text-white transition-colors">Keunggulan</a>
-        <a href="#cara-pesan" class="hover:text-white transition-colors">Cara Pesan</a>
-        <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
+      <p>
+        &copy; {new Date().getFullYear()} {settings.siteName}. Seluruh hak cipta dilindungi undang-undang.
+      </p>
+      <div class="flex items-center gap-4">
+        <a href="#beranda" class="hover:text-white transition-colors">Kembali ke Atas ↑</a>
+        <span class="text-slate-600">•</span>
         <a href="/admin" class="hover:text-white text-[#36A496] font-semibold transition-colors">Portal Admin</a>
       </div>
     </div>
