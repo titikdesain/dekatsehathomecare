@@ -21,6 +21,7 @@ export interface Service {
   name: string;
   category: string;
   price: number;
+  pricePrefix?: string;
   duration: string;
   description: string;
   includedItems: string[];
@@ -102,6 +103,8 @@ export interface Settings {
   googleMapsEmbedUrl?: string;
   googleMapsLink?: string;
   coverageAreaText?: string;
+  homeVisitNote?: string;
+  medicalAssessmentNote?: string;
   adminPin: string;
   hero: HeroSettings;
   images: WebImages;

@@ -27,6 +27,7 @@ export const PATCH: APIRoute = async ({ params, request }) => {
     if (body.name !== undefined) updates.name = String(body.name).trim();
     if (body.category !== undefined) updates.category = String(body.category).trim();
     if (body.price !== undefined) updates.price = Number(body.price);
+    if (body.pricePrefix !== undefined) updates.pricePrefix = String(body.pricePrefix).trim();
     if (body.duration !== undefined) updates.duration = String(body.duration).trim();
     if (body.description !== undefined) updates.description = String(body.description).trim();
     if (body.imageUrl !== undefined) updates.imageUrl = String(body.imageUrl).trim();

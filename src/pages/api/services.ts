@@ -51,6 +51,7 @@ export const POST: APIRoute = async ({ request }) => {
       name: String(body.name).trim(),
       category: String(body.category).trim(),
       price: Number(body.price) || 0,
+      pricePrefix: body.pricePrefix ? String(body.pricePrefix).trim() : undefined,
       duration: String(body.duration || '60 Menit').trim(),
       description: String(body.description || '').trim(),
       includedItems: items.length > 0 ? items : ['Pemeriksaan & Alat Steril'],

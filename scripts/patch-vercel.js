@@ -21,10 +21,10 @@ if (fs.existsSync(adapterPath)) {
 const rollupFile = path.resolve(process.cwd(), 'node_modules/rollup/dist/es/shared/node-entry.js');
 if (fs.existsSync(rollupFile)) {
   let rollupContent = fs.readFileSync(rollupFile, 'utf-8');
-  if (rollupContent.includes('await mkdir(dirname(fileName), { recursive: true });')) {
+  if (rollupContent.includes('await mkdir(dirname(fileName), { recursive: true });') && !rollupContent.includes('for (let i = 0; i < 5; i++)')) {
     rollupContent = rollupContent.replace(
       'await mkdir(dirname(fileName), { recursive: true });',
-      'try { await mkdir(dirname(fileName), { recursive: true }); } catch (e) { if (e.code !== "EPERM" && e.code !== "EEXIST") throw e; }'
+      'for (let i = 0; i < 5; i++) { try { await mkdir(dirname(fileName), { recursive: true }); break; } catch (err) { if (err.code === "EEXIST") break; if (i === 4) throw err; await new Promise((res) => setTimeout(res, 30)); } }'
     );
     fs.writeFileSync(rollupFile, rollupContent, 'utf-8');
     console.log('[patch-vercel] Successfully patched rollup Windows mkdir race condition.');

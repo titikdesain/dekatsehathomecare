@@ -47,6 +47,7 @@ export async function ensureNeonTables(initialData: DatabaseSchema) {
         name VARCHAR(255) NOT NULL,
         category VARCHAR(100) NOT NULL,
         price INT NOT NULL,
+        price_prefix VARCHAR(50),
         duration VARCHAR(100),
         description TEXT,
         included_items JSONB DEFAULT '[]'::jsonb,
@@ -56,6 +57,9 @@ export async function ensureNeonTables(initialData: DatabaseSchema) {
         created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
       );
     `;
+    try {
+      await sql`ALTER TABLE dekat_services ADD COLUMN IF NOT EXISTS price_prefix VARCHAR(50);`;
+    } catch {}
 
     // 2. Buat Tabel Staff
     await sql`
@@ -212,6 +216,7 @@ export async function neonGetServices(): Promise<Service[]> {
       name: r.name,
       category: r.category,
       price: Number(r.price),
+      pricePrefix: r.price_prefix || undefined,
       duration: r.duration,
       description: r.description,
       includedItems: Array.isArray(r.included_items) ? r.included_items : (typeof r.included_items === 'string' ? JSON.parse(r.included_items) : []),
@@ -230,9 +235,9 @@ export async function neonSaveService(service: Service): Promise<boolean> {
   if (!sql) return false;
   try {
     await sql`
-      INSERT INTO dekat_services (id, name, category, price, duration, description, included_items, icon, image_url, is_active)
+      INSERT INTO dekat_services (id, name, category, price, price_prefix, duration, description, included_items, icon, image_url, is_active)
       VALUES (
-        ${service.id}, ${service.name}, ${service.category}, ${service.price},
+        ${service.id}, ${service.name}, ${service.category}, ${service.price}, ${service.pricePrefix || null},
         ${service.duration}, ${service.description}, ${JSON.stringify(service.includedItems)},
         ${service.icon}, ${service.imageUrl || ''}, ${service.isActive}
       )
@@ -240,6 +245,7 @@ export async function neonSaveService(service: Service): Promise<boolean> {
         name = ${service.name},
         category = ${service.category},
         price = ${service.price},
+        price_prefix = ${service.pricePrefix || null},
         duration = ${service.duration},
         description = ${service.description},
         included_items = ${JSON.stringify(service.includedItems)},

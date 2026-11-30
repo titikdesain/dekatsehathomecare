@@ -951,15 +951,20 @@ const initialSettings = await getSettings();
             <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
             <input type="text" id="srv-category" list="category-options" required placeholder="Pilih atau ketik kategori..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
             <datalist id="category-options">
-              <option value="Terapi Infus & Injeksi" />
-              <option value="Cek Kesehatan & Lab Dasar" />
-              <option value="Perawatan Luka & Bayi" />
+              <option value="Pemeriksaan Kesehatan" />
+              <option value="Layanan Infus & Injeksi" />
+              <option value="Wound Care" />
+              <option value="Baby Care" />
             </datalist>
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">Tarif (Rp) *</label>
             <input type="number" id="srv-price" required placeholder="150000" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none font-mono" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Prefix Tarif (Opsional, contoh: "Mulai ")</label>
+          <input type="text" id="srv-price-prefix" placeholder="Mulai " class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-[#1B64A7] outline-none" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Durasi Tindakan *</label>
@@ -1918,7 +1923,9 @@ const initialSettings = await getSettings();
                 </span>
               </div>
               <h3 class="font-serif font-bold text-stone-900 text-base">${s.name}</h3>
-              <p class="text-[#1B64A7] font-extrabold text-base">Rp ${Number(s.price).toLocaleString('id-ID')}</p>
+              <p class="text-[#1B64A7] font-extrabold text-base">
+                ${s.price === 0 ? '<span class="text-teal-600 font-extrabold">GRATIS (FREE)</span>' : `${s.pricePrefix || ''}Rp ${Number(s.price).toLocaleString('id-ID')}`}
+              </p>
               <p class="text-xs text-stone-500">${s.duration}</p>
               <p class="text-xs text-stone-600 line-clamp-2">${s.description || '-'}</p>
             </div>
@@ -1967,6 +1974,7 @@ const initialSettings = await getSettings();
       (document.getElementById('srv-image') as HTMLInputElement).value = s.imageUrl || '';
       (document.getElementById('srv-category') as HTMLInputElement).value = s.category;
       (document.getElementById('srv-price') as HTMLInputElement).value = String(s.price);
+      (document.getElementById('srv-price-prefix') as HTMLInputElement).value = s.pricePrefix || '';
       (document.getElementById('srv-duration') as HTMLInputElement).value = s.duration;
       (document.getElementById('srv-desc') as HTMLTextAreaElement).value = s.description;
       (document.getElementById('srv-items') as HTMLInputElement).value = (s.includedItems || []).join(', ');
@@ -1998,6 +2006,7 @@ const initialSettings = await getSettings();
       imageUrl: (document.getElementById('srv-image') as HTMLInputElement).value.trim(),
       category: (document.getElementById('srv-category') as HTMLInputElement).value.trim(),
       price: Number((document.getElementById('srv-price') as HTMLInputElement).value) || 0,
+      pricePrefix: (document.getElementById('srv-price-prefix') as HTMLInputElement).value.trim(),
       duration: (document.getElementById('srv-duration') as HTMLInputElement).value.trim(),
       description: (document.getElementById('srv-desc') as HTMLTextAreaElement).value.trim(),
       includedItems: (document.getElementById('srv-items') as HTMLInputElement).value.split(',').map((s) => s.trim()).filter(Boolean),

@@ -1,151 +1,52 @@
 {
   "services": [
     {
-      "id": "SRV-001",
-      "name": "Infus Vitamin C",
-      "category": "Terapi Infus & Injeksi",
-      "price": 200000,
-      "duration": "30 - 45 Menit",
-      "description": "Tingkatkan daya tahan tubuh dan bantu kulit lebih cerah & segar dengan multivitamin steril.",
-      "includedItems": [
-        "Cairan Infus & Vitamin C Murni",
-        "Abocath & Infus Set Baru Sekali Pakai",
-        "Plester Fiksasi & Antiseptik Steril",
-        "Monitoring Reaksi Alergi"
-      ],
-      "icon": "syringe",
-      "imageUrl": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-002",
-      "name": "Infus Mersibion / Neurobion",
-      "category": "Terapi Infus & Injeksi",
-      "price": 225000,
-      "duration": "30 - 45 Menit",
-      "description": "Atasi pegal, kesemutan, dan pulihkan sistem saraf serta stamina tubuh secara optimal.",
-      "includedItems": [
-        "Injeksi Vitamin Neurotropik (B1, B6, B12)",
-        "Spuit & Alat Steril Sekali Pakai",
-        "Pemeriksaan Tanda Vital Awal",
-        "Edukasi Pola Pemulihan Saraf"
-      ],
-      "icon": "activity",
-      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-003",
-      "name": "Infus Demam",
-      "category": "Terapi Infus & Injeksi",
-      "price": 185000,
-      "duration": "30 - 45 Menit",
-      "description": "Penanganan cepat untuk menurunkan suhu tubuh tinggi dan mencegah dehidrasi akut di rumah.",
-      "includedItems": [
-        "Cairan Elektrolit Rehidrasi Cepat",
-        "Antipiretik / Penurun Panas Sesuai Dosis",
-        "Pengecekan Suhu & Nadi Berkala",
-        "Observasi Hidrasi Pasien"
-      ],
-      "icon": "thermometer",
-      "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-004",
-      "name": "Infus Asam Lambung",
-      "category": "Terapi Infus & Injeksi",
-      "price": 210000,
-      "duration": "30 - 45 Menit",
-      "description": "Redakan nyeri ulu hati, mual, dan perih akibat GERD atau maag akut dengan reaksi cepat.",
-      "includedItems": [
-        "Cairan & Obat Lambung (H2 Blocker / PPI)",
-        "Injeksi Anti-Mual (Antiemetik)",
-        "Edukasi Diet Lambung Pasca-Tindakan",
-        "Monitoring Skala Nyeri"
-      ],
-      "icon": "shield-check",
-      "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-005",
-      "name": "Suntik KB",
-      "category": "Terapi Infus & Injeksi",
-      "price": 95000,
-      "duration": "15 - 30 Menit",
-      "description": "Layanan kontrasepsi aman, privat, dan nyaman di rumah sendiri sesuai jadwal berkala Anda.",
-      "includedItems": [
-        "Obat KB 1 Bulan / 3 Bulan Resmi",
-        "Jarum Suntik Baru Sekali Pakai",
-        "Pemeriksaan Tekanan Darah & Berat Badan",
-        "Pencatatan Buku Kontrasepsi"
-      ],
-      "icon": "calendar",
-      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-006",
+      "id": "SRV-CHK-01",
       "name": "Pemeriksaan Tensi Darah",
-      "category": "Cek Kesehatan & Lab Dasar",
-      "price": 50000,
+      "category": "Pemeriksaan Kesehatan",
+      "price": 0,
+      "pricePrefix": "",
       "duration": "15 Menit",
-      "description": "Pantau tekanan darah secara berkala dan akurat oleh tenaga medis profesional.",
+      "description": "Pantau tekanan darah secara berkala dan akurat oleh tenaga medis profesional langsung di rumah Anda.",
       "includedItems": [
-        "Pengukuran Tensimeter Digital / Air Raksa Terkalibrasi",
-        "Pengecekan Denyut Nadi & Irama Jantung",
+        "Tensimeter Terkalibrasi",
+        "Pengecekan Nadi & Irama Jantung",
         "Konsultasi Hasil Tensi",
-        "Lembar Catatan Tekanan Darah"
+        "Lembar Catatan Tanda Vital"
       ],
       "icon": "heart",
       "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
       "isActive": true
     },
     {
-      "id": "SRV-007",
+      "id": "SRV-CHK-02",
       "name": "Cek Gula Darah",
-      "category": "Cek Kesehatan & Lab Dasar",
-      "price": 60000,
+      "category": "Pemeriksaan Kesehatan",
+      "price": 35000,
+      "pricePrefix": "",
       "duration": "15 Menit",
-      "description": "Deteksi cepat kadar gula darah sewaktu maupun puasa dengan alat strip medis terstandar.",
+      "description": "Deteksi cepat kadar gula darah sewaktu maupun puasa dengan strip dan alat medis terstandar.",
       "includedItems": [
         "Lancet Steril Sekali Pakai",
         "Strip Tes Glukosa Darah Terstandar",
         "Alkohol Swab Antiseptik",
-        "Interpretasi Hasil Gula Darah"
+        "Interpretasi Hasil Medis"
       ],
       "icon": "droplet",
       "imageUrl": "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=600&q=80",
       "isActive": true
     },
     {
-      "id": "SRV-008",
-      "name": "Cek Kolesterol",
-      "category": "Cek Kesehatan & Lab Dasar",
-      "price": 75000,
-      "duration": "15 Menit",
-      "description": "Kontrol kadar lemak darah untuk mencegah risiko penyakit kardiovaskular, jantung & stroke.",
-      "includedItems": [
-        "Strip Tes Kolesterol Total",
-        "Alat Pengukur Darah Terkalibrasi",
-        "Lancet Baru Tanpa Nyeri",
-        "Saran Pola Makan Bebas Lemak Jenuh"
-      ],
-      "icon": "pie-chart",
-      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
-      "isActive": true
-    },
-    {
-      "id": "SRV-009",
+      "id": "SRV-CHK-03",
       "name": "Cek Asam Urat",
-      "category": "Cek Kesehatan & Lab Dasar",
-      "price": 65000,
+      "category": "Pemeriksaan Kesehatan",
+      "price": 35000,
+      "pricePrefix": "",
       "duration": "15 Menit",
       "description": "Cek kadar asam urat secara praktis dan minim nyeri tanpa perlu mengantre ke laboratorium.",
       "includedItems": [
         "Strip Tes Uric Acid Akurat",
-        "Pengambilan Sampel Darah Kapiler Higienis",
+        "Pengambilan Sampel Darah Higienis",
         "Pemeriksaan Tanda Radang Sendi",
         "Konsultasi Pantangan Makanan Purin"
       ],
@@ -154,16 +55,35 @@
       "isActive": true
     },
     {
-      "id": "SRV-010",
-      "name": "Paket Bundling Cek Lengkap (Hemat)",
-      "category": "Cek Kesehatan & Lab Dasar",
-      "price": 210000,
-      "duration": "30 Menit",
-      "description": "Pemeriksaan komprehensif 4-in-1: Tensi Darah + Gula Darah + Kolesterol + Asam Urat dengan harga lebih hemat!",
+      "id": "SRV-CHK-04",
+      "name": "Cek Kolesterol",
+      "category": "Pemeriksaan Kesehatan",
+      "price": 45000,
+      "pricePrefix": "",
+      "duration": "15 Menit",
+      "description": "Kontrol kadar lemak darah untuk mencegah risiko penyakit kardiovaskular, jantung & stroke.",
       "includedItems": [
-        "Tes Lengkap: Tensi + Gula + Kolesterol + Asam Urat",
-        "Pemeriksaan Suhu & Saturasi Oksigen (SpO2)",
-        "Satu Kali Tusukan Jarum Mikro Minim Nyeri",
+        "Strip Tes Kolesterol Total",
+        "Alat Pengukur Terkalibrasi",
+        "Lancet Baru Minim Nyeri",
+        "Saran Pola Makan Sehat"
+      ],
+      "icon": "pie-chart",
+      "imageUrl": "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-CHK-05",
+      "name": "Paket 3 Pemeriksaan (Hemat)",
+      "category": "Pemeriksaan Kesehatan",
+      "price": 100000,
+      "pricePrefix": "",
+      "duration": "30 Menit",
+      "description": "Pemeriksaan lengkap 3-in-1: Gula Darah + Asam Urat + Kolesterol, PLUS Tensi Darah GRATIS (Hemat Rp 15K).",
+      "includedItems": [
+        "Cek Gula Darah + Asam Urat + Kolesterol",
+        "GRATIS Pemeriksaan Tensi Darah",
+        "Satu Tusukan Jarum Mikro Minim Nyeri",
         "Lembar Rekap Kesehatan Keluarga"
       ],
       "icon": "award",
@@ -171,31 +91,69 @@
       "isActive": true
     },
     {
-      "id": "SRV-011",
-      "name": "Perawatan Luka & Ganti Perban",
-      "category": "Perawatan Luka & Bayi",
-      "price": 150000,
-      "duration": "45 - 60 Menit",
-      "description": "Penanganan luka pasca-operasi, luka diabetes, atau luka kecelakaan secara steril agar cepat kering dan bebas infeksi.",
+      "id": "SRV-WND-01",
+      "name": "Ganti Perban",
+      "category": "Wound Care",
+      "price": 75000,
+      "pricePrefix": "Mulai ",
+      "duration": "30 - 45 Menit",
+      "description": "Penggantian kassa perban steril dan pembersihan luka harian agar tetap bersih, kering, dan higienis.",
       "includedItems": [
-        "Pembersihan Luka Cairan NaCl 0.9% Steril",
-        "Debridement Ringan & Salep Luka Modern",
-        "Kassa & Balutan Kedap Air (Waterproof)",
-        "Edukasi Perawatan Luka di Rumah"
+        "Kassa & Cairan NaCl 0.9% Steril",
+        "Antiseptik & Salep Luka",
+        "Plester Fiksasi / Waterproof",
+        "Monitoring Tanda Infeksi"
       ],
       "icon": "shield",
       "imageUrl": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80",
       "isActive": true
     },
     {
-      "id": "SRV-012",
-      "name": "Memandikan Bayi & Perawatan Tali Pusat",
-      "category": "Perawatan Luka & Bayi",
+      "id": "SRV-WND-02",
+      "name": "Rawat Luka (Wound Care)",
+      "category": "Wound Care",
       "price": 125000,
+      "pricePrefix": "Mulai ",
+      "duration": "45 - 60 Menit",
+      "description": "Penanganan luka pasca-operasi, luka diabetes, luka bakar, atau luka kecelakaan secara steril dengan teknik modern dressing.",
+      "includedItems": [
+        "Debridement Jaringan Mati Ringan",
+        "Cairan Pencuci Luka Khusus Steril",
+        "Modern Dressing Sesuai Karakter Luka",
+        "Edukasi Perawatan Mandiri di Rumah"
+      ],
+      "icon": "shield-check",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-BBY-01",
+      "name": "Tindik Bayi Higienis",
+      "category": "Baby Care",
+      "price": 125000,
+      "pricePrefix": "Mulai ",
+      "duration": "30 Menit",
+      "description": "Proses tindik telinga bayi yang higienis, steril, minim nyeri, dan menenangkan bagi si kecil maupun orang tua.",
+      "includedItems": [
+        "Antiseptik & Anestesi Topikal Ringan",
+        "Jarum Tindik Medis Khusus Sekali Pakai",
+        "Pemasangan Anting Medis Aman",
+        "Salep Antiseptik Pasca-Tindik"
+      ],
+      "icon": "heart",
+      "imageUrl": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-BBY-02",
+      "name": "Memandikan Bayi & Rawat Tali Pusat",
+      "category": "Baby Care",
+      "price": 100000,
+      "pricePrefix": "Mulai ",
       "duration": "45 Menit",
       "description": "Bantuan memandikan bayi baru lahir dengan lembut, aman, sekaligus perawatan tali pusat oleh bidan/perawat terlatih.",
       "includedItems": [
-        "Teknik Mandi Bayi Hangat & Lembut",
+        "Teknik Mandi Air Hangat Lembut",
         "Perawatan Steril & Kering Tali Pusat",
         "Pijat Bayi Relaksasi Ringan",
         "Edukasi Perawatan Newborn bagi Ibu"
@@ -205,20 +163,111 @@
       "isActive": true
     },
     {
-      "id": "SRV-013",
-      "name": "Tindik Bayi Higienis",
-      "category": "Perawatan Luka & Bayi",
-      "price": 140000,
-      "duration": "30 Menit",
-      "description": "Proses tindik telinga bayi yang higienis, steril, minim nyeri, dan menenangkan bagi si kecil maupun orang tua.",
+      "id": "SRV-INF-01",
+      "name": "Infus Vitamin C",
+      "category": "Layanan Infus & Injeksi",
+      "price": 399000,
+      "pricePrefix": "Mulai ",
+      "duration": "30 - 45 Menit",
+      "description": "Tingkatkan daya tahan tubuh dan bantu kulit lebih cerah, segar, dan berstamina dengan multivitamin steril.",
       "includedItems": [
-        "Antiseptik & Anestesi Topikal Ringan",
-        "Jarum Tindik Medis Khusus Sekali Pakai",
-        "Pemasangan Anting Medis Aman",
-        "Salep Antiseptik Pasca Tindik"
+        "Cairan Infus & Vitamin C Murni",
+        "Abocath & Infus Set Baru Sekali Pakai",
+        "Pemeriksaan Tanda Vital Awal",
+        "Monitoring Aliran Cairan"
       ],
-      "icon": "heart",
-      "imageUrl": "https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&w=600&q=80",
+      "icon": "syringe",
+      "imageUrl": "https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-INF-02",
+      "name": "Infus Neurobion / Mecobalamin",
+      "category": "Layanan Infus & Injeksi",
+      "price": 399000,
+      "pricePrefix": "Mulai ",
+      "duration": "30 - 45 Menit",
+      "description": "Atasi pegal kronis, kesemutan, kebas, dan pulihkan kesehatan sistem saraf serta stamina tubuh secara optimal.",
+      "includedItems": [
+        "Injeksi Neurotropik B Kompleks / Mecobalamin",
+        "Spuit & Perlengkapan Steril Baru",
+        "Observasi Respon Fisik Pasien",
+        "Konsultasi Kesehatan Saraf"
+      ],
+      "icon": "activity",
+      "imageUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-INF-03",
+      "name": "Infus Cairan / Elektrolit (Rehidrasi)",
+      "category": "Layanan Infus & Injeksi",
+      "price": 399000,
+      "pricePrefix": "Mulai ",
+      "duration": "30 - 45 Menit",
+      "description": "Pemulihan cepat kondisi lemas, dehidrasi pasca diare/muntah, dan pengembalian keseimbangan cairan tubuh.",
+      "includedItems": [
+        "Cairan Elektrolit Ringer Lactate / NaCl",
+        "Set Infus Baru Steril Sekali Pakai",
+        "Pengecekan Tensi & Nadi Berkala",
+        "Edukasi Rehidrasi Oral Lanjutan"
+      ],
+      "icon": "droplet",
+      "imageUrl": "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-INF-04",
+      "name": "Infus Demam",
+      "category": "Layanan Infus & Injeksi",
+      "price": 599000,
+      "pricePrefix": "Mulai ",
+      "duration": "45 - 60 Menit",
+      "description": "Penanganan intensif untuk menurunkan suhu tubuh tinggi, meredakan nyeri, dan mencegah dehidrasi akut di rumah.",
+      "includedItems": [
+        "Cairan Rehidrasi Cepat & Antipiretik Medis",
+        "Injeksi Obat Penurun Panas Sesuai Dosis",
+        "Observasi Suhu & Tanda Vital Ketat",
+        "Pemantauan Hidrasi Pasien"
+      ],
+      "icon": "thermometer",
+      "imageUrl": "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-INF-05",
+      "name": "Infus Keluhan Lambung (GERD / Maag)",
+      "category": "Layanan Infus & Injeksi",
+      "price": 599000,
+      "pricePrefix": "Mulai ",
+      "duration": "45 - 60 Menit",
+      "description": "Redakan nyeri ulu hati hebat, mual, muntah, dan sensasi terbakar akibat GERD atau maag akut dengan reaksi cepat.",
+      "includedItems": [
+        "Cairan Infus & Obat Lambung (H2/PPI)",
+        "Injeksi Antiemetik (Pereda Mual)",
+        "Monitoring Skala Nyeri Lambung",
+        "Saran Pola Makan Ramah Lambung"
+      ],
+      "icon": "shield-check",
+      "imageUrl": "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80",
+      "isActive": true
+    },
+    {
+      "id": "SRV-KB-01",
+      "name": "Suntik KB",
+      "category": "Layanan Infus & Injeksi",
+      "price": 100000,
+      "pricePrefix": "Mulai ",
+      "duration": "15 - 30 Menit",
+      "description": "Layanan kontrasepsi aman, privat, dan nyaman di rumah sesuai jadwal (Mulai Rp 100K–150K + obat sesuai jenis KB).",
+      "includedItems": [
+        "Layanan Suntik oleh Bidan Resmi",
+        "Pemeriksaan Tekanan Darah & Berat Badan",
+        "Pencatatan Buku Kontrasepsi",
+        "Konsultasi Efek Samping KB"
+      ],
+      "icon": "calendar",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80",
       "isActive": true
     }
   ],
@@ -253,9 +302,9 @@
       "patientPhone": "081234567890",
       "patientAddress": "Jl. Mawar Indah Blok B No. 14, RT 02/05, Kebayoran",
       "landmark": "Pagar putih seberang masjid",
-      "serviceId": "SRV-011",
-      "serviceName": "Perawatan Luka & Ganti Perban",
-      "servicePrice": 150000,
+      "serviceId": "SRV-WND-02",
+      "serviceName": "Rawat Luka (Wound Care)",
+      "servicePrice": 125000,
       "bookingDate": "2026-11-30",
       "bookingTime": "09:00 WIB",
       "medicalNotes": "Luka kaki diabetik grade 2 di jempol kanan, perlu pembersihan steril dan ganti balutan modern.",
@@ -280,6 +329,8 @@
     "googleMapsEmbedUrl": "https://maps.google.com/maps?q=Depok%20Jakarta%20Selatan&t=&z=13&ie=UTF8&iwloc=&output=embed",
     "googleMapsLink": "https://www.google.com/maps/search/?api=1&query=Depok+Jakarta+Selatan",
     "coverageAreaText": "Melayani area Depok, Jakarta Selatan, dan sekitarnya",
+    "homeVisitNote": "Gratis transport dalam radius 0–5 km. Di luar area bisa ditambah Rp25.000–Rp75.000.",
+    "medicalAssessmentNote": "Untuk layanan suntik KB, infus, serta pemberian obat/vitamin, harga akan disesuaikan dengan jenis obat, dosis, dan hasil assessment berdasarkan kondisi pasien.",
     "adminPin": "748596",
     "hero": {
       "badge": "Layanan Kesehatan Home Care Berlisensi Resmi",

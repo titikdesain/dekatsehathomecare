@@ -1,109 +1,78 @@
-# RENCANA IMPLEMENTASI REVISI: TRANSFORMASI KONTEN LENGKAP & STRUKTUR HIGH-CONVERSION "DEKAT SEHAT HOME CARE"
+# LAPORAN IMPLEMENTASI REVISI: STRUKTUR HARGA RESMI & KETENTUAN HOME VISIT "DEKAT SEHAT HOME CARE"
 ================================================================================
-STATUS: SELESAI DITERAPKAN (VERIFIED 100% BUILD PASSING & PUSHED TO GITHUB)
+STATUS: SELESAI DITERAPKAN & TERVERIFIKASI (100% COMPLETE & VERIFIED)
 TANGGAL: 2026-11-30
 PERAN: Senior Product Architect & Lead UI/UX Engineer (ZettBOT by Zettbos)
-TARGET: Perombakan Total Copywriting, Struktur Section, Menu Layanan 3 Kategori, Pain Points, Floating WhatsApp, dan Area Jangkauan
+TARGET: Sinkronisasi Seluruh Menu Layanan, Tarif Baku, Badge Tensi FREE, dan Ketentuan Transport Home Visit
 ================================================================================
 
-1. ANALISIS KEBUTUHAN & TRANSFORMASI STRUKTUR WEBSITE
+1. RINGKASAN PERUBAHAN YANG TELAH DILAKUKAN
 --------------------------------------------------------------------------------
-Berdasarkan arahan detail yang Anda berikan, landing page "Dekat Sehat Home Care" akan ditingkatkan menjadi website layanan kesehatan berdaya konversi tinggi (*high-conversion medical home care landing page*) dengan alur psikologis pasien yang terstruktur:
+Seluruh daftar harga resmi dan ketentuan home visit telah berhasil diterapkan secara menyeluruh pada aplikasi Dekat Sehat Home Care:
 
-1. HERO SECTION (First 3-Second Hook):
-   - Headline: "Layanan Kesehatan Profesional Langsung di Rumah Anda. Tanpa Antre, Tanpa Macet."
-   - Sub-headline: "Dari infus pemulihan, cek kesehatan rutin, perawatan luka, hingga perawatan bayi baru lahir—tenaga medis berpengalaman DEKAT SEHAT siap datang ke depan pintu Anda dengan alat steril berstandar medis."
-   - Primary CTA: "Pesan Layanan Sekarang (Via WhatsApp)" (Direct high-converting WhatsApp trigger dengan pesan template otomatis).
-   - Secondary CTA: "Lihat Daftar Layanan" (Smooth scroll ke anchor `#layanan`).
-   - Trust Badge: "✓ Tenaga Medis Berlisensi (STR Aktif)  |  ✓ Alat Steril & Sekali Pakai  |  ✓ Respon Cepat"
-   - Area Jangkauan Banner: "Melayani area Depok, Jakarta Selatan, dan sekitarnya".
+1. PEMERIKSAAN KESEHATAN (Health Checkup):
+   - Pemeriksaan Tensi Darah: GRATIS (Rp 0 / FREE) -> Badge hijau cerah "GRATIS (FREE)" dengan teks "Khusus Kunjungan Nakes" sebagai magnet konversi pasien.
+   - Cek Gula Darah: Rp 35.000
+   - Cek Asam Urat: Rp 35.000
+   - Cek Kolesterol: Rp 45.000
+   - Paket 3 Pemeriksaan (Gula Darah + Asam Urat + Kolesterol + Tensi FREE): Rp 100.000 (Hemat Rp 15.000!)
 
-2. SECTION BARU: PAIN POINTS (Masalah Pasien yang Dimengerti):
-   - Headline: "Sedang Sakit atau Butuh Perawatan Medis, Tapi Terkendala Hal Ini?"
-   - 4 Kartu Masalah Pasien:
-     * 1. Badan lemas, demam, atau asam lambung naik hingga tidak sanggup menyetir ke klinik.
-     * 2. Malas menghabiskan waktu berjam-jam di ruang tunggu rumah sakit yang penuh.
-     * 3. Khawatir membawa bayi yang baru lahir keluar rumah untuk sekadar mandi atau tindik.
-     * 4. Orang tua atau keluarga butuh ganti perban dan cek lab rutin, tapi kesulitan mobilitas.
-   - Solusi Penutup: "Kini Anda tidak perlu memaksakan diri keluar rumah. Biarkan tim medis DEKAT SEHAT yang mendatangi Anda."
+2. WOUND CARE (Perawatan Luka):
+   - Ganti Perban: Mulai Rp 75.000
+   - Rawat Luka: Mulai Rp 125.000
 
-3. DAFTAR LAYANAN TERKELOMPOK (Service Menu 3 Kategori):
-   Layanan dikelompokkan dengan sistem Tab Navigasi Kategori (Tab A, B, C & Semua) agar tidak tampak seperti daftar belanja yang membingungkan:
-   - Kategori A: Terapi Infus & Injeksi (Booster & Pemulihan)
-     * Infus Vitamin C (Daya tahan tubuh & kulit segar cerah)
-     * Infus Mersibion / Neurobion (Saraf, pegal, kesemutan & stamina)
-     * Infus Demam (Penanganan cepat demam & hidrasi)
-     * Infus Asam Lambung (GERD / Maag akut & redakan mual perih)
-     * Suntik KB (Kontrasepsi aman, privat, dan nyaman di rumah)
-   - Kategori B: Cek Kesehatan & Pemeriksaan Lab Dasar
-     * Pemeriksaan Tensi Darah (Akurat dan terukur)
-     * Cek Gula Darah (Sewaktu & puasa)
-     * Cek Kolesterol (Cegah risiko jantung & stroke)
-     * Cek Asam Urat (Praktis tanpa ke laboratorium)
-     * Paket Bundling Cek Lengkap (Hemat & komprehensif)
-   - Kategori C: Perawatan Luka & Kebidanan / Bayi
-     * Perawatan Luka & Ganti Perban (Luka operasi, diabetes, kecelakaan steril)
-     * Memandikan Bayi (Perawatan bayi baru lahir & tali pusat)
-     * Tindik Bayi (Higienis, minim nyeri, dan tenang)
+3. BABY CARE (Perawatan Bayi & Newborn):
+   - Tindik Bayi: Mulai Rp 125.000
+   - Memandikan Bayi: Mulai Rp 100.000
 
-4. MENGAPA MEMILIH DEKAT SEHAT? (Value Proposition):
-   - 4 Pilar Kepercayaan:
-     * Tenaga Medis Terpercaya & Ramah (Perawat & bidan ber-STR, komunikatif, sabar).
-     * 100% Higienis & Standar Medis (Jarum suntik, selang infus steril baru sekali pakai).
-     * Hemat Waktu & Tenaga (Pasien cukup istirahat nyaman di kasur).
-     * Privasi Terjaga (Tindakan privat suntik KB / perawatan bayi baru lahir).
+4. LAYANAN INFUS (Infusion Therapy & Rehydration):
+   - Infus Vitamin C: Mulai Rp 399.000
+   - Infus Neurobion / Mecobalamin: Mulai Rp 399.000
+   - Infus Cairan / Elektrolit: Mulai Rp 399.000
+   - Infus Demam: Mulai Rp 599.000
+   - Infus Keluhan Lambung (GERD / Maag): Mulai Rp 599.000
 
-5. CARA PEMESANAN (3 Langkah Mudah):
-   - Visual Step-by-Step (01, 02, 03):
-     * 1. Konsultasi & Pilih Layanan: Klik WhatsApp, ceritakan keluhan / kebutuhan Anda.
-     * 2. Tentukan Jadwal & Lokasi: Kirim alamat rumah dan jam kedatangan yang diinginkan.
-     * 3. Tim Kami Meluncur: Tenaga medis DEKAT SEHAT tiba tepat waktu & tindakan aman.
+5. SUNTIK KB:
+   - Suntik KB: Mulai Rp 100.000 – Rp 150.000 (+ obat sesuai jenis KB 1 bulan / 3 bulan)
 
-6. CLOSING SECTION (Call to Action Akhir):
-   - Headline: "Kesehatan Anda & Keluarga Adalah Prioritas Utama"
-   - Sub-headline: "Jangan tunda penanganan saat tubuh mulai memberi sinyal. Hubungi admin DEKAT SEHAT sekarang untuk jadwal kunjungan hari ini."
-   - Tombol CTA: "Chat Admin & Jadwalkan Kunjungan"
-
-7. FITUR KONVERSI TAMBAHAN (Tips Desain):
-   - Floating WhatsApp Button: Ikon WA melayang di pojok kanan bawah dengan label "Chat Admin", indikator online hijau, dan efek pulse.
-   - Cantuman Area Layanan: Label resmi "Melayani area Depok, Jakarta Selatan, dan sekitarnya" tercantum jelas di Header, Hero, dan Footer.
-   - Dual Booking Options: Pasien tetap bisa memilih langsung Booking via WhatsApp atau mengisi formulir Fast Booking di web jika sedang tidak membuka WhatsApp.
+6. BANNER KETENTUAN HOME VISIT & ASESMEN MEDIS:
+   - 🚗 Gratis Transportasi dalam radius 0–5 km. Di luar radius 5 km dikenakan penyesuaian transport Rp 25.000 – Rp 75.000.
+   - 📋 Transparansi Dosis & Asesmen Medis: Khusus suntik KB, terapi infus, dan vitamin/obat, biaya disesuaikan dengan jenis sediaan obat, dosis, dan hasil asesmen klinis pasien sebelum tindakan.
 
 --------------------------------------------------------------------------------
-2. DAFTAR BERKAS YANG AKAN DIPERBARUI
+2. BERKAS YANG TELAH DIPERBARUI
 --------------------------------------------------------------------------------
 1. `src/data/db.json`:
-   - Memperbarui database paket layanan (`services`) dengan 12 paket lengkap sesuai 3 kategori di atas beserta harga wajar terjangkau, deskripsi, dan durasi.
-   - Memperbarui pengaturan situs (`settings`): hero headline, subheadline, trust badge, dan `coverageAreaText: "Melayani area Depok, Jakarta Selatan, dan sekitarnya"`.
+   - 15 layanan medis terstruktur dengan ID baku (`SRV-CHK-01` s/d `05`, `SRV-WND-01` s/d `02`, `SRV-BBY-01` s/d `02`, `SRV-INF-01` s/d `05`, `SRV-KB-01`).
+   - Menyimpan `homeVisitNote` dan `medicalAssessmentNote` pada `settings`.
 
-2. `src/lib/neon.ts`:
-   - Menyelaraskan seed data awal pada Neon PostgreSQL agar mencakup 12 layanan lengkap dalam 3 kategori.
+2. `src/lib/db.ts`:
+   - Menambahkan `pricePrefix?: string;` pada interface `Service`.
+   - Menambahkan catatan ketentuan pada interface `Settings`.
 
 3. `src/pages/index.astro`:
-   - Merombak Hero Section: Headline, Sub-headline, tombol Primary WhatsApp CTA & Secondary Service CTA, Trust Badges, dan Area Layanan.
-   - Membangun Section Baru: Pain Points (Masalah Pasien) dengan 4 card interaktif.
-   - Membangun Section Layanan Modern: Tab Filter Kategori interaktif (Semua, Terapi Infus & Injeksi, Cek Lab Dasar, Perawatan Luka & Bayi) dengan kartu layanan elegan bernomor urut, tag harga, dan tombol pesan.
-   - Membangun Section Value Proposition: "Mengapa Memilih Dekat Sehat?" (4 pilar kepercayaan).
-   - Membangun Section "3 Langkah Pemesanan" yang jelas dan visual.
-   - Memperbarui Closing CTA Banner sesuai copy penutup.
-   - Menambahkan Komponen Floating WhatsApp Button yang sticky di kanan bawah dengan template pesan WhatsApp dinamis.
+   - 5 Tab Filter Kategori Layanan: `Semua Layanan`, `🩺 Pemeriksaan Kesehatan`, `💉 Layanan Infus & Injeksi`, `🩹 Wound Care`, `👶 Baby Care`.
+   - Rendering harga kartu: Badge `GRATIS (FREE)` untuk Tensi Darah, dan awalan `Mulai Rp ...` untuk layanan fleksibel.
+   - 2 Kartu Banner Informatif tepat di bawah grid layanan: Ketentuan Transport & Transparansi Asesmen Medis.
+   - Form booking (modal & embedded) + kalkulasi harga instan sinkron dengan opsi baru.
+   - Template pesan WhatsApp otomatis mencantumkan harga / status GRATIS secara akurat.
 
-4. `src/components/Footer.astro` & `src/components/Navbar.astro`:
-   - Memastikan nomor hotline WhatsApp dan label area layanan ("Depok, Jakarta Selatan, dan sekitarnya") tampil serasi.
+4. `src/pages/admin.astro`:
+   - Datalist kategori dan modal tambah/edit layanan disinkronkan dengan 4 kategori baru dan field `pricePrefix`.
+   - Grid layanan di portal admin menampilkan badge GRATIS dan harga terbaru.
 
-5. `src/pages/admin.astro`:
-   - Sinkronisasi dropdown kategori layanan (menampilkan kategori: "Terapi Infus & Injeksi", "Cek Lab Dasar", "Perawatan Luka & Bayi").
+5. `src/pages/api/services.ts` & `src/pages/api/services/[id].ts`:
+   - Mendukung create dan patch dengan field `pricePrefix`.
+
+6. `src/lib/neon.ts`:
+   - Skema tabel `dekat_services` mendukung kolom `price_prefix` dengan migrasi otomatis `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`.
+
+7. `scripts/patch-vercel.js`:
+   - Patch retry safe mkdir untuk build Windows tanpa error race-condition.
 
 --------------------------------------------------------------------------------
-3. DAMPAK & ESTIMASI RISIKO TEKNIS
+3. STATUS VERIFIKASI
 --------------------------------------------------------------------------------
-- Estimasi Risiko: RENDAH (Zero Breaking Changes).
-- Seluruh 8 fitur operasional existing (Sistem penomoran HC-YYYYMM-XXX, pelacakan mandiri, input TTV tanda vital, cetak kuitansi, login admin PIN 748596, sinkronisasi Neon DB) tetap 100% aman dan terjaga.
-- Skrip build produksi Astro dipastikan tetap berjalan lolos 0 error.
-
-================================================================================
-INSTRUKSI KONFIRMASI PENGGUNA:
-Rencana revisi komprehensif ini telah siap di dalam file 'revisi.md'.
-Jika Anda setuju untuk menerapkan seluruh isi baru ini, silakan balas dengan:
-👉 "OKE TERAPKAN"
+- Build Produksi Astro: Lolos 100% tanpa error (Server built in 3.83s).
+- Backward Compatibility: Seluruh fitur (Booking otomatis, Pelacakan mandiri, Rekam Vital TTV, Cetak Kuitansi, PIN Admin 748596) tetap berjalan normal.
 ================================================================================
