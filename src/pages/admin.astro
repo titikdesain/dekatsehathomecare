@@ -11,44 +11,44 @@ const initialSettings = await getSettings();
 ---
 
 <Layout title={`Command OS - ${initialSettings.siteName}`}>
-  <!-- Korean Futuristic Acrylic Command Top Bar -->
+  <!-- Neo-Seoul Floating Liquid Bio-Glass Command Bar -->
   <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1 print:hidden">
     <div class="max-w-7xl mx-auto">
-      <div class="acrylic-bar rounded-2xl shadow-acrylic px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="bio-glass-nav rounded-full sm:rounded-[24px] px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Brand + OS Label + Live DB Telemetry Badge -->
         <div class="flex items-center gap-3 min-w-0">
           <a href="/" class="flex items-center gap-2.5 group shrink-0">
-            <div class="p-1 bg-white rounded-xl border border-slate-900/[0.07] inline-flex items-center justify-center">
+            <div class="p-1.5 bg-white rounded-2xl border border-[#1B64A7]/10 shadow-sm inline-flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
               <img src="/images/logo.png" alt={initialSettings.siteName} class="h-7 w-auto object-contain" />
             </div>
             <div class="hidden md:block">
-              <span id="header-brand-name" class="font-bold text-[14px] text-[#0B1220] group-hover:text-[#1B64A7] transition-colors tracking-tight block leading-none">
+              <span id="header-brand-name" class="font-display font-bold text-[15px] text-[#081226] group-hover:text-[#1B64A7] transition-colors tracking-tight block leading-none">
                 {initialSettings.siteName}
               </span>
-              <span class="font-mono text-[9px] uppercase tracking-[0.16em] text-[#8592A3] block mt-1">
-                CLINICAL COMMAND OS
+              <span class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2FA395] font-semibold block mt-1">
+                NEO-SEOUL COMMAND OS
               </span>
             </div>
           </a>
 
-          <span class="hidden lg:inline-block h-5 w-px bg-slate-900/[0.08]"></span>
+          <span class="hidden lg:inline-block h-5 w-px bg-[#1B64A7]/15"></span>
 
           <span
             id="badge-db-status"
-            class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-3 py-1 rounded-full bg-[#F2F4F8] text-[#526071] border border-slate-900/[0.06]"
+            class="hidden sm:inline-flex items-center gap-2 font-mono text-[10px] font-semibold px-3.5 py-1.5 rounded-full bg-white/80 text-[#475569] border border-[#1B64A7]/15"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-[#8592A3]"></span>
+            <span class="w-2 h-2 rounded-full bg-[#7C8BA1]"></span>
             <span>Memeriksa DB...</span>
           </span>
         </div>
 
-        <!-- Right Quick Controls -->
+        <!-- Right Pill Controls -->
         <div class="flex items-center gap-2 shrink-0">
           <a
             href="/"
-            class="h-9 px-3.5 rounded-xl text-[12px] font-semibold text-[#526071] hover:text-[#0B1220] bg-[#F2F4F8] hover:bg-[#E5E9F0] border border-slate-900/[0.05] transition-all inline-flex items-center gap-1.5"
+            class="h-9 px-4 rounded-full text-[12px] font-semibold text-[#475569] hover:text-[#1B64A7] bg-white/80 hover:bg-white border border-[#1B64A7]/15 transition-all inline-flex items-center gap-1.5 shadow-sm"
           >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-3.5 h-3.5 text-[#1B64A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
             </svg>
             <span class="hidden sm:inline">Web Publik</span>
@@ -56,9 +56,9 @@ const initialSettings = await getSettings();
           <button
             type="button"
             id="btn-logout"
-            class="hidden h-9 px-3.5 rounded-xl text-[12px] font-semibold text-rose-600 hover:text-white bg-rose-50 hover:bg-rose-600 border border-rose-200/80 transition-all inline-flex items-center gap-1.5"
+            class="hidden h-9 px-4 rounded-full text-[12px] font-semibold text-rose-600 hover:text-white bg-rose-50/90 hover:bg-rose-600 border border-rose-200 transition-all inline-flex items-center gap-1.5"
           >
-            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
             </svg>
             <span>Kunci Portal</span>
@@ -68,26 +68,36 @@ const initialSettings = await getSettings();
     </div>
   </header>
 
-  <main class="flex-grow bg-[#F6F7F9] relative py-8 px-4 sm:px-6 lg:px-8 print:hidden">
-    <div class="absolute inset-0 seoul-dot-grid pointer-events-none opacity-45"></div>
+  <main class="flex-grow relative py-8 px-4 sm:px-6 lg:px-8 overflow-x-clip print:hidden">
+    <!-- Living Bio-Aura Orbs + Micro Architectural Grid -->
+    <div class="fixed inset-0 neo-grid-light pointer-events-none opacity-65 -z-10"></div>
+    <div
+      class="animate-aura-a fixed -top-24 -left-24 w-[460px] h-[460px] rounded-full blur-3xl pointer-events-none opacity-30 -z-10"
+      style="background: radial-gradient(circle, rgba(56, 189, 248, 0.5) 0%, transparent 70%);"
+    ></div>
+    <div
+      class="animate-aura-b fixed bottom-0 -right-24 w-[500px] h-[500px] rounded-full blur-3xl pointer-events-none opacity-25 -z-10"
+      style="background: radial-gradient(circle, rgba(45, 212, 191, 0.5) 0%, transparent 70%);"
+    ></div>
 
     <div class="relative max-w-7xl mx-auto space-y-6">
       <!-- ======================================================== -->
-      <!-- PIN AUTHENTICATION VAULT (Korean Futuristic Security)    -->
+      <!-- PIN AUTHENTICATION VAULT (Neo-Seoul Liquid Bio-Glass)    -->
       <!-- ======================================================== -->
-      <div id="auth-gate" class="max-w-md mx-auto my-10 sm:my-16 ceramic-card rounded-[32px] p-8 sm:p-10 space-y-7 text-center relative overflow-hidden">
+      <div id="auth-gate" class="max-w-md mx-auto my-10 sm:my-16 bio-glass spotlight-card rounded-[36px] p-8 sm:p-10 space-y-7 text-center relative">
         <div class="space-y-4">
-          <div class="inline-flex items-center justify-center p-2.5 bg-[#F6F7F9] rounded-2xl border border-slate-900/[0.06] mx-auto">
+          <div class="animate-float-pill inline-flex items-center justify-center p-3 bg-white rounded-3xl border border-[#1B64A7]/10 shadow-bio-glass mx-auto">
             <img src="/images/logo.png" alt={initialSettings.siteName} class="h-12 w-auto object-contain" />
           </div>
           <div>
-            <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[#2FA395] block">
+            <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#2FA395] bg-[#E4FBF7] px-3 py-1 rounded-full">
+              <span class="relative w-1.5 h-1.5 rounded-full bg-[#2FA395] live-dot"></span>
               SECURITY GATEWAY
             </span>
-            <h2 class="text-xl font-bold text-[#0B1220] tracking-[-0.02em] mt-1">
+            <h2 class="font-display text-2xl font-bold text-[#081226] tracking-[-0.02em] mt-2.5">
               Portal Kendali Pengelola
             </h2>
-            <p class="text-[12px] text-[#526071] mt-1.5 leading-relaxed">
+            <p class="text-[12.5px] text-[#475569] mt-1.5 leading-relaxed">
               Masukkan 6 digit PIN terotorisasi untuk mengakses sistem manajemen reservasi & tenaga medis.
             </p>
           </div>
@@ -101,22 +111,22 @@ const initialSettings = await getSettings();
               maxlength="6"
               inputmode="numeric"
               placeholder="• • • • • •"
-              class="w-full text-center font-mono tracking-[0.45em] text-2xl font-bold py-4 seoul-input rounded-2xl"
+              class="w-full text-center font-mono tracking-[0.45em] text-2xl font-bold py-4 neo-input rounded-2xl"
               required
             />
           </div>
-          <div id="pin-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200/80 p-3 rounded-xl">
+          <div id="pin-error" class="hidden text-xs font-medium text-rose-600 bg-rose-50 border border-rose-200 p-3 rounded-2xl">
             PIN yang Anda masukkan salah.
           </div>
           <button
             type="submit"
-            class="w-full bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold py-3.5 rounded-2xl transition-all duration-300 text-xs tracking-wide"
+            class="w-full btn-genz font-semibold py-4 rounded-full text-xs tracking-wide"
           >
             Buka Panel Kendali
           </button>
         </form>
 
-        <div class="pt-4 border-t border-slate-900/[0.06] flex items-center justify-center gap-2 text-[11px] text-[#8592A3] font-mono">
+        <div class="pt-4 border-t border-[#1B64A7]/10 flex items-center justify-center gap-2 text-[10.5px] text-[#7C8BA1] font-mono">
           <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395]"></span>
           <span>SERVER-SIDE SESSION PROTECTED</span>
         </div>
@@ -126,14 +136,14 @@ const initialSettings = await getSettings();
       <!-- MAIN DASHBOARD WORKSPACE                                 -->
       <!-- ======================================================== -->
       <div id="dashboard-content" class="hidden space-y-6">
-        <!-- Segmented Floating Tab Navigation -->
-        <div class="ceramic-card p-1.5 rounded-2xl flex flex-wrap gap-1.5">
+        <!-- Gradient Segmented Tab Dock -->
+        <div class="bio-glass p-1.5 rounded-3xl flex flex-wrap gap-1.5">
           <button
             type="button"
-            class="nav-tab active flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all bg-[#0B1220] text-white shadow-sm"
+            class="nav-tab active flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs transition-all btn-genz text-white"
             data-target="tab-bookings"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
             </svg>
             <span>Reservasi & Tindakan</span>
@@ -141,10 +151,10 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all text-[#526071] hover:bg-[#F2F4F8]"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs transition-all text-[#475569] hover:bg-white/80"
             data-target="tab-settings"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 0 1 1.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.559.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.894.149c-.424.07-.764.383-.929.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 0 1-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.398.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 0 1-.12-1.45l.527-.737c.25-.35.272-.806.108-1.204-.165-.397-.506-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.108-1.204l-.526-.738a1.125 1.125 0 0 1 .12-1.45l.773-.773a1.125 1.125 0 0 1 1.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894Z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
             </svg>
@@ -153,10 +163,10 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all text-[#526071] hover:bg-[#F2F4F8]"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs transition-all text-[#475569] hover:bg-white/80"
             data-target="tab-services"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
             </svg>
             <span>Kelola Paket Layanan</span>
@@ -164,10 +174,10 @@ const initialSettings = await getSettings();
 
           <button
             type="button"
-            class="nav-tab flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-xs transition-all text-[#526071] hover:bg-[#F2F4F8]"
+            class="nav-tab flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-xs transition-all text-[#475569] hover:bg-white/80"
             data-target="tab-staff"
           >
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
             </svg>
             <span>Tenaga Medis (Nakes)</span>
@@ -178,55 +188,55 @@ const initialSettings = await getSettings();
         <!-- TAB 1: RESERVASI & TINDAKAN                -->
         <!-- ========================================== -->
         <div id="tab-bookings" class="tab-pane space-y-6">
-          <!-- 4 Toss-Style Clinical KPI Cards -->
+          <!-- 4 Luminous Pastel Bento KPI Cards -->
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="ceramic-card p-5 rounded-2xl space-y-2">
+            <div class="bio-glass spotlight-card p-5 rounded-[26px] space-y-2 bg-gradient-to-br from-white/95 to-[#EAF4FF]/70">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-[#526071]">Total Reservasi</span>
-                <span class="w-2 h-2 rounded-full bg-[#0B1220]"></span>
+                <span class="text-[11px] font-semibold text-[#475569]">Total Reservasi</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#081226]"></span>
               </div>
-              <p id="metric-total" class="font-mono text-3xl font-bold text-[#0B1220] tabular-nums tracking-tight">0</p>
-              <p class="text-[11px] text-[#8592A3]">Semua pesanan terdaftar</p>
+              <p id="metric-total" class="font-display text-3xl sm:text-4xl font-bold text-[#081226] tabular-nums tracking-tight">0</p>
+              <p class="text-[11px] text-[#7C8BA1]">Semua pesanan terdaftar</p>
             </div>
 
-            <div class="ceramic-card p-5 rounded-2xl space-y-2">
+            <div class="bio-glass spotlight-card p-5 rounded-[26px] space-y-2 bg-gradient-to-br from-white/95 to-amber-50/80">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-amber-700">Perlu Penugasan</span>
-                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span class="relative w-2.5 h-2.5 rounded-full bg-amber-500 live-dot"></span>
               </div>
-              <p id="metric-waiting" class="font-mono text-3xl font-bold text-amber-600 tabular-nums tracking-tight">0</p>
-              <p class="text-[11px] text-[#8592A3]">Menunggu disposisi nakes</p>
+              <p id="metric-waiting" class="font-display text-3xl sm:text-4xl font-bold text-amber-600 tabular-nums tracking-tight">0</p>
+              <p class="text-[11px] text-[#7C8BA1]">Menunggu disposisi nakes</p>
             </div>
 
-            <div class="ceramic-card p-5 rounded-2xl space-y-2">
+            <div class="bio-glass spotlight-card p-5 rounded-[26px] space-y-2 bg-gradient-to-br from-white/95 to-sky-50/85">
               <div class="flex items-center justify-between">
                 <span class="text-[11px] font-semibold text-[#1B64A7]">Sedang Berjalan</span>
-                <span class="w-2 h-2 rounded-full bg-[#1B64A7]"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1B64A7]"></span>
               </div>
-              <p id="metric-in-progress" class="font-mono text-3xl font-bold text-[#1B64A7] tabular-nums tracking-tight">0</p>
-              <p class="text-[11px] text-[#8592A3]">Menuju lokasi & tindakan</p>
+              <p id="metric-in-progress" class="font-display text-3xl sm:text-4xl font-bold text-[#1B64A7] tabular-nums tracking-tight">0</p>
+              <p class="text-[11px] text-[#7C8BA1]">Menuju lokasi & tindakan</p>
             </div>
 
-            <div class="ceramic-card p-5 rounded-2xl space-y-2">
+            <div class="bio-glass spotlight-card p-5 rounded-[26px] space-y-2 bg-gradient-to-br from-white/95 to-[#E4FBF7]/85">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-semibold text-[#238277]">Kunjungan Selesai</span>
-                <span class="w-2 h-2 rounded-full bg-[#2FA395]"></span>
+                <span class="text-[11px] font-semibold text-[#1E8276]">Kunjungan Selesai</span>
+                <span class="w-2.5 h-2.5 rounded-full bg-[#2FA395]"></span>
               </div>
-              <p id="metric-completed" class="font-mono text-3xl font-bold text-[#2FA395] tabular-nums tracking-tight">0</p>
-              <p class="text-[11px] text-[#8592A3]">Tindakan tuntas terlaksana</p>
+              <p id="metric-completed" class="font-display text-3xl sm:text-4xl font-bold text-[#2FA395] tabular-nums tracking-tight">0</p>
+              <p class="text-[11px] text-[#7C8BA1]">Tindakan tuntas terlaksana</p>
             </div>
           </div>
 
-          <!-- Unified Command Filter & Search Toolbar -->
-          <div class="ceramic-card p-4 rounded-2xl flex flex-col lg:flex-row gap-3 items-center justify-between">
+          <!-- Frosted Command Filter & Search Toolbar -->
+          <div class="bio-glass p-4 rounded-3xl flex flex-col lg:flex-row gap-3 items-center justify-between">
             <div class="flex flex-wrap items-center gap-1.5 w-full lg:w-auto">
-              <span class="font-mono text-[10px] font-semibold text-[#8592A3] uppercase tracking-wider mr-1">STATUS</span>
-              <button type="button" class="btn-filter-status bg-[#0B1220] text-white text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="all">Semua</button>
-              <button type="button" class="btn-filter-status bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#526071] text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="Menunggu">Menunggu</button>
-              <button type="button" class="btn-filter-status bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#526071] text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="Ditugaskan">Ditugaskan</button>
-              <button type="button" class="btn-filter-status bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#526071] text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="Menuju Lokasi">Menuju Lokasi</button>
-              <button type="button" class="btn-filter-status bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#526071] text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="Tindakan">Tindakan</button>
-              <button type="button" class="btn-filter-status bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#526071] text-[11px] font-semibold px-3.5 py-1.5 rounded-xl transition-all" data-status="Selesai">Selesai</button>
+              <span class="font-mono text-[10px] font-bold text-[#7C8BA1] uppercase tracking-wider mr-1.5">STATUS</span>
+              <button type="button" class="btn-filter-status btn-genz text-white text-[11px] font-semibold px-4 py-1.5 rounded-full transition-all" data-status="all">Semua</button>
+              <button type="button" class="btn-filter-status bg-white/80 hover:bg-white text-[#475569] text-[11px] font-semibold px-4 py-1.5 rounded-full border border-[#1B64A7]/10 transition-all" data-status="Menunggu">Menunggu</button>
+              <button type="button" class="btn-filter-status bg-white/80 hover:bg-white text-[#475569] text-[11px] font-semibold px-4 py-1.5 rounded-full border border-[#1B64A7]/10 transition-all" data-status="Ditugaskan">Ditugaskan</button>
+              <button type="button" class="btn-filter-status bg-white/80 hover:bg-white text-[#475569] text-[11px] font-semibold px-4 py-1.5 rounded-full border border-[#1B64A7]/10 transition-all" data-status="Menuju Lokasi">Menuju Lokasi</button>
+              <button type="button" class="btn-filter-status bg-white/80 hover:bg-white text-[#475569] text-[11px] font-semibold px-4 py-1.5 rounded-full border border-[#1B64A7]/10 transition-all" data-status="Tindakan">Tindakan</button>
+              <button type="button" class="btn-filter-status bg-white/80 hover:bg-white text-[#475569] text-[11px] font-semibold px-4 py-1.5 rounded-full border border-[#1B64A7]/10 transition-all" data-status="Selesai">Selesai</button>
             </div>
 
             <div class="flex items-center gap-2 w-full lg:w-auto">
@@ -234,60 +244,60 @@ const initialSettings = await getSettings();
                 type="text"
                 id="admin-search-input"
                 placeholder="Cari nama pasien, WA, atau HC-..."
-                class="w-full lg:w-72 px-4 py-2 seoul-input rounded-xl text-xs"
+                class="w-full lg:w-72 px-4 py-2.5 neo-input rounded-full text-xs"
               />
               <button
                 type="button"
                 id="btn-refresh-bookings"
-                class="h-9 w-9 shrink-0 bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#0B1220] rounded-xl border border-slate-900/[0.06] flex items-center justify-center transition-colors"
+                class="h-10 w-10 shrink-0 bg-white hover:bg-[#EAF4FF] text-[#1B64A7] rounded-full border border-[#1B64A7]/15 flex items-center justify-center transition-all shadow-sm active:scale-95"
                 title="Segarkan Data"
               >
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                 </svg>
               </button>
             </div>
           </div>
 
-          <!-- Telemetry Bookings Table -->
-          <div class="ceramic-card rounded-2xl overflow-hidden">
+          <!-- Liquid Bio-Glass Bookings Table -->
+          <div class="bio-glass rounded-[28px] overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="bg-[#F6F7F9] border-b border-slate-900/[0.06] text-[#8592A3] font-mono font-semibold uppercase tracking-[0.1em] text-[10px]">
-                    <th class="py-3.5 px-5">ID & Waktu</th>
-                    <th class="py-3.5 px-5">Pasien & Alamat</th>
-                    <th class="py-3.5 px-5">Layanan</th>
-                    <th class="py-3.5 px-5">Jadwal</th>
-                    <th class="py-3.5 px-5">Tenaga Medis</th>
-                    <th class="py-3.5 px-5">Status</th>
-                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                  <tr class="bg-white/60 border-b border-[#1B64A7]/10 text-[#7C8BA1] font-mono font-bold uppercase tracking-[0.12em] text-[10px]">
+                    <th class="py-4 px-5">ID & Waktu</th>
+                    <th class="py-4 px-5">Pasien & Alamat</th>
+                    <th class="py-4 px-5">Layanan</th>
+                    <th class="py-4 px-5">Jadwal</th>
+                    <th class="py-4 px-5">Tenaga Medis</th>
+                    <th class="py-4 px-5">Status</th>
+                    <th class="py-4 px-5 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="bookings-tbody" class="divide-y divide-slate-900/[0.05]"></tbody>
+                <tbody id="bookings-tbody" class="divide-y divide-[#1B64A7]/[0.06]"></tbody>
               </table>
             </div>
-            <div id="table-loading" class="py-12 text-center text-[#8592A3] font-mono text-xs">Memuat data reservasi...</div>
-            <div id="table-empty" class="hidden py-12 text-center text-[#526071] text-xs">Tidak ada reservasi yang sesuai filter.</div>
+            <div id="table-loading" class="py-12 text-center text-[#7C8BA1] font-mono text-xs">Memuat data reservasi...</div>
+            <div id="table-empty" class="hidden py-12 text-center text-[#475569] text-xs">Tidak ada reservasi yang sesuai filter.</div>
 
-            <!-- Minimalist Pagination Bar -->
-            <div id="pagination-bar" class="px-5 py-3.5 bg-[#F6F7F9] border-t border-slate-900/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-              <div class="flex items-center gap-2.5 text-[#526071]">
+            <!-- Modern Pill Pagination Bar -->
+            <div id="pagination-bar" class="px-5 py-4 bg-white/50 border-t border-[#1B64A7]/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+              <div class="flex items-center gap-2.5 text-[#475569]">
                 <span>Baris:</span>
-                <select id="select-page-size" class="bg-white border border-slate-900/[0.09] rounded-lg px-2.5 py-1 text-xs font-mono font-semibold text-[#0B1220] outline-none">
+                <select id="select-page-size" class="bg-white border border-[#1B64A7]/15 rounded-xl px-2.5 py-1 text-xs font-mono font-semibold text-[#081226] outline-none">
                   <option value="10">10</option>
                   <option value="25">25</option>
                   <option value="50">50</option>
                 </select>
-                <span id="pagination-info" class="text-[#8592A3] font-mono text-[11px]">Menampilkan 0 - 0 dari 0</span>
+                <span id="pagination-info" class="text-[#7C8BA1] font-mono text-[11px]">Menampilkan 0 - 0 dari 0</span>
               </div>
 
               <div class="flex items-center gap-1.5" id="pagination-controls">
-                <button type="button" id="btn-prev-page" class="px-3 py-1.5 rounded-lg border border-slate-900/[0.08] bg-white hover:bg-[#EFF2F6] disabled:opacity-40 text-[#0B1220] font-semibold transition-colors">
+                <button type="button" id="btn-prev-page" class="px-3.5 py-1.5 rounded-full border border-[#1B64A7]/15 bg-white hover:bg-[#EAF4FF] disabled:opacity-40 text-[#081226] font-semibold transition-colors">
                   &larr; Prev
                 </button>
                 <div id="pagination-pages" class="flex items-center gap-1"></div>
-                <button type="button" id="btn-next-page" class="px-3 py-1.5 rounded-lg border border-slate-900/[0.08] bg-white hover:bg-[#EFF2F6] disabled:opacity-40 text-[#0B1220] font-semibold transition-colors">
+                <button type="button" id="btn-next-page" class="px-3.5 py-1.5 rounded-full border border-[#1B64A7]/15 bg-white hover:bg-[#EAF4FF] disabled:opacity-40 text-[#081226] font-semibold transition-colors">
                   Next &rarr;
                 </button>
               </div>
@@ -299,136 +309,136 @@ const initialSettings = await getSettings();
         <!-- TAB 2: PENGATURAN KONTEN & INFORMASI KLINIK              -->
         <!-- ======================================================== -->
         <div id="tab-settings" class="tab-pane hidden space-y-6">
-          <form id="form-settings" class="ceramic-card rounded-[28px] p-6 sm:p-10 space-y-9">
-            <div class="border-b border-slate-900/[0.07] pb-5">
-              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#2FA395] block">
+          <form id="form-settings" class="bio-glass rounded-[32px] p-6 sm:p-10 space-y-9">
+            <div class="border-b border-[#1B64A7]/10 pb-5">
+              <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] bg-[#E4FBF7] px-3 py-1 rounded-full">
                 CLINIC PREFERENCES
               </span>
-              <h2 class="text-xl font-bold text-[#0B1220] tracking-[-0.02em] mt-1">
+              <h2 class="font-display text-2xl font-bold text-[#081226] tracking-[-0.02em] mt-2">
                 Pengaturan Konten & Informasi Klinik
               </h2>
-              <p class="text-xs text-[#526071] mt-1">
+              <p class="text-xs text-[#475569] mt-1">
                 Kelola identitas klinik, nomor WhatsApp hotline, lokasi peta, teks hero, dan PIN keamanan secara terpusat.
               </p>
             </div>
 
             <!-- Bagian 01: Logo & Identitas Brand -->
             <div class="space-y-5">
-              <h3 class="font-mono text-[11px] font-semibold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-slate-900/[0.06] pb-2">
+              <h3 class="font-mono text-[11px] font-bold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-[#1B64A7]/10 pb-2">
                 01 / Logo Paten & Identitas Brand
               </h3>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <!-- Patented Locked Brand Logo Card -->
-                <div class="sm:col-span-2 bg-[#F6F7F9] border border-slate-900/[0.07] rounded-2xl p-5 space-y-4">
+                <div class="sm:col-span-2 bg-gradient-to-r from-[#EAF4FF]/80 via-white/80 to-[#E4FBF7]/80 border border-[#1B64A7]/15 rounded-3xl p-5 space-y-4">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-3">
-                      <span class="w-9 h-9 rounded-xl bg-[#E8F7F5] text-[#238277] flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <span class="w-10 h-10 rounded-2xl bg-[#E4FBF7] text-[#1E8276] flex items-center justify-center shrink-0">
+                        <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                           <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
                         </svg>
                       </span>
                       <div>
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="text-xs font-bold text-[#0B1220]">Logo Resmi Brand Klinik</span>
-                          <span class="font-mono text-[9px] font-bold uppercase tracking-wider text-[#238277] bg-[#E8F7F5] px-2.5 py-0.5 rounded-md">
+                          <span class="text-xs font-bold text-[#081226]">Logo Resmi Brand Klinik</span>
+                          <span class="font-mono text-[9px] font-bold uppercase tracking-wider text-[#1E8276] bg-[#E4FBF7] px-2.5 py-0.5 rounded-full">
                             PATEN TERKUNCI
                           </span>
                         </div>
-                        <p class="text-[11px] text-[#526071] mt-0.5">
-                          Dipatenkan di sistem agar konsisten dan aman di Navbar, Footer, Favicon, Kuitansi, serta Portal Admin.
+                        <p class="text-[11px] text-[#475569] mt-0.5">
+                          Dipatenkan di sistem agar konsisten di Navbar, Footer, Favicon, Kuitansi, serta Portal Admin.
                         </p>
                       </div>
                     </div>
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-                    <div class="md:col-span-8 flex items-center gap-3.5 p-3.5 bg-white border border-slate-900/[0.07] rounded-xl">
-                      <div class="p-1.5 bg-white border border-slate-900/[0.06] rounded-xl inline-flex items-center justify-center shrink-0">
+                    <div class="md:col-span-8 flex items-center gap-3.5 p-3.5 bg-white border border-[#1B64A7]/10 rounded-2xl shadow-sm">
+                      <div class="p-1.5 bg-white border border-[#1B64A7]/10 rounded-xl inline-flex items-center justify-center shrink-0">
                         <img src="/images/logo.png" alt="Logo Resmi Dekat Sehat" class="h-11 w-auto object-contain" />
                       </div>
                       <div class="text-xs space-y-0.5">
-                        <p class="font-semibold text-[#0B1220]">
-                          Aset Master: <code class="text-[#1B64A7] font-mono bg-[#F0F6FC] px-1.5 py-0.5 rounded text-[11px]">/images/logo.png</code>
+                        <p class="font-semibold text-[#081226]">
+                          Aset Master: <code class="text-[#1B64A7] font-mono bg-[#EAF4FF] px-2 py-0.5 rounded-full text-[11px]">/images/logo.png</code>
                         </p>
-                        <p class="text-[11px] text-[#526071]">Terkunci secara permanen di level API & database.</p>
+                        <p class="text-[11px] text-[#475569]">Terkunci secara permanen di level API & database.</p>
                       </div>
                       <input type="hidden" id="set-logo-url" value="/images/logo.png" />
                     </div>
 
-                    <div class="md:col-span-4 flex flex-col items-center justify-center p-3.5 bg-[#091321] text-white rounded-xl min-h-[70px] text-center">
-                      <span class="font-mono text-[10px] font-semibold text-[#2FA395] uppercase tracking-wider">PROTEKSI AKTIF</span>
+                    <div class="md:col-span-4 bio-glass-dark flex flex-col items-center justify-center p-3.5 text-white rounded-2xl min-h-[70px] text-center">
+                      <span class="font-mono text-[10px] font-bold text-[#2DD4BF] uppercase tracking-wider">PROTEKSI AKTIF</span>
                       <span class="text-[11px] text-slate-300 mt-0.5">Tidak Dapat Dimodifikasi</span>
                     </div>
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Nama Utama Klinik *</label>
-                  <input type="text" id="set-site-name" value={initialSettings.siteName} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-sm font-bold" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Nama Utama Klinik *</label>
+                  <input type="text" id="set-site-name" value={initialSettings.siteName} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-sm font-bold" />
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Sub-Judul / Spesialisasi</label>
-                  <input type="text" id="set-site-subtitle" value={initialSettings.siteSubtitle || 'Integrated Healthcare'} placeholder="Integrated Healthcare" class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Sub-Judul / Spesialisasi</label>
+                  <input type="text" id="set-site-subtitle" value={initialSettings.siteSubtitle || 'Integrated Healthcare'} placeholder="Integrated Healthcare" class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs" />
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Slogan / Tagline Singkat *</label>
-                  <input type="text" id="set-tagline" value={initialSettings.tagline} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Slogan / Tagline Singkat *</label>
+                  <input type="text" id="set-tagline" value={initialSettings.tagline} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs" />
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">WhatsApp Hotline Klinik *</label>
-                  <input type="text" id="set-hotline" value={initialSettings.hotline} required placeholder="081234567890" class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs font-mono font-bold text-[#1B64A7]" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">WhatsApp Hotline Klinik *</label>
+                  <input type="text" id="set-hotline" value={initialSettings.hotline} required placeholder="081234567890" class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs font-mono font-bold text-[#1B64A7]" />
                 </div>
 
                 <div class="sm:col-span-2">
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Jam Pelayanan Operasional *</label>
-                  <input type="text" id="set-service-hours" value={initialSettings.serviceHours} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Jam Pelayanan Operasional *</label>
+                  <input type="text" id="set-service-hours" value={initialSettings.serviceHours} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs" />
                 </div>
               </div>
             </div>
 
             <!-- Bagian 02: Lokasi Klinik & Google Maps -->
-            <div class="space-y-5 pt-4 border-t border-slate-900/[0.07]">
-              <h3 class="font-mono text-[11px] font-semibold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-slate-900/[0.06] pb-2">
+            <div class="space-y-5 pt-4 border-t border-[#1B64A7]/10">
+              <h3 class="font-mono text-[11px] font-bold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-[#1B64A7]/10 pb-2">
                 02 / Lokasi Klinik & Area Jangkauan
               </h3>
 
               <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
                 <div class="md:col-span-7 space-y-4">
                   <div>
-                    <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Alamat Lengkap Fisik Klinik *</label>
+                    <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Alamat Lengkap Fisik Klinik *</label>
                     <input
                       type="text"
                       id="set-clinic-address"
                       value={initialSettings.clinicAddress || 'Jl. Mawar Medika No. 18, Jakarta Selatan'}
                       required
                       placeholder="Contoh: Jl. Mawar Medika No. 18, Jakarta Selatan"
-                      class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs font-medium"
+                      class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs font-medium"
                     />
                   </div>
 
                   <div>
-                    <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">URL / Embed Google Maps</label>
+                    <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">URL / Embed Google Maps</label>
                     <input
                       type="text"
                       id="set-maps-url"
                       value={initialSettings.googleMapsEmbedUrl || ''}
                       placeholder="Tempel tautan Google Maps atau kosongkan untuk auto-generate"
-                      class="w-full seoul-input rounded-xl px-4 py-2.5 text-[11px] font-mono"
+                      class="w-full neo-input rounded-2xl px-4 py-2.5 text-[11px] font-mono"
                     />
                   </div>
 
                   <div>
-                    <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Label Wilayah Jangkauan Layanan</label>
+                    <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Label Wilayah Jangkauan Layanan</label>
                     <input
                       type="text"
                       id="set-coverage-area"
                       value={initialSettings.coverageAreaText || 'Wilayah Jangkauan Home Care Jabodetabek'}
                       placeholder="Contoh: Melayani area Depok, Jakarta Selatan, dan sekitarnya"
-                      class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs"
+                      class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs"
                     />
                   </div>
 
@@ -436,14 +446,14 @@ const initialSettings = await getSettings();
                     <button
                       type="button"
                       id="btn-sync-maps"
-                      class="text-[11px] font-semibold bg-[#0B1220] hover:bg-[#1B64A7] text-white px-4 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                      class="text-[11px] font-semibold btn-genz px-4 py-2 rounded-full inline-flex items-center gap-1.5"
                     >
                       <span>Sinkronkan Peta dari Alamat</span>
                     </button>
                     <button
                       type="button"
                       id="btn-test-maps-link"
-                      class="text-[11px] font-semibold bg-[#F2F4F8] hover:bg-[#E5E9F0] text-[#0B1220] px-4 py-2 rounded-xl transition-colors inline-flex items-center gap-1.5"
+                      class="text-[11px] font-semibold bg-white hover:bg-[#EAF4FF] text-[#1B64A7] border border-[#1B64A7]/15 px-4 py-2 rounded-full transition-colors inline-flex items-center gap-1.5"
                     >
                       <span>Uji Buka Maps &rarr;</span>
                     </button>
@@ -452,10 +462,10 @@ const initialSettings = await getSettings();
 
                 <div class="md:col-span-5 flex flex-col">
                   <div class="flex items-center justify-between mb-1.5">
-                    <span class="font-mono text-[10px] font-semibold text-[#8592A3] uppercase tracking-wider">PRATINJAU PETA</span>
-                    <span class="font-mono text-[10px] text-[#238277] bg-[#E8F7F5] px-2 py-0.5 rounded-md font-semibold">LIVE</span>
+                    <span class="font-mono text-[10px] font-bold text-[#7C8BA1] uppercase tracking-wider">PRATINJAU PETA</span>
+                    <span class="font-mono text-[10px] text-[#1E8276] bg-[#E4FBF7] px-2.5 py-0.5 rounded-full font-bold">LIVE</span>
                   </div>
-                  <div class="relative w-full h-56 rounded-2xl overflow-hidden border border-slate-900/[0.08] bg-[#EFF2F6]">
+                  <div class="relative w-full h-56 rounded-3xl overflow-hidden border border-[#1B64A7]/15 bg-[#EAF4FF]/50 shadow-inner">
                     <iframe
                       id="preview-maps-iframe"
                       src={initialSettings.googleMapsEmbedUrl || `https://maps.google.com/maps?q=${encodeURIComponent(initialSettings.clinicAddress || 'Jakarta Selatan')}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
@@ -472,47 +482,47 @@ const initialSettings = await getSettings();
             </div>
 
             <!-- Bagian 03: Teks Banner Hero Utama -->
-            <div class="space-y-5 pt-4 border-t border-slate-900/[0.07]">
-              <h3 class="font-mono text-[11px] font-semibold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-slate-900/[0.06] pb-2">
+            <div class="space-y-5 pt-4 border-t border-[#1B64A7]/10">
+              <h3 class="font-mono text-[11px] font-bold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-[#1B64A7]/10 pb-2">
                 03 / Teks Banner Hero Utama
               </h3>
 
               <div class="space-y-4">
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Badge Teks Kecil</label>
-                  <input type="text" id="set-hero-badge" value={initialSettings.hero.badge} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs" />
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Badge Teks Kecil</label>
+                  <input type="text" id="set-hero-badge" value={initialSettings.hero.badge} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs" />
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Judul Baris 1</label>
-                    <input type="text" id="set-hero-prefix" value={initialSettings.hero.headlinePrefix || 'Caring for You'} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs font-medium" />
+                    <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Judul Baris 1</label>
+                    <input type="text" id="set-hero-prefix" value={initialSettings.hero.headlinePrefix || 'Caring for You'} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs font-medium" />
                   </div>
                   <div>
-                    <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Aksen Judul</label>
-                    <input type="text" id="set-hero-accent" value={initialSettings.hero.headlineAccent || 'Tanpa Antre.'} required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs font-bold text-[#1B64A7]" />
+                    <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Aksen Judul</label>
+                    <input type="text" id="set-hero-accent" value={initialSettings.hero.headlineAccent || 'Tanpa Antre.'} required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs font-bold text-[#1B64A7]" />
                   </div>
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">Deskripsi Singkat Hero</label>
-                  <textarea id="set-hero-subheadline" rows="2" required class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs">{initialSettings.hero.subheadline}</textarea>
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">Deskripsi Singkat Hero</label>
+                  <textarea id="set-hero-subheadline" rows="2" required class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs">{initialSettings.hero.subheadline}</textarea>
                 </div>
 
                 <div>
-                  <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-2">3 Metrik Kepercayaan</label>
+                  <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-2">3 Metrik Kepercayaan</label>
                   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-[#F6F7F9] p-3 rounded-xl border border-slate-900/[0.06] space-y-2">
-                      <input type="text" id="set-stat1-val" value={initialSettings.hero.stat1Value} class="w-full font-mono font-bold text-sm bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
-                      <input type="text" id="set-stat1-lbl" value={initialSettings.hero.stat1Label} class="w-full text-xs text-[#526071] bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
+                    <div class="bg-[#F3F7FC] p-3.5 rounded-2xl border border-[#1B64A7]/10 space-y-2">
+                      <input type="text" id="set-stat1-val" value={initialSettings.hero.stat1Value} class="w-full font-display font-bold text-sm bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
+                      <input type="text" id="set-stat1-lbl" value={initialSettings.hero.stat1Label} class="w-full text-xs text-[#475569] bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
                     </div>
-                    <div class="bg-[#F6F7F9] p-3 rounded-xl border border-slate-900/[0.06] space-y-2">
-                      <input type="text" id="set-stat2-val" value={initialSettings.hero.stat2Value} class="w-full font-mono font-bold text-sm bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
-                      <input type="text" id="set-stat2-lbl" value={initialSettings.hero.stat2Label} class="w-full text-xs text-[#526071] bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
+                    <div class="bg-[#F3F7FC] p-3.5 rounded-2xl border border-[#1B64A7]/10 space-y-2">
+                      <input type="text" id="set-stat2-val" value={initialSettings.hero.stat2Value} class="w-full font-display font-bold text-sm bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
+                      <input type="text" id="set-stat2-lbl" value={initialSettings.hero.stat2Label} class="w-full text-xs text-[#475569] bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
                     </div>
-                    <div class="bg-[#F6F7F9] p-3 rounded-xl border border-slate-900/[0.06] space-y-2">
-                      <input type="text" id="set-stat3-val" value={initialSettings.hero.stat3Value} class="w-full font-mono font-bold text-sm bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
-                      <input type="text" id="set-stat3-lbl" value={initialSettings.hero.stat3Label} class="w-full text-xs text-[#526071] bg-white border border-slate-900/[0.08] rounded-lg px-2.5 py-1.5" />
+                    <div class="bg-[#F3F7FC] p-3.5 rounded-2xl border border-[#1B64A7]/10 space-y-2">
+                      <input type="text" id="set-stat3-val" value={initialSettings.hero.stat3Value} class="w-full font-display font-bold text-sm bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
+                      <input type="text" id="set-stat3-lbl" value={initialSettings.hero.stat3Label} class="w-full text-xs text-[#475569] bg-white border border-[#1B64A7]/10 rounded-xl px-2.5 py-1.5" />
                     </div>
                   </div>
                 </div>
@@ -520,28 +530,28 @@ const initialSettings = await getSettings();
             </div>
 
             <!-- Bagian 04: Keamanan PIN -->
-            <div class="space-y-4 pt-4 border-t border-slate-900/[0.07]">
-              <h3 class="font-mono text-[11px] font-semibold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-slate-900/[0.06] pb-2">
+            <div class="space-y-4 pt-4 border-t border-[#1B64A7]/10">
+              <h3 class="font-mono text-[11px] font-bold text-[#1B64A7] uppercase tracking-[0.14em] border-b border-[#1B64A7]/10 pb-2">
                 04 / Keamanan PIN Pengelola
               </h3>
               <div class="max-w-xs">
-                <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">PIN Akses Masuk (6 Digit Angka)</label>
+                <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">PIN Akses Masuk (6 Digit Angka)</label>
                 <input
                   type="password"
                   id="set-admin-pin"
                   maxlength="6"
                   value={initialSettings.adminPin}
                   required
-                  class="w-full seoul-input rounded-xl px-4 py-3 text-center font-mono font-bold text-lg tracking-[0.35em]"
+                  class="w-full neo-input rounded-2xl px-4 py-3 text-center font-mono font-bold text-lg tracking-[0.35em]"
                 />
               </div>
             </div>
 
-            <div class="pt-5 border-t border-slate-900/[0.07] flex items-center justify-end">
+            <div class="pt-5 border-t border-[#1B64A7]/10 flex items-center justify-end">
               <button
                 type="submit"
                 id="btn-save-settings"
-                class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-8 py-3.5 rounded-2xl text-xs transition-all duration-300 shadow-sm"
+                class="btn-genz font-semibold px-8 py-3.5 rounded-full text-xs"
               >
                 Simpan Seluruh Pengaturan
               </button>
@@ -553,16 +563,16 @@ const initialSettings = await getSettings();
         <!-- TAB 3: KELOLA PAKET LAYANAN (NO PHOTOS)    -->
         <!-- ========================================== -->
         <div id="tab-services" class="tab-pane hidden space-y-6">
-          <div class="ceramic-card p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bio-glass p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2FA395] block">SERVICE CATALOG</span>
-              <h2 class="text-base font-bold text-[#0B1220] tracking-tight mt-0.5">Katalog Paket Layanan Medis</h2>
-              <p class="text-xs text-[#526071] mt-0.5">Kelola tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">SERVICE CATALOG</span>
+              <h2 class="font-display text-lg font-bold text-[#081226] tracking-tight mt-0.5">Katalog Paket Layanan Medis</h2>
+              <p class="text-xs text-[#475569] mt-0.5">Kelola tarif, durasi, deskripsi, dan fasilitas alat medis steril.</p>
             </div>
             <button
               type="button"
               id="btn-add-service"
-              class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+              class="btn-genz font-semibold px-5 py-3 rounded-full text-xs inline-flex items-center justify-center gap-1.5 shrink-0"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -572,7 +582,7 @@ const initialSettings = await getSettings();
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid-container">
-            <!-- Rendered dynamically -->
+            <!-- Rendered dynamically (No Photos) -->
           </div>
         </div>
 
@@ -580,16 +590,16 @@ const initialSettings = await getSettings();
         <!-- TAB 4: KELOLA TENAGA MEDIS (NAKES)         -->
         <!-- ========================================== -->
         <div id="tab-staff" class="tab-pane hidden space-y-6">
-          <div class="ceramic-card p-5 sm:p-6 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="bio-glass p-5 sm:p-6 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2FA395] block">MEDICAL PERSONNEL</span>
-              <h2 class="text-base font-bold text-[#0B1220] tracking-tight mt-0.5">Daftar Tenaga Medis (Perawat / Bidan)</h2>
-              <p class="text-xs text-[#526071] mt-0.5">Kelola data nakes ber-STR aktif dan status kesiapan kunjungan.</p>
+              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">MEDICAL PERSONNEL</span>
+              <h2 class="font-display text-lg font-bold text-[#081226] tracking-tight mt-0.5">Daftar Tenaga Medis (Perawat / Bidan)</h2>
+              <p class="text-xs text-[#475569] mt-0.5">Kelola data nakes ber-STR aktif dan status kesiapan kunjungan.</p>
             </div>
             <button
               type="button"
               id="btn-add-staff"
-              class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-5 py-2.5 rounded-xl text-xs inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+              class="btn-genz font-semibold px-5 py-3 rounded-full text-xs inline-flex items-center justify-center gap-1.5 shrink-0"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -598,20 +608,20 @@ const initialSettings = await getSettings();
             </button>
           </div>
 
-          <div class="ceramic-card rounded-2xl overflow-hidden">
+          <div class="bio-glass rounded-[28px] overflow-hidden">
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr class="bg-[#F6F7F9] border-b border-slate-900/[0.06] text-[#8592A3] font-mono font-semibold uppercase tracking-[0.1em] text-[10px]">
-                    <th class="py-3.5 px-5">ID</th>
-                    <th class="py-3.5 px-5">Nama & Gelar</th>
-                    <th class="py-3.5 px-5">Peran STR</th>
-                    <th class="py-3.5 px-5">WhatsApp</th>
-                    <th class="py-3.5 px-5">Status</th>
-                    <th class="py-3.5 px-5 text-right">Aksi</th>
+                  <tr class="bg-white/60 border-b border-[#1B64A7]/10 text-[#7C8BA1] font-mono font-bold uppercase tracking-[0.12em] text-[10px]">
+                    <th class="py-4 px-5">ID</th>
+                    <th class="py-4 px-5">Nama & Gelar</th>
+                    <th class="py-4 px-5">Peran STR</th>
+                    <th class="py-4 px-5">WhatsApp</th>
+                    <th class="py-4 px-5">Status</th>
+                    <th class="py-4 px-5 text-right">Aksi</th>
                   </tr>
                 </thead>
-                <tbody id="staff-tbody" class="divide-y divide-slate-900/[0.05]"></tbody>
+                <tbody id="staff-tbody" class="divide-y divide-[#1B64A7]/[0.06]"></tbody>
               </table>
             </div>
           </div>
@@ -621,17 +631,17 @@ const initialSettings = await getSettings();
   </main>
 
   <!-- ======================================================== -->
-  <!-- MODAL 1: ACTION RESERVASI & INPUT TTV (Clinical Monitor) -->
+  <!-- MODAL 1: ACTION RESERVASI & CYBER-HEALTH TTV MONITOR     -->
   <!-- ======================================================== -->
-  <div id="action-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#091321]/60 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
-    <div class="bg-white rounded-[28px] max-w-2xl w-full border border-slate-900/[0.08] shadow-2xl overflow-hidden my-8">
-      <div class="px-6 py-5 border-b border-slate-900/[0.07] bg-[#F6F7F9] flex items-center justify-between">
+  <div id="action-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
+    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-2xl w-full border border-white shadow-2xl overflow-hidden my-8">
+      <div class="px-6 py-5 border-b border-[#1B64A7]/10 bg-gradient-to-r from-[#EAF4FF]/70 to-[#E4FBF7]/70 flex items-center justify-between">
         <div>
-          <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2FA395] block">DISPATCH & TELEMETRI TTV</span>
-          <h3 class="font-bold text-base text-[#0B1220] tracking-tight mt-0.5">Kelola Disposisi & Rekam Tindakan</h3>
-          <p id="modal-sub-id" class="text-xs font-mono font-semibold text-[#1B64A7] mt-0.5">HC-000000-000</p>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">DISPATCH & TELEMETRI TTV</span>
+          <h3 class="font-display font-bold text-lg text-[#081226] tracking-tight mt-0.5">Kelola Disposisi & Rekam Tindakan</h3>
+          <p id="modal-sub-id" class="text-xs font-mono font-bold text-[#1B64A7] mt-0.5">HC-000000-000</p>
         </div>
-        <button type="button" id="btn-close-action" class="w-8 h-8 rounded-xl bg-white border border-slate-900/[0.07] hover:bg-[#EFF2F6] text-[#526071] flex items-center justify-center">
+        <button type="button" id="btn-close-action" class="w-9 h-9 rounded-full bg-white hover:bg-[#EAF4FF] text-[#475569] flex items-center justify-center shadow-sm">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -641,40 +651,40 @@ const initialSettings = await getSettings();
       <form id="form-action" class="p-6 space-y-5">
         <input type="hidden" id="action-booking-id" />
 
-        <div class="bg-[#F6F7F9] border border-slate-900/[0.06] rounded-2xl p-4 text-xs space-y-2.5">
+        <div class="bg-[#F3F7FC] border border-[#1B64A7]/10 rounded-2xl p-4 text-xs space-y-2.5">
           <div class="flex justify-between gap-3">
-            <span class="text-[#8592A3] shrink-0">Pasien</span>
-            <span id="act-patient-name" class="font-semibold text-[#0B1220] text-right">-</span>
+            <span class="text-[#7C8BA1] shrink-0">Pasien</span>
+            <span id="act-patient-name" class="font-semibold text-[#081226] text-right">-</span>
           </div>
           <div class="flex justify-between gap-3">
-            <span class="text-[#8592A3] shrink-0">Layanan</span>
+            <span class="text-[#7C8BA1] shrink-0">Layanan</span>
             <span id="act-service-name" class="font-semibold text-[#1B64A7] text-right">-</span>
           </div>
           <div class="flex justify-between gap-3">
-            <span class="text-[#8592A3] shrink-0">Alamat</span>
-            <span id="act-patient-address" class="text-[#526071] text-right max-w-sm">-</span>
+            <span class="text-[#7C8BA1] shrink-0">Alamat</span>
+            <span id="act-patient-address" class="text-[#475569] text-right max-w-sm">-</span>
           </div>
-          <div class="flex justify-between gap-3 border-t border-slate-900/[0.06] pt-2.5">
-            <span class="text-[#8592A3] shrink-0">Keluhan</span>
-            <span id="act-medical-notes" class="text-[#0B1220] font-medium text-right max-w-sm">-</span>
+          <div class="flex justify-between gap-3 border-t border-[#1B64A7]/10 pt-2.5">
+            <span class="text-[#7C8BA1] shrink-0">Keluhan</span>
+            <span id="act-medical-notes" class="text-[#081226] font-medium text-right max-w-sm">-</span>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">
+            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
               Tenaga Medis (Nakes)
             </label>
-            <select id="action-staff-id" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs font-medium">
+            <select id="action-staff-id" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-medium">
               <option value="">-- Belum Ditugaskan --</option>
             </select>
           </div>
 
           <div>
-            <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">
+            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
               Status Kunjungan
             </label>
-            <select id="action-status" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs font-medium">
+            <select id="action-status" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-medium">
               <option value="Menunggu">Menunggu Konfirmasi</option>
               <option value="Ditugaskan">Ditugaskan</option>
               <option value="Menuju Lokasi">Menuju Lokasi Pasien</option>
@@ -685,60 +695,61 @@ const initialSettings = await getSettings();
           </div>
         </div>
 
-        <!-- Dark Monitor-Style TTV Input Block -->
-        <div class="bg-[#091321] text-white rounded-2xl p-5 space-y-3.5">
-          <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px] font-semibold text-[#2FA395] uppercase tracking-[0.16em]">
+        <!-- Cyber-Health HUD TTV Monitor -->
+        <div class="bio-glass-dark text-white rounded-3xl p-5 space-y-3.5 relative overflow-hidden">
+          <div class="absolute inset-0 neo-grid-dark opacity-50 pointer-events-none"></div>
+          <div class="relative flex items-center justify-between">
+            <span class="font-mono text-[10px] font-bold text-[#2DD4BF] uppercase tracking-[0.18em]">
               PEMERIKSAAN TANDA VITAL (TTV)
             </span>
             <span class="font-mono text-[10px] text-slate-400">INPUT NAKES</span>
           </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="relative grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">TENSI (mmHg)</label>
-              <input type="text" id="ttv-bp" placeholder="120/80" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2FA395] rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
+              <input type="text" id="ttv-bp" placeholder="120/80" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2DD4BF] rounded-2xl px-3 py-2 text-xs text-white font-mono outline-none" />
             </div>
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">NADI (x/mnt)</label>
-              <input type="number" id="ttv-hr" placeholder="78" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2FA395] rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
+              <input type="number" id="ttv-hr" placeholder="78" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2DD4BF] rounded-2xl px-3 py-2 text-xs text-white font-mono outline-none" />
             </div>
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">SUHU (°C)</label>
-              <input type="number" step="0.1" id="ttv-temp" placeholder="36.5" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2FA395] rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
+              <input type="number" step="0.1" id="ttv-temp" placeholder="36.5" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2DD4BF] rounded-2xl px-3 py-2 text-xs text-white font-mono outline-none" />
             </div>
             <div>
               <label class="block font-mono text-[10px] text-slate-400 mb-1">SPO2 (%)</label>
-              <input type="number" id="ttv-spo2" placeholder="98" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2FA395] rounded-xl px-3 py-2 text-xs text-white font-mono outline-none" />
+              <input type="number" id="ttv-spo2" placeholder="98" class="w-full bg-white/[0.08] border border-white/15 focus:border-[#2DD4BF] rounded-2xl px-3 py-2 text-xs text-white font-mono outline-none" />
             </div>
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1.5">
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
             Catatan Tindakan Medis & Evaluasi Nakes
           </label>
           <textarea
             id="action-clinical-notes"
             rows="3"
             placeholder="Catatan perkembangan klinis pasien..."
-            class="w-full seoul-input rounded-xl px-4 py-2.5 text-xs"
+            class="w-full neo-input rounded-2xl px-4 py-2.5 text-xs"
           ></textarea>
         </div>
 
-        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-900/[0.07]">
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#1B64A7]/10">
           <button
             type="button"
             id="btn-print-kuitansi"
-            class="text-xs font-semibold text-[#0B1220] hover:text-[#1B64A7] px-4 py-2.5 rounded-xl bg-[#F2F4F8] hover:bg-[#E5E9F0] transition-colors"
+            class="text-xs font-semibold text-[#1B64A7] hover:bg-[#EAF4FF] px-4 py-2.5 rounded-full bg-[#F3F7FC] transition-colors"
           >
             Cetak Kuitansi Digital
           </button>
           <div class="flex items-center gap-2">
-            <button type="button" id="btn-cancel-action" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#526071] hover:bg-[#F2F4F8]">
+            <button type="button" id="btn-cancel-action" class="px-4 py-2.5 rounded-full text-xs font-semibold text-[#475569] hover:bg-[#F3F7FC]">
               Tutup
             </button>
-            <button type="submit" id="btn-save-action" class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-6 py-2.5 rounded-xl text-xs transition-colors">
+            <button type="submit" id="btn-save-action" class="btn-genz font-semibold px-6 py-2.5 rounded-full text-xs">
               Simpan Perubahan
             </button>
           </div>
@@ -750,14 +761,14 @@ const initialSettings = await getSettings();
   <!-- ======================================================== -->
   <!-- MODAL 2: TAMBAH / EDIT PAKET LAYANAN                     -->
   <!-- ======================================================== -->
-  <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#091321]/60 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
-    <div class="bg-white rounded-[28px] max-w-lg w-full border border-slate-900/[0.08] shadow-2xl overflow-hidden my-8">
-      <div class="px-6 py-5 border-b border-slate-900/[0.07] bg-[#F6F7F9] flex items-center justify-between">
+  <div id="service-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
+    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-lg w-full border border-white shadow-2xl overflow-hidden my-8">
+      <div class="px-6 py-5 border-b border-[#1B64A7]/10 bg-gradient-to-r from-[#EAF4FF]/70 to-[#E4FBF7]/70 flex items-center justify-between">
         <div>
-          <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2FA395] block">SERVICE ITEM</span>
-          <h3 id="service-modal-title" class="font-bold text-base text-[#0B1220] tracking-tight mt-0.5">Tambah Paket Layanan Medis</h3>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">SERVICE ITEM</span>
+          <h3 id="service-modal-title" class="font-display font-bold text-lg text-[#081226] tracking-tight mt-0.5">Tambah Paket Layanan Medis</h3>
         </div>
-        <button type="button" id="btn-close-service-modal" class="w-8 h-8 rounded-xl bg-white border border-slate-900/[0.07] hover:bg-[#EFF2F6] text-[#526071] flex items-center justify-center">
+        <button type="button" id="btn-close-service-modal" class="w-9 h-9 rounded-full bg-white hover:bg-[#EAF4FF] text-[#475569] flex items-center justify-center shadow-sm">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -768,13 +779,13 @@ const initialSettings = await getSettings();
         <input type="hidden" id="service-edit-id" />
         <input type="hidden" id="srv-image" />
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Nama Paket Layanan *</label>
-          <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Nama Paket Layanan *</label>
+          <input type="text" id="srv-name" required placeholder="Contoh: Perawatan Luka Diabetes" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Kategori *</label>
-            <input type="text" id="srv-category" list="category-options" required placeholder="Pilih kategori..." class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Kategori *</label>
+            <input type="text" id="srv-category" list="category-options" required placeholder="Pilih kategori..." class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
             <datalist id="category-options">
               <option value="Pemeriksaan Kesehatan" />
               <option value="Layanan Infus & Injeksi" />
@@ -783,33 +794,33 @@ const initialSettings = await getSettings();
             </datalist>
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Tarif (Rp) *</label>
-            <input type="number" id="srv-price" required placeholder="150000" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs font-mono" />
+            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Tarif (Rp) *</label>
+            <input type="number" id="srv-price" required placeholder="150000" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-mono" />
           </div>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Prefix Tarif (Opsional, misal: "Mulai ")</label>
-          <input type="text" id="srv-price-prefix" placeholder="Mulai " class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Prefix Tarif (Opsional, misal: "Mulai ")</label>
+          <input type="text" id="srv-price-prefix" placeholder="Mulai " class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Estimasi Durasi Tindakan *</label>
-          <input type="text" id="srv-duration" required placeholder="45 - 60 Menit" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Estimasi Durasi Tindakan *</label>
+          <input type="text" id="srv-duration" required placeholder="45 - 60 Menit" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Deskripsi Singkat</label>
-          <textarea id="srv-desc" rows="2" placeholder="Jelaskan prosedur medis paket ini..." class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs"></textarea>
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Deskripsi Singkat</label>
+          <textarea id="srv-desc" rows="2" placeholder="Jelaskan prosedur medis paket ini..." class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs"></textarea>
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Fasilitas / Alat Steril (Pisahkan Koma)</label>
-          <input type="text" id="srv-items" placeholder="Kassa steril, NaCl, Plester anti-air" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Fasilitas / Alat Steril (Pisahkan Koma)</label>
+          <input type="text" id="srv-items" placeholder="Kassa steril, NaCl, Plester anti-air" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div class="flex items-center gap-2 pt-1">
-          <input type="checkbox" id="srv-active" checked class="w-4 h-4 accent-[#0B1220] rounded" />
-          <label for="srv-active" class="text-xs font-semibold text-[#0B1220]">Tampilkan di Halaman Pasien (Aktif)</label>
+          <input type="checkbox" id="srv-active" checked class="w-4 h-4 accent-[#1B64A7] rounded" />
+          <label for="srv-active" class="text-xs font-semibold text-[#081226]">Tampilkan di Halaman Pasien (Aktif)</label>
         </div>
-        <div class="pt-3 border-t border-slate-900/[0.07] flex items-center justify-end gap-2">
-          <button type="button" id="btn-cancel-service" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#526071] hover:bg-[#F2F4F8]">Batal</button>
-          <button type="submit" class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-6 py-2.5 rounded-xl text-xs transition-colors">Simpan Paket</button>
+        <div class="pt-3 border-t border-[#1B64A7]/10 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-service" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#475569] hover:bg-[#F3F7FC]">Batal</button>
+          <button type="submit" class="btn-genz font-semibold px-6 py-2.5 rounded-full text-xs">Simpan Paket</button>
         </div>
       </form>
     </div>
@@ -818,14 +829,14 @@ const initialSettings = await getSettings();
   <!-- ======================================================== -->
   <!-- MODAL 3: TAMBAH / EDIT TENAGA MEDIS                      -->
   <!-- ======================================================== -->
-  <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#091321]/60 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
-    <div class="bg-white rounded-[28px] max-w-md w-full border border-slate-900/[0.08] shadow-2xl overflow-hidden my-8">
-      <div class="px-6 py-5 border-b border-slate-900/[0.07] bg-[#F6F7F9] flex items-center justify-between">
+  <div id="staff-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center print:hidden">
+    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-md w-full border border-white shadow-2xl overflow-hidden my-8">
+      <div class="px-6 py-5 border-b border-[#1B64A7]/10 bg-gradient-to-r from-[#EAF4FF]/70 to-[#E4FBF7]/70 flex items-center justify-between">
         <div>
-          <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#2FA395] block">MEDICAL STAFF</span>
-          <h3 id="staff-modal-title" class="font-bold text-base text-[#0B1220] tracking-tight mt-0.5">Tambah Tenaga Medis</h3>
+          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">MEDICAL STAFF</span>
+          <h3 id="staff-modal-title" class="font-display font-bold text-lg text-[#081226] tracking-tight mt-0.5">Tambah Tenaga Medis</h3>
         </div>
-        <button type="button" id="btn-close-staff-modal" class="w-8 h-8 rounded-xl bg-white border border-slate-900/[0.07] hover:bg-[#EFF2F6] text-[#526071] flex items-center justify-center">
+        <button type="button" id="btn-close-staff-modal" class="w-9 h-9 rounded-full bg-white hover:bg-[#EAF4FF] text-[#475569] flex items-center justify-center shadow-sm">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -835,28 +846,28 @@ const initialSettings = await getSettings();
       <form id="form-staff" class="p-6 space-y-4">
         <input type="hidden" id="staff-edit-id" />
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Nama Lengkap & Gelar *</label>
-          <input type="text" id="stf-name" required placeholder="Contoh: Ns. Rian Hidayat, S.Kep" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Nama Lengkap & Gelar *</label>
+          <input type="text" id="stf-name" required placeholder="Contoh: Ns. Rian Hidayat, S.Kep" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Peran & Keahlian STR *</label>
-          <input type="text" id="stf-role" required placeholder="Contoh: Perawat Medikal Bedah (Wound Care)" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Peran & Keahlian STR *</label>
+          <input type="text" id="stf-role" required placeholder="Contoh: Perawat Medikal Bedah (Wound Care)" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
-          <input type="text" id="stf-phone" required placeholder="081987654321" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs font-mono" />
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
+          <input type="text" id="stf-phone" required placeholder="081987654321" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-mono" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-[#526071] uppercase tracking-wider mb-1">Status Kesiapan</label>
-          <select id="stf-status" class="w-full seoul-input rounded-xl px-3.5 py-2.5 text-xs">
+          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Status Kesiapan</label>
+          <select id="stf-status" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs">
             <option value="Tersedia">Tersedia (Siap Ditugaskan)</option>
             <option value="Sedang Bertugas">Sedang Bertugas</option>
             <option value="Libur">Libur / Cuti</option>
           </select>
         </div>
-        <div class="pt-3 border-t border-slate-900/[0.07] flex items-center justify-end gap-2">
-          <button type="button" id="btn-cancel-staff" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#526071] hover:bg-[#F2F4F8]">Batal</button>
-          <button type="submit" class="bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-6 py-2.5 rounded-xl text-xs transition-colors">Simpan Nakes</button>
+        <div class="pt-3 border-t border-[#1B64A7]/10 flex items-center justify-end gap-2">
+          <button type="button" id="btn-cancel-staff" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#475569] hover:bg-[#F3F7FC]">Batal</button>
+          <button type="submit" class="btn-genz font-semibold px-6 py-2.5 rounded-full text-xs">Simpan Nakes</button>
         </div>
       </form>
     </div>
@@ -866,12 +877,12 @@ const initialSettings = await getSettings();
   <!-- PRINTABLE CLINICAL RECEIPT TEMPLATE                      -->
   <!-- ======================================================== -->
   <div id="print-area" class="hidden print:block fixed inset-0 bg-white p-8 z-50">
-    <div class="max-w-xl mx-auto border border-slate-300 rounded-2xl p-8 space-y-6 text-[#0B1220] text-xs">
+    <div class="max-w-xl mx-auto border border-slate-300 rounded-2xl p-8 space-y-6 text-[#081226] text-xs">
       <div class="flex justify-between items-start border-b border-slate-200 pb-5">
         <div class="flex items-center gap-3">
           <img src="/images/logo.png" alt={initialSettings.siteName} class="h-11 w-auto object-contain" />
           <div>
-            <h1 class="text-lg font-extrabold text-[#0B1220] tracking-tight" id="print-site-name">{initialSettings.siteName}</h1>
+            <h1 class="text-lg font-extrabold text-[#081226] tracking-tight" id="print-site-name">{initialSettings.siteName}</h1>
             <p class="text-[11px] text-slate-500">{initialSettings.tagline}</p>
             <p class="text-[10px] font-mono text-slate-400">WA: {initialSettings.hotline} | {initialSettings.serviceHours}</p>
           </div>
@@ -883,7 +894,7 @@ const initialSettings = await getSettings();
       </div>
 
       <div class="space-y-3">
-        <h3 class="font-mono font-bold text-[#0B1220] uppercase tracking-wider text-[10px]">Bukti Kunjungan & Tindakan Medis</h3>
+        <h3 class="font-mono font-bold text-[#081226] uppercase tracking-wider text-[10px]">Bukti Kunjungan & Tindakan Medis</h3>
         <table class="w-full border-collapse">
           <tr class="border-b border-slate-200">
             <td class="py-2 text-slate-500 w-1/3">Nama Pasien</td>
@@ -906,7 +917,7 @@ const initialSettings = await getSettings();
             <td class="py-2 font-mono text-[11px]" id="print-ttv">-</td>
           </tr>
           <tr>
-            <td class="py-3 font-bold text-[#0B1220]">Total Biaya</td>
+            <td class="py-3 font-bold text-[#081226]">Total Biaya</td>
             <td class="py-3 font-mono font-extrabold text-sm text-[#1B64A7]" id="print-price">Rp 0</td>
           </tr>
         </table>
@@ -943,6 +954,20 @@ const initialSettings = await getSettings();
   const inputPin = document.getElementById('input-pin') as HTMLInputElement | null;
   const pinError = document.getElementById('pin-error');
   const btnLogout = document.getElementById('btn-logout');
+
+  // Cursor Spotlight Tracker for Admin Glass Cards
+  const bindSpotlight = (root: ParentNode = document) => {
+    root.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
+      if (card.dataset.spotlightBound === '1') return;
+      card.dataset.spotlightBound = '1';
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  };
+  bindSpotlight();
 
   const getAuthToken = (): string => {
     return sessionStorage.getItem('medicare_admin_token') || '';
@@ -1014,13 +1039,13 @@ const initialSettings = await getSettings();
     if (!badge) return;
     if (isCloud) {
       badge.className =
-        'hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-3 py-1 rounded-full bg-[#E8F7F5] text-[#238277] border border-[#2FA395]/25';
-      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#2FA395]"></span><span>CLOUD DB AKTIF (NEON)</span>';
+        'hidden sm:inline-flex items-center gap-2 font-mono text-[10px] font-bold px-3.5 py-1.5 rounded-full bg-[#E4FBF7] text-[#1E8276] border border-[#2FA395]/25';
+      badge.innerHTML = '<span class="relative w-2 h-2 rounded-full bg-[#2FA395] live-dot"></span><span>CLOUD DB AKTIF (NEON)</span>';
       badge.title = 'Terhubung ke database Neon PostgreSQL. Seluruh perubahan tersimpan permanen.';
     } else {
       badge.className =
-        'hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
-      badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span><span>MODE LOKAL (NON-CLOUD)</span>';
+        'hidden sm:inline-flex items-center gap-2 font-mono text-[10px] font-bold px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200';
+      badge.innerHTML = '<span class="relative w-2 h-2 rounded-full bg-amber-500 live-dot"></span><span>MODE LOKAL (NON-CLOUD)</span>';
       badge.title = 'Perhatian Vercel: Pasang DATABASE_URL di Environment Variables Vercel agar perubahan tersimpan permanen.';
     }
   };
@@ -1107,15 +1132,15 @@ const initialSettings = await getSettings();
     }
   });
 
-  // Tab Switching Logic (Korean Segmented Control)
+  // Tab Switching Logic (Neo-Seoul Gradient Pill Dock)
   document.querySelectorAll('.nav-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.nav-tab').forEach((t) => {
-        t.classList.remove('bg-[#0B1220]', 'text-white', 'shadow-sm', 'active');
-        t.classList.add('text-[#526071]', 'hover:bg-[#F2F4F8]');
+        t.classList.remove('btn-genz', 'text-white', 'active');
+        t.classList.add('text-[#475569]', 'hover:bg-white/80');
       });
-      tab.classList.remove('text-[#526071]', 'hover:bg-[#F2F4F8]');
-      tab.classList.add('bg-[#0B1220]', 'text-white', 'shadow-sm', 'active');
+      tab.classList.remove('text-[#475569]', 'hover:bg-white/80');
+      tab.classList.add('btn-genz', 'text-white', 'active');
 
       const targetId = tab.getAttribute('data-target');
       document.querySelectorAll('.tab-pane').forEach((pane) => pane.classList.add('hidden'));
@@ -1164,17 +1189,17 @@ const initialSettings = await getSettings();
   const renderStatusBadge = (st: string) => {
     switch (st) {
       case 'Menunggu':
-        return '<span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200/80 font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">Menunggu</span>';
+        return '<span class="inline-flex items-center gap-1.5 bg-amber-50 text-amber-700 border border-amber-200 font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">Menunggu</span>';
       case 'Ditugaskan':
-        return '<span class="inline-flex items-center gap-1.5 bg-[#F0F6FC] text-[#1B64A7] border border-[#1B64A7]/20 font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">Ditugaskan</span>';
+        return '<span class="inline-flex items-center gap-1.5 bg-[#EAF4FF] text-[#1B64A7] border border-[#1B64A7]/20 font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">Ditugaskan</span>';
       case 'Menuju Lokasi':
-        return '<span class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border border-indigo-200/80 font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">Menuju Lokasi</span>';
+        return '<span class="inline-flex items-center gap-1.5 bg-sky-100/80 text-sky-700 border border-sky-200 font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">Menuju Lokasi</span>';
       case 'Tindakan':
-        return '<span class="inline-flex items-center gap-1.5 bg-[#E8F7F5] text-[#238277] border border-[#2FA395]/25 font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">Tindakan</span>';
+        return '<span class="inline-flex items-center gap-1.5 bg-[#E4FBF7] text-[#1E8276] border border-[#2FA395]/25 font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">Tindakan</span>';
       case 'Selesai':
-        return '<span class="inline-flex items-center gap-1.5 bg-[#0B1220] text-white font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">Selesai</span>';
+        return '<span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-[#1B64A7] to-[#2FA395] text-white font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">Selesai</span>';
       default:
-        return `<span class="inline-flex items-center gap-1.5 bg-[#F2F4F8] text-[#526071] font-mono font-semibold px-2.5 py-1 rounded-lg text-[10px] uppercase">${st}</span>`;
+        return `<span class="inline-flex items-center gap-1.5 bg-slate-100 text-[#475569] font-mono font-bold px-3 py-1 rounded-full text-[10px] uppercase">${st}</span>`;
     }
   };
 
@@ -1234,14 +1259,14 @@ const initialSettings = await getSettings();
           pageHtml += `
             <button
               type="button"
-              class="btn-page-num w-7 h-7 rounded-lg font-mono text-xs font-bold transition-all ${p === currentPage ? 'bg-[#0B1220] text-white' : 'bg-white hover:bg-[#EFF2F6] text-[#526071] border border-slate-900/[0.08]'}"
+              class="btn-page-num w-8 h-8 rounded-full font-mono text-xs font-bold transition-all ${p === currentPage ? 'btn-genz text-white' : 'bg-white hover:bg-[#EAF4FF] text-[#475569] border border-[#1B64A7]/15'}"
               data-page="${p}"
             >
               ${p}
             </button>
           `;
         } else if (p === currentPage - 2 || p === currentPage + 2) {
-          pageHtml += `<span class="px-1 text-[#8592A3]">…</span>`;
+          pageHtml += `<span class="px-1 text-[#7C8BA1]">…</span>`;
         }
       }
       paginationPages.innerHTML = pageHtml;
@@ -1259,26 +1284,26 @@ const initialSettings = await getSettings();
     tbody.innerHTML = pagedList
       .map(
         (b) => `
-        <tr class="hover:bg-[#F6F7F9]/80 transition-colors">
+        <tr class="hover:bg-white/80 transition-colors">
           <td class="py-4 px-5 align-top font-mono">
-            <span class="font-bold text-[#0B1220] block">${b.id}</span>
-            <span class="text-[10px] text-[#8592A3] block mt-0.5">${b.createdAt}</span>
+            <span class="font-bold text-[#081226] block">${b.id}</span>
+            <span class="text-[10px] text-[#7C8BA1] block mt-0.5">${b.createdAt}</span>
           </td>
           <td class="py-4 px-5 align-top max-w-xs">
-            <span class="font-semibold text-[#0B1220] block">${b.patientName} <span class="text-[#8592A3] font-normal">(${b.patientAge || '-'} th)</span></span>
+            <span class="font-semibold text-[#081226] block">${b.patientName} <span class="text-[#7C8BA1] font-normal">(${b.patientAge || '-'} th)</span></span>
             <a href="https://wa.me/${b.patientPhone.replace(/[^0-9]/g, '')}" target="_blank" class="text-[#2FA395] hover:underline font-mono text-[11px] block mt-0.5">${b.patientPhone}</a>
-            <span class="text-[#526071] text-[11px] block mt-0.5 line-clamp-2">${b.patientAddress}</span>
+            <span class="text-[#475569] text-[11px] block mt-0.5 line-clamp-2">${b.patientAddress}</span>
           </td>
           <td class="py-4 px-5 align-top">
-            <span class="font-semibold text-[#0B1220] block">${b.serviceName}</span>
+            <span class="font-semibold text-[#081226] block">${b.serviceName}</span>
             <span class="font-mono text-[#1B64A7] font-bold text-[11px] block mt-0.5">Rp ${Number(b.servicePrice).toLocaleString('id-ID')}</span>
           </td>
           <td class="py-4 px-5 align-top font-mono">
-            <span class="font-semibold text-[#0B1220] block">${b.bookingDate}</span>
-            <span class="text-[#526071] text-[11px] block mt-0.5">${b.bookingTime}</span>
+            <span class="font-semibold text-[#081226] block">${b.bookingDate}</span>
+            <span class="text-[#475569] text-[11px] block mt-0.5">${b.bookingTime}</span>
           </td>
           <td class="py-4 px-5 align-top">
-            <span class="font-semibold ${b.assignedStaffName ? 'text-[#1B64A7]' : 'text-[#8592A3]'} block">
+            <span class="font-semibold ${b.assignedStaffName ? 'text-[#1B64A7]' : 'text-[#7C8BA1]'} block">
               ${b.assignedStaffName || 'Belum ditugaskan'}
             </span>
           </td>
@@ -1286,7 +1311,7 @@ const initialSettings = await getSettings();
           <td class="py-4 px-5 align-top text-right">
             <button
               type="button"
-              class="btn-manage-booking bg-[#0B1220] hover:bg-[#1B64A7] text-white font-semibold px-3.5 py-1.5 rounded-xl text-[11px] transition-colors"
+              class="btn-manage-booking btn-genz font-semibold px-4 py-1.5 rounded-full text-[11px]"
               data-id="${b.id}"
             >
               Kelola
@@ -1400,11 +1425,11 @@ const initialSettings = await getSettings();
   document.querySelectorAll('.btn-filter-status').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.btn-filter-status').forEach((b) => {
-        b.classList.remove('bg-[#0B1220]', 'text-white');
-        b.classList.add('bg-[#F2F4F8]', 'hover:bg-[#E5E9F0]', 'text-[#526071]');
+        b.classList.remove('btn-genz', 'text-white');
+        b.classList.add('bg-white/80', 'hover:bg-white', 'text-[#475569]', 'border', 'border-[#1B64A7]/10');
       });
-      btn.classList.remove('bg-[#F2F4F8]', 'hover:bg-[#E5E9F0]', 'text-[#526071]');
-      btn.classList.add('bg-[#0B1220]', 'text-white');
+      btn.classList.remove('bg-white/80', 'hover:bg-white', 'text-[#475569]', 'border', 'border-[#1B64A7]/10');
+      btn.classList.add('btn-genz', 'text-white');
       currentFilter = btn.getAttribute('data-status') || 'all';
       currentPage = 1;
       renderBookingsTable();
@@ -1591,38 +1616,40 @@ const initialSettings = await getSettings();
     container.innerHTML = cachedServices
       .map(
         (s) => `
-        <div class="ceramic-card ceramic-card-hover rounded-[22px] ${s.isActive ? '' : 'opacity-60'} p-5 sm:p-6 flex flex-col justify-between space-y-4">
+        <div class="bio-glass spotlight-card rounded-[28px] ${s.isActive ? '' : 'opacity-60'} p-6 flex flex-col justify-between space-y-4">
           <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-900/[0.06]">
-              <span class="text-[10px] font-semibold uppercase tracking-wider bg-[#E8F7F5] text-[#238277] px-2.5 py-1 rounded-lg">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-[#1B64A7]/10">
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-[#E4FBF7] text-[#1E8276] px-3 py-1 rounded-full">
                 ${s.category}
               </span>
-              <span class="font-mono text-[10px] font-semibold ${s.isActive ? 'text-[#238277] bg-[#E8F7F5]' : 'text-[#526071] bg-[#F2F4F8]'} px-2.5 py-0.5 rounded-lg">
+              <span class="font-mono text-[10px] font-bold ${s.isActive ? 'text-[#1E8276] bg-[#E4FBF7]' : 'text-[#475569] bg-slate-100'} px-2.5 py-0.5 rounded-full">
                 ${s.isActive ? '● AKTIF' : '○ NONAKTIF'}
               </span>
             </div>
             <div>
-              <h3 class="font-bold text-[#0B1220] text-[15px] leading-snug tracking-tight">${s.name}</h3>
-              <p class="font-mono text-[#1B64A7] font-bold text-base mt-1 tabular-nums">
-                ${s.price === 0 ? '<span class="text-[#2FA395]">GRATIS (FREE)</span>' : `${s.pricePrefix || ''}Rp ${Number(s.price).toLocaleString('id-ID')}`}
+              <h3 class="font-display font-bold text-[#081226] text-[16px] leading-snug tracking-tight">${s.name}</h3>
+              <p class="font-display text-lg font-bold neo-gradient-text mt-1 tabular-nums">
+                ${s.price === 0 ? 'GRATIS (FREE)' : `${s.pricePrefix || ''}Rp ${Number(s.price).toLocaleString('id-ID')}`}
               </p>
             </div>
-            <div class="flex items-center gap-1.5 font-mono text-[11px] text-[#526071]">
-              <svg class="w-3.5 h-3.5 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <div class="flex items-center gap-1.5 font-mono text-[11px] text-[#475569]">
+              <svg class="w-3.5 h-3.5 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
               </svg>
               <span>${s.duration || '30–45 Menit'}</span>
             </div>
-            <p class="text-xs text-[#526071] leading-relaxed line-clamp-3">${s.description || '-'}</p>
+            <p class="text-xs text-[#475569] leading-relaxed line-clamp-3">${s.description || '-'}</p>
           </div>
-          <div class="pt-3 border-t border-slate-900/[0.06] flex items-center justify-end gap-2">
-            <button type="button" class="btn-edit-service text-xs font-semibold text-[#0B1220] hover:text-[#1B64A7] px-3.5 py-1.5 rounded-xl bg-[#F2F4F8] hover:bg-[#E5E9F0] transition-colors" data-id="${s.id}">Edit</button>
-            <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-white px-3.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-600 transition-colors" data-id="${s.id}">Hapus</button>
+          <div class="pt-3 border-t border-[#1B64A7]/10 flex items-center justify-end gap-2">
+            <button type="button" class="btn-edit-service text-xs font-semibold text-[#1B64A7] hover:bg-[#EAF4FF] px-4 py-1.5 rounded-full bg-[#F3F7FC] transition-colors" data-id="${s.id}">Edit</button>
+            <button type="button" class="btn-delete-service text-xs font-semibold text-rose-600 hover:text-white px-4 py-1.5 rounded-full bg-rose-50 hover:bg-rose-600 transition-colors" data-id="${s.id}">Hapus</button>
           </div>
         </div>
       `
       )
       .join('');
+
+    bindSpotlight(container);
 
     container.querySelectorAll('.btn-edit-service').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -1743,32 +1770,32 @@ const initialSettings = await getSettings();
     tbody.innerHTML = cachedStaff
       .map(
         (st) => `
-        <tr class="hover:bg-[#F6F7F9]/80 transition-colors">
-          <td class="py-4 px-5 font-mono font-bold text-[#8592A3]">${st.id}</td>
+        <tr class="hover:bg-white/80 transition-colors">
+          <td class="py-4 px-5 font-mono font-bold text-[#7C8BA1]">${st.id}</td>
           <td class="py-4 px-5">
             <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-xl bg-[#0B1220] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#1B64A7] to-[#2FA395] text-white font-display text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
                 ${(st.name || 'N').replace(/^(Ns\.|Bd\.|dr\.)\s*/i, '').slice(0, 2).toUpperCase()}
               </div>
-              <span class="font-semibold text-[#0B1220]">${st.name}</span>
+              <span class="font-semibold text-[#081226]">${st.name}</span>
             </div>
           </td>
-          <td class="py-4 px-5 text-[#526071]">${st.role}</td>
-          <td class="py-4 px-5 font-mono text-[#1B64A7] font-medium">${st.phone}</td>
+          <td class="py-4 px-5 text-[#475569]">${st.role}</td>
+          <td class="py-4 px-5 font-mono text-[#1B64A7] font-semibold">${st.phone}</td>
           <td class="py-4 px-5">
-            <span class="font-mono text-[10px] font-semibold uppercase px-2.5 py-1 rounded-lg ${
+            <span class="font-mono text-[10px] font-bold uppercase px-3 py-1 rounded-full ${
               st.status === 'Tersedia'
-                ? 'bg-[#E8F7F5] text-[#238277]'
+                ? 'bg-[#E4FBF7] text-[#1E8276]'
                 : st.status === 'Sedang Bertugas'
-                  ? 'bg-[#F0F6FC] text-[#1B64A7]'
-                  : 'bg-[#F2F4F8] text-[#526071]'
+                  ? 'bg-[#EAF4FF] text-[#1B64A7]'
+                  : 'bg-slate-100 text-[#475569]'
             }">
               ${st.status}
             </span>
           </td>
           <td class="py-4 px-5 text-right space-x-1.5">
-            <button type="button" class="btn-edit-staff text-xs font-semibold text-[#0B1220] hover:text-[#1B64A7] px-3 py-1.5 rounded-lg bg-[#F2F4F8] hover:bg-[#E5E9F0] transition-colors" data-id="${st.id}">Edit</button>
-            <button type="button" class="btn-delete-staff text-xs font-semibold text-rose-600 hover:text-white px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 transition-colors" data-id="${st.id}">Hapus</button>
+            <button type="button" class="btn-edit-staff text-xs font-semibold text-[#1B64A7] hover:bg-[#EAF4FF] px-3.5 py-1.5 rounded-full bg-[#F3F7FC] transition-colors" data-id="${st.id}">Edit</button>
+            <button type="button" class="btn-delete-staff text-xs font-semibold text-rose-600 hover:text-white px-3.5 py-1.5 rounded-full bg-rose-50 hover:bg-rose-600 transition-colors" data-id="${st.id}">Hapus</button>
           </td>
         </tr>
       `
