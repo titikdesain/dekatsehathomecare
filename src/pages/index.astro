@@ -12,84 +12,42 @@ const cleanHotline = hotlineRaw.replace(/[^0-9]/g, '').replace(/^0/, '62');
 const defaultWaUrl = `https://wa.me/${cleanHotline}?text=${encodeURIComponent(
   'Halo Admin DEKAT SEHAT, saya ingin konsultasi dan pesan layanan kunjungan medis ke rumah.'
 )}`;
-
-const marqueeItems = [
-  'FREE TENSI DARAH',
-  'NAKES BER-STR AKTIF',
-  'RESPON < 30 MENIT',
-  '100% ALAT STERIL BARU',
-  'TANPA ANTRE RUMAH SAKIT',
-  'DEPOK & JAKSEL',
-  'LACAK REAL-TIME',
-];
 ---
 
 <Layout title={`${settings.siteName} - ${settings.tagline}`}>
   <Navbar />
 
-  <main id="beranda" class="flex-grow relative overflow-x-clip" data-hotline={settings.hotline}>
+  <main id="beranda" class="flex-grow" data-hotline={settings.hotline}>
     <!-- ======================================================== -->
-    <!-- 1. HERO SECTION — Neo-Seoul Living Bio-Aura + Care Pod   -->
+    <!-- 1. HERO SECTION — Open Frameless Editorial + Bio Display -->
     <!-- ======================================================== -->
-    <section class="relative pt-8 pb-20 lg:pt-14 lg:pb-24 overflow-hidden">
-      <!-- Living Bio-Aura Gradient Orbs + Micro Architectural Grid -->
-      <div class="absolute inset-0 neo-grid-light pointer-events-none opacity-75"></div>
-      <div
-        class="animate-aura-a absolute -top-28 -left-24 w-[480px] h-[480px] rounded-full blur-3xl pointer-events-none opacity-35"
-        style="background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, transparent 70%);"
-      ></div>
-      <div
-        class="animate-aura-b absolute top-10 -right-24 w-[520px] h-[520px] rounded-full blur-3xl pointer-events-none opacity-30"
-        style="background: radial-gradient(circle, rgba(45, 212, 191, 0.55) 0%, transparent 70%);"
-      ></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <!-- Left: Expressive Space Grotesk Editorial + Floating Micro-Stickers -->
-          <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
-            <!-- Status & Location Pills + Gen-Z Micro Stickers -->
-            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-              <div class="inline-flex items-center gap-2.5 bio-glass px-4 py-1.5 rounded-full text-[11px] font-semibold text-[#081226]">
-                <span class="relative w-2 h-2 rounded-full bg-[#2FA395] live-dot"></span>
-                <span>{settings.hero.badge || 'Layanan Home Care Berlisensi Resmi'}</span>
-              </div>
-
-              <div class="inline-flex items-center gap-1.5 bg-[#EAF4FF] border border-[#1B64A7]/15 text-[#1B64A7] text-[11px] font-semibold px-3.5 py-1.5 rounded-full">
-                <svg class="w-3.5 h-3.5 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-                </svg>
-                <span>{settings.coverageAreaText || 'Depok, Jakarta Selatan & Sekitarnya'}</span>
-              </div>
-
-              <span class="hidden sm:inline-flex items-center font-mono text-[10px] font-bold uppercase tracking-wider bg-[#071426] text-[#2DD4BF] px-3 py-1 rounded-full -rotate-2 shadow-sm">
-                0% ANTRE
-              </span>
-            </div>
-
-            <!-- Main Expressive Headline -->
-            <div class="relative">
-              <h1 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-bold text-[#081226] leading-[1.12] tracking-[-0.03em]">
-                <span class="block">Layanan Kesehatan</span>
-                <span class="block mt-1">Profesional di Rumah.</span>
-                <span class="block mt-1.5 neo-gradient-text">Cepat, Steril, Tanpa Antre.</span>
-              </h1>
-            </div>
-
-            <!-- Sub-headline -->
-            <p class="text-[#475569] text-sm sm:text-[15.5px] leading-[1.78] max-w-xl mx-auto lg:mx-0">
-              Mulai dari terapi infus pemulihan, cek lab rutin, rawat luka, hingga perawatan bayi baru lahir—perawat & bidan berlisensi <strong class="font-semibold text-[#081226]">DEKAT SEHAT</strong> langsung hadir ke rumah Anda.
+    <section class="pt-10 pb-20 lg:pt-16 lg:pb-24 bg-[#F8FAFC]">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Pure Editorial Typography (Zero Pill Spam) -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#2FA395]">
+              {settings.coverageAreaText || 'Depok, Jakarta Selatan & Sekitarnya'}
             </p>
 
-            <!-- Tactile Bouncy CTA Buttons -->
-            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-[50px] font-bold text-[#0A1628] leading-[1.14] tracking-[-0.03em]">
+              Layanan Medis Profesional,
+              <span class="text-[#1B64A7] block mt-1">Langsung di Rumah Anda.</span>
+            </h1>
+
+            <p class="text-[#5B6B80] text-sm sm:text-[15.5px] leading-[1.78] max-w-xl mx-auto lg:mx-0">
+              Mulai dari terapi infus pemulihan, cek laboratorium rutin, perawatan luka, hingga perawatan bayi baru lahir—perawat &amp; bidan berlisensi <strong class="font-semibold text-[#0A1628]">DEKAT SEHAT</strong> hadir langsung ke rumah tanpa antre.
+            </p>
+
+            <!-- Crisp Action Row -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-2">
               <a
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 btn-genz font-semibold px-7 py-4 rounded-full text-[13px] tracking-tight group"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1B64A7] hover:bg-[#134B80] text-white font-semibold px-6 py-3.5 rounded-xl transition-colors text-[13px]"
               >
-                <svg class="w-4 h-4 fill-current text-[#2DD4BF] group-hover:text-white transition-colors" viewBox="0 0 24 24">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
                 </svg>
                 <span>Pesan via WhatsApp</span>
@@ -97,149 +55,111 @@ const marqueeItems = [
 
               <a
                 href="#layanan"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bio-glass hover:bg-white text-[#081226] font-semibold px-6 py-4 rounded-full transition-all text-[13px] active:scale-95"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-[#0A1628] font-semibold px-6 py-3.5 rounded-xl border border-slate-900/[0.1] transition-colors text-[13px]"
               >
-                <span>Jelajahi Layanan</span>
-                <svg class="w-4 h-4 text-[#1B64A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-                </svg>
+                <span>Daftar Layanan</span>
               </a>
 
               <button
                 type="button"
                 id="btn-hero-lacak"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/60 hover:bg-white text-[#1B64A7] font-semibold px-5 py-4 rounded-full border border-[#1B64A7]/15 transition-all text-[13px] active:scale-95"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 text-[#5B6B80] hover:text-[#1B64A7] font-medium px-3 py-3.5 transition-colors text-[13px]"
               >
-                <svg class="w-4 h-4 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                </svg>
-                <span>Lacak Order</span>
+                <span>Lacak Order &rarr;</span>
               </button>
             </div>
 
-            <!-- 3 Luminous Glass Telemetry Stat Pills -->
-            <div id="hero-stats-container" class="grid grid-cols-3 gap-3 sm:gap-4 pt-3 text-left">
-              <div class="bio-glass rounded-2xl p-4">
-                <p class="font-display text-2xl sm:text-3xl font-bold text-[#081226] stat-number tabular-nums" data-target="100%">100%</p>
-                <p class="text-[11px] text-[#475569] font-medium mt-1">STR Nakes Aktif</p>
+            <!-- Frameless 3-Metric Strip (No Cards) -->
+            <div id="hero-stats-container" class="grid grid-cols-3 gap-6 pt-8 border-t border-slate-900/[0.08] text-left">
+              <div>
+                <p class="font-display text-2xl sm:text-3xl font-bold text-[#0A1628] stat-number tabular-nums" data-target="100%">100%</p>
+                <p class="text-[11px] text-[#5B6B80] font-medium mt-1">STR Nakes Terdaftar</p>
               </div>
-              <div class="bio-glass rounded-2xl p-4">
+              <div class="border-l border-slate-900/[0.08] pl-5 sm:pl-6">
                 <p class="font-display text-2xl sm:text-3xl font-bold text-[#2FA395] stat-number tabular-nums" data-target="100%">100%</p>
-                <p class="text-[11px] text-[#475569] font-medium mt-1">Alat Steril Baru</p>
+                <p class="text-[11px] text-[#5B6B80] font-medium mt-1">Alat Steril Sekali Pakai</p>
               </div>
-              <div class="bio-glass rounded-2xl p-4">
+              <div class="border-l border-slate-900/[0.08] pl-5 sm:pl-6">
                 <p class="font-display text-2xl sm:text-3xl font-bold text-[#1B64A7] stat-number tabular-nums" data-target="30">&lt; 30 Mnt</p>
-                <p class="text-[11px] text-[#475569] font-medium mt-1">Respon Disposisi</p>
+                <p class="text-[11px] text-[#5B6B80] font-medium mt-1">Respon Disposisi</p>
               </div>
             </div>
           </div>
 
-          <!-- Right: Interactive Neo-Seoul Care Pod (Bio-HUD + Live ECG Pulse) -->
-          <div class="lg:col-span-5 relative pt-2">
-            <!-- Floating Zero-Gravity Micro-Stickers -->
-            <div class="hidden sm:flex animate-float-pill absolute -top-3 -right-2 z-20 bio-glass px-3.5 py-2 rounded-2xl items-center gap-2 rotate-2">
-              <span class="w-2 h-2 rounded-full bg-[#2DD4BF]"></span>
-              <span class="font-mono text-[10px] font-bold text-[#081226]">FREE CEK TENSI</span>
-            </div>
+          <!-- Right: ONE Single Sculptural Bio-Telemetry Display (No Nested Cards) -->
+          <div class="lg:col-span-5">
+            <div class="bg-[#081526] text-white rounded-[24px] p-6 sm:p-7 relative overflow-hidden">
+              <div class="absolute inset-0 hairline-grid-dark opacity-75 pointer-events-none"></div>
 
-            <div class="bio-glass spotlight-card rounded-[34px] p-5 sm:p-6 space-y-4 relative">
-              <!-- Console Top Header -->
-              <div class="flex items-center justify-between pb-3 border-b border-[#1B64A7]/10">
-                <div class="flex items-center gap-2.5">
-                  <span class="relative w-2.5 h-2.5 rounded-full bg-[#2FA395] live-dot"></span>
-                  <span class="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#081226]">
-                    BIO-CARE POD
-                  </span>
+              <div class="relative space-y-6">
+                <!-- Header + Live ECG Waveform -->
+                <div class="flex items-center justify-between gap-4 pb-5 border-b border-white/[0.1]">
+                  <div>
+                    <span class="font-mono text-[10px] tracking-[0.16em] uppercase text-[#2FA395] block">
+                      PROTOKOL TELEMETRI TTV
+                    </span>
+                    <h3 class="font-display font-bold text-lg text-white mt-1 tracking-tight">
+                      Standar Pemantauan Klinis
+                    </h3>
+                  </div>
+                  <svg class="w-24 h-8 text-[#2FA395] shrink-0" viewBox="0 0 120 32" fill="none">
+                    <path
+                      class="animate-ecg"
+                      d="M0 16 H22 L28 16 L33 6 L39 27 L45 3 L51 24 L56 16 H78 L84 16 L89 9 L94 22 L99 16 H120"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
                 </div>
-                <span class="font-mono text-[10px] font-semibold text-[#1B64A7] bg-[#EAF4FF] px-3 py-1 rounded-full">
-                  ETA 15–30 MIN
-                </span>
-              </div>
 
-              <!-- Dark Cyber-Health HUD with Live Animated ECG Trace -->
-              <div class="bio-glass-dark rounded-[26px] p-5 text-white relative overflow-hidden">
-                <div class="absolute inset-0 neo-grid-dark opacity-60 pointer-events-none"></div>
-                <div class="relative space-y-4">
-                  <div class="flex items-center justify-between gap-3">
+                <!-- 4 Tabular Vitals Separated by Hairlines -->
+                <div class="grid grid-cols-4 divide-x divide-white/[0.1] text-center py-1">
+                  <div class="px-1">
+                    <span class="font-mono text-[9px] text-slate-400 block">TENSI</span>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-white mt-1 block">120/80</span>
+                  </div>
+                  <div class="px-1">
+                    <span class="font-mono text-[9px] text-slate-400 block">NADI</span>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-[#2FA395] mt-1 block">78 bpm</span>
+                  </div>
+                  <div class="px-1">
+                    <span class="font-mono text-[9px] text-slate-400 block">SPO2</span>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-sky-300 mt-1 block">99%</span>
+                  </div>
+                  <div class="px-1">
+                    <span class="font-mono text-[9px] text-slate-400 block">SUHU</span>
+                    <span class="font-mono text-xs sm:text-sm font-bold text-white mt-1 block">36.5°</span>
+                  </div>
+                </div>
+
+                <!-- Clean Inline Clinical Guarantees -->
+                <div class="space-y-3 pt-5 border-t border-white/[0.1] text-xs">
+                  <div class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395] mt-1.5 shrink-0"></span>
                     <div>
-                      <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2DD4BF] block">
-                        LIVE VITALS PROTOCOL
-                      </span>
-                      <h3 class="font-display font-bold text-base text-white mt-0.5 tracking-tight">
-                        Rekam Tanda Vital (TTV)
-                      </h3>
+                      <p class="font-semibold text-white">Perawat &amp; Bidan Ber-STR Aktif</p>
+                      <p class="text-[11px] text-slate-400 mt-0.5">Tenaga medis berizin resmi berpengalaman klinis rumah sakit.</p>
                     </div>
-
-                    <!-- Live Animated SVG ECG Pulse Wave -->
-                    <svg class="w-24 h-8 text-[#2DD4BF] shrink-0" viewBox="0 0 120 32" fill="none">
-                      <path
-                        class="animate-ecg"
-                        d="M0 16 H22 L28 16 L33 6 L39 27 L45 3 L51 24 L56 16 H78 L84 16 L89 9 L94 22 L99 16 H120"
-                        stroke="currentColor"
-                        stroke-width="2"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
                   </div>
-
-                  <!-- 4 Glowing Telemetry Capsules -->
-                  <div class="grid grid-cols-4 gap-2">
-                    <div class="bg-white/[0.06] border border-white/[0.1] rounded-2xl p-2.5 text-center">
-                      <span class="font-mono text-[9px] text-slate-400 block">TENSI</span>
-                      <span class="font-mono text-xs font-bold text-white mt-0.5 block">120/80</span>
-                    </div>
-                    <div class="bg-white/[0.06] border border-white/[0.1] rounded-2xl p-2.5 text-center">
-                      <span class="font-mono text-[9px] text-slate-400 block">NADI</span>
-                      <span class="font-mono text-xs font-bold text-[#2DD4BF] mt-0.5 block">78 bpm</span>
-                    </div>
-                    <div class="bg-white/[0.06] border border-white/[0.1] rounded-2xl p-2.5 text-center">
-                      <span class="font-mono text-[9px] text-slate-400 block">SPO2</span>
-                      <span class="font-mono text-xs font-bold text-sky-300 mt-0.5 block">99%</span>
-                    </div>
-                    <div class="bg-white/[0.06] border border-white/[0.1] rounded-2xl p-2.5 text-center">
-                      <span class="font-mono text-[9px] text-slate-400 block">SUHU</span>
-                      <span class="font-mono text-xs font-bold text-white mt-0.5 block">36.5°</span>
+                  <div class="flex items-start gap-3">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400 mt-1.5 shrink-0"></span>
+                    <div>
+                      <p class="font-semibold text-white">100% Jarum &amp; Selang Steril Baru</p>
+                      <p class="text-[11px] text-slate-400 mt-0.5">Peralatan tersegel sekali pakai dibuka langsung di hadapan pasien.</p>
                     </div>
                   </div>
                 </div>
+
+                <a
+                  href="#kontak"
+                  class="w-full inline-flex items-center justify-between bg-[#1B64A7] hover:bg-[#2FA395] text-white font-semibold text-xs py-3.5 px-4 rounded-xl transition-colors"
+                >
+                  <span>Jadwalkan Kunjungan Instan</span>
+                  <span class="font-mono text-[11px] text-white/80">Tanpa Login &rarr;</span>
+                </a>
               </div>
-
-              <!-- Luminous Glass Clinical Assurance Rows -->
-              <div class="space-y-2.5">
-                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/75 border border-white shadow-sm">
-                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#EAF4FF] to-[#E4FBF7] text-[#1B64A7] flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 class="text-[12.5px] font-semibold text-[#081226]">Perawat & Bidan Ber-STR Aktif</h4>
-                    <p class="text-[11px] text-[#475569] leading-relaxed mt-0.5">Tenaga medis resmi berpengalaman klinis rumah sakit.</p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/75 border border-white shadow-sm">
-                  <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#E4FBF7] to-[#EAF4FF] text-[#2FA395] flex items-center justify-center shrink-0">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 class="text-[12.5px] font-semibold text-[#081226]">100% Jarum & Selang Steril Baru</h4>
-                    <p class="text-[11px] text-[#475569] leading-relaxed mt-0.5">Peralatan tersegel sekali pakai dibuka di hadapan pasien.</p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Bouncy Quick Action inside Pod -->
-              <a
-                href="#kontak"
-                class="w-full inline-flex items-center justify-between btn-genz font-semibold text-[12.5px] py-3.5 px-5 rounded-2xl"
-              >
-                <span>Buat Jadwal Kunjungan Instan</span>
-                <span class="font-mono text-[10px] bg-white/20 px-2.5 py-1 rounded-full">Tanpa Login &rarr;</span>
-              </a>
             </div>
           </div>
         </div>
@@ -247,156 +167,84 @@ const marqueeItems = [
     </section>
 
     <!-- ======================================================== -->
-    <!-- KINETIC INFINITE MARQUEE RIBBON                          -->
+    <!-- 2. KENAPA HOME CARE — Frameless Split Editorial List     -->
     <!-- ======================================================== -->
-    <div class="bg-[#071426] border-y border-white/10 py-3.5 overflow-hidden select-none">
-      <div class="animate-marquee">
-        {
-          [...marqueeItems, ...marqueeItems].map((label) => (
-            <div class="inline-flex items-center gap-4 px-5 shrink-0">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]" />
-              <span class="font-mono text-[11px] font-semibold tracking-[0.18em] text-slate-200 uppercase">
-                {label}
-              </span>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    <!-- ======================================================== -->
-    <!-- 2. PAIN POINTS — Luminous Pastel & Cyber Bento Grid      -->
-    <!-- ======================================================== -->
-    <section id="kendala" class="py-20 sm:py-24 relative scroll-reveal-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="max-w-2xl space-y-3">
-            <span class="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1B64A7] bg-[#EAF4FF] px-3.5 py-1.5 rounded-full">
-              <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395]"></span>
-              01 / KENAPA HOME CARE
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#081226] leading-[1.15] tracking-[-0.025em] scroll-split-words">
-              Butuh Penanganan Medis, Tapi Terkendala Kondisi Ini?
+    <section id="kendala" class="py-20 sm:py-24 bg-white border-t border-slate-900/[0.07] scroll-reveal-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <!-- Left Sticky Editorial Summary -->
+          <div class="lg:col-span-4 space-y-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0A1628] leading-[1.2] tracking-[-0.025em] scroll-split-words">
+              Mengapa Pasien Memilih Home Care
             </h2>
-          </div>
-          <p class="text-[13px] sm:text-sm text-[#475569] max-w-md leading-relaxed">
-            Saat badan tidak fit, menerjang macet dan antre di ruang tunggu hanya memperburuk pemulihan Anda.
-          </p>
-        </div>
-
-        <!-- Asymmetric 12-Col Bento Grid (Pastel Luminous + Cyber Midnight) -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
-          <!-- Bento 01: Sky Mist -->
-          <div class="pain-card md:col-span-7 bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 flex flex-col justify-between gap-6 bg-gradient-to-br from-white/90 via-white/80 to-[#EAF4FF]/70">
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-[#EAF4FF] text-[#1B64A7] border border-[#1B64A7]/15 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-[#1B64A7] bg-[#EAF4FF] px-3 py-1 rounded-full">01</span>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-xl tracking-tight">
-                Badan Lemas, Demam Tinggi & Tak Kuat Menyetir
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed max-w-xl">
-                Saat asam lambung naik, badan drop, atau demam melanda, keluar rumah menuju klinik terasa sangat berat dan berisiko di jalan.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-[#1B64A7]/10 flex items-center justify-between text-[12px]">
-              <span class="font-medium text-[#7C8BA1]">Penanganan Cepat</span>
-              <span class="font-semibold text-[#1B64A7]">Infus Pemulihan di Rumah &rarr;</span>
-            </div>
-          </div>
-
-          <!-- Bento 02: Bio-Mint Mist -->
-          <div class="pain-card md:col-span-5 bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 flex flex-col justify-between gap-6 bg-gradient-to-br from-white/90 via-white/80 to-[#E4FBF7]/75">
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-[#E4FBF7] text-[#2FA395] border border-[#2FA395]/20 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-[#1E8276] bg-[#E4FBF7] px-3 py-1 rounded-full">02</span>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-xl tracking-tight">
-                Lelah Antre Berjam-jam di RS
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed">
-                Bebas ruang tunggu padat dan paparan infeksi silang, langsung ditangani sesuai jadwal yang Anda pilih.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-[#2FA395]/15 flex items-center justify-between text-[12px]">
-              <span class="font-medium text-[#7C8BA1]">Efisiensi</span>
-              <span class="font-semibold text-[#1E8276]">Jadwal Fleksibel &rarr;</span>
-            </div>
-          </div>
-
-          <!-- Bento 03: Soft Blush-Pearl -->
-          <div class="pain-card md:col-span-5 bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 flex flex-col justify-between gap-6 bg-gradient-to-br from-white/90 via-white/80 to-sky-50/75">
-            <div class="flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-[#2579C8] border border-sky-200/80 flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-                </svg>
-              </div>
-              <span class="font-mono text-xs font-bold text-[#2579C8] bg-sky-50 px-3 py-1 rounded-full">03</span>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-xl tracking-tight">
-                Khawatir Membawa Bayi Baru Lahir Keluar
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed">
-                Memandikan bayi, rawat tali pusat, hingga tindik telinga aman ditangani bidan langsung di kamar bayi sendiri.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-sky-200/60 flex items-center justify-between text-[12px]">
-              <span class="font-medium text-[#7C8BA1]">Pendampingan</span>
-              <span class="font-semibold text-[#2579C8]">Bidan Home Visit &rarr;</span>
-            </div>
-          </div>
-
-          <!-- Bento 04: Deep Cyber-Ocean Solution Card -->
-          <div class="pain-card md:col-span-7 bio-glass-dark spotlight-card rounded-[32px] p-7 sm:p-8 text-white relative overflow-hidden flex flex-col justify-between gap-6">
-            <div class="absolute inset-0 neo-grid-dark opacity-50 pointer-events-none"></div>
-            <div
-              class="absolute -bottom-20 -right-12 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-30"
-              style="background: radial-gradient(circle, #2DD4BF 0%, transparent 70%);"
-            ></div>
-
-            <div class="relative flex items-start justify-between gap-4">
-              <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 text-[#2DD4BF] flex items-center justify-center">
-                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z" />
-                </svg>
-              </div>
-              <span class="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#2DD4BF] bg-white/10 px-3 py-1 rounded-full">
-                04 / SOLUSI TERPADU
-              </span>
-            </div>
-
-            <div class="relative space-y-2">
-              <h3 class="font-display font-bold text-white text-xl sm:text-2xl tracking-tight">
-                Keluarga & Lansia Sulit Mobilitas? Tim Kami yang Meluncur.
-              </h3>
-              <p class="text-[13px] text-slate-300 leading-relaxed max-w-xl">
-                Untuk ganti perban luka, cek lab rutin, hingga infus pemulihan lansia—cukup beristirahat nyaman di rumah, tim medis <strong class="text-white">DEKAT SEHAT</strong> membawa perlengkapan steril lengkap.
-              </p>
-            </div>
-
-            <div class="relative pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-              <span class="text-[12px] text-slate-300">Konsultasi keluhan gratis sebelum kunjungan</span>
+            <p class="text-[13px] text-[#5B6B80] leading-relaxed">
+              Saat kondisi tubuh sedang menurun, perjalanan macet dan ruang tunggu klinik yang padat hanya memperlambat pemulihan.
+            </p>
+            <div class="pt-2">
               <a
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 btn-genz font-semibold px-5 py-2.5 rounded-full text-xs"
+                class="inline-flex items-center gap-2 text-xs font-semibold text-[#1B64A7] hover:text-[#0A1628] transition-colors"
               >
-                <span>Hubungi Tim Medis</span>
+                <span>Konsultasi Tim Medis</span>
                 <span>&rarr;</span>
               </a>
+            </div>
+          </div>
+
+          <!-- Right Open Editorial Rows (Zero Cards) -->
+          <div class="lg:col-span-8 divide-y divide-slate-900/[0.08] border-y border-slate-900/[0.08]">
+            <div class="pain-card py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+              <div class="flex items-start gap-4 max-w-xl">
+                <span class="font-mono text-xs font-semibold text-[#1B64A7] pt-0.5 shrink-0">01</span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-[#0A1628]">Badan Lemas, Demam Tinggi &amp; Tak Kuat Nyetir</h3>
+                  <p class="text-[12.5px] text-[#5B6B80] mt-1 leading-relaxed">
+                    Asam lambung naik atau demam membuat perjalanan menuju klinik terasa berat dan berisiko.
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-[#1B64A7] shrink-0 sm:text-right">Infus di Rumah</span>
+            </div>
+
+            <div class="pain-card py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+              <div class="flex items-start gap-4 max-w-xl">
+                <span class="font-mono text-xs font-semibold text-[#2FA395] pt-0.5 shrink-0">02</span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-[#0A1628]">Menghindari Antrean Panjang di Rumah Sakit</h3>
+                  <p class="text-[12.5px] text-[#5B6B80] mt-1 leading-relaxed">
+                    Tanpa menunggu berjam-jam di ruang tunggu padat; langsung ditangani sesuai waktu pilihan Anda.
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-[#2FA395] shrink-0 sm:text-right">Tanpa Antre</span>
+            </div>
+
+            <div class="pain-card py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+              <div class="flex items-start gap-4 max-w-xl">
+                <span class="font-mono text-xs font-semibold text-[#1B64A7] pt-0.5 shrink-0">03</span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-[#0A1628]">Khawatir Membawa Bayi Baru Lahir Keluar</h3>
+                  <p class="text-[12.5px] text-[#5B6B80] mt-1 leading-relaxed">
+                    Memandikan bayi, rawat tali pusat, hingga tindik telinga dilakukan bidan langsung di kamar bayi.
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-[#1B64A7] shrink-0 sm:text-right">Bidan ke Rumah</span>
+            </div>
+
+            <div class="pain-card py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors px-2 -mx-2 rounded-lg">
+              <div class="flex items-start gap-4 max-w-xl">
+                <span class="font-mono text-xs font-semibold text-[#2FA395] pt-0.5 shrink-0">04</span>
+                <div>
+                  <h3 class="font-display font-bold text-base text-[#0A1628]">Lansia &amp; Keluarga Sulit Mobilitas</h3>
+                  <p class="text-[12.5px] text-[#5B6B80] mt-1 leading-relaxed">
+                    Ganti perban luka, cek lab dasar, dan pemulihan lansia ditangani tuntas tanpa perlu keluar rumah.
+                  </p>
+                </div>
+              </div>
+              <span class="font-mono text-[11px] font-semibold text-[#2FA395] shrink-0 sm:text-right">Nakes Meluncur</span>
             </div>
           </div>
         </div>
@@ -404,86 +252,66 @@ const marqueeItems = [
     </section>
 
     <!-- ======================================================== -->
-    <!-- 3. DAFTAR LAYANAN MEDIS — Liquid Bio-Glass Cards         -->
+    <!-- 3. DAFTAR LAYANAN MEDIS — Open Digital Clinical Menu     -->
     <!-- ======================================================== -->
-    <section id="layanan" class="py-20 sm:py-24 relative scroll-mt-20 scroll-reveal-section">
+    <section id="layanan" class="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-900/[0.07] scroll-mt-16 scroll-reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <!-- Section Header -->
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2FA395] bg-[#E4FBF7] px-3.5 py-1.5 rounded-full">
-            02 / KATALOG TINDAKAN MEDIS
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#081226] tracking-[-0.025em] scroll-split-words">
-            Daftar Layanan Medis Kami
-          </h2>
-          <p class="text-[13px] sm:text-sm text-[#475569] leading-relaxed">
-            Transparansi tarif sejak awal. Pilih tindakan medis Anda dan pesan langsung via WhatsApp atau formulir cepat.
-          </p>
-          <div class="inline-flex items-center gap-2 bio-glass text-[#1B64A7] text-[11px] font-semibold px-4 py-1.5 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395]"></span>
-            <span>Tersedia paket bundling 3 pemeriksaan lengkap lebih hemat</span>
+        <!-- Clean Header + Underline Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0A1628] tracking-[-0.025em] scroll-split-words">
+              Daftar Layanan Medis
+            </h2>
+            <p class="text-[13px] sm:text-sm text-[#5B6B80]">
+              Tarif transparan sejak awal. Tersedia paket bundling 3 pemeriksaan lengkap dengan biaya lebih hemat.
+            </p>
           </div>
         </div>
 
-        <!-- Frosted Pill Dock Filter (Zero Emojis, Clean SVG Vector Icons) -->
-        <div class="flex justify-center">
-          <div
-            class="bio-glass inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-3xl"
-            id="service-category-tabs"
+        <!-- Minimalist Underline Category Tabs -->
+        <div
+          class="border-b border-slate-900/[0.1] flex items-center gap-6 overflow-x-auto no-scrollbar"
+          id="service-category-tabs"
+        >
+          <button
+            type="button"
+            class="tab-btn-cat active-tab-cat pb-3.5 text-xs font-semibold whitespace-nowrap border-b-2 border-[#1B64A7] text-[#0A1628] -mb-px transition-colors"
+            data-cat="all"
           >
-            <button
-              type="button"
-              class="tab-btn-cat active-tab-cat px-4 py-2.5 rounded-full text-[12px] font-semibold transition-all btn-genz text-white inline-flex items-center gap-1.5"
-              data-cat="all"
-            >
-              <span>Semua</span>
-              <span class="font-mono text-[10px] opacity-85">({services.length})</span>
-            </button>
-            <button
-              type="button"
-              class="tab-btn-cat px-4 py-2.5 rounded-full text-[12px] font-semibold transition-all bg-transparent hover:bg-white/80 text-[#475569] inline-flex items-center gap-1.5"
-              data-cat="Pemeriksaan Kesehatan"
-            >
-              <svg class="w-3.5 h-3.5 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
-              </svg>
-              <span>Pemeriksaan Kesehatan</span>
-            </button>
-            <button
-              type="button"
-              class="tab-btn-cat px-4 py-2.5 rounded-full text-[12px] font-semibold transition-all bg-transparent hover:bg-white/80 text-[#475569] inline-flex items-center gap-1.5"
-              data-cat="Layanan Infus & Injeksi"
-            >
-              <svg class="w-3.5 h-3.5 text-[#1B64A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
-              </svg>
-              <span>Infus & Injeksi</span>
-            </button>
-            <button
-              type="button"
-              class="tab-btn-cat px-4 py-2.5 rounded-full text-[12px] font-semibold transition-all bg-transparent hover:bg-white/80 text-[#475569] inline-flex items-center gap-1.5"
-              data-cat="Wound Care"
-            >
-              <svg class="w-3.5 h-3.5 text-[#2FA395]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-              </svg>
-              <span>Wound Care</span>
-            </button>
-            <button
-              type="button"
-              class="tab-btn-cat px-4 py-2.5 rounded-full text-[12px] font-semibold transition-all bg-transparent hover:bg-white/80 text-[#475569] inline-flex items-center gap-1.5"
-              data-cat="Baby Care"
-            >
-              <svg class="w-3.5 h-3.5 text-[#1B64A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75Zm-.375 0h.008v.015h-.008V9.75Z" />
-              </svg>
-              <span>Baby Care</span>
-            </button>
-          </div>
+            Semua ({services.length})
+          </button>
+          <button
+            type="button"
+            class="tab-btn-cat pb-3.5 text-xs font-medium whitespace-nowrap border-b-2 border-transparent text-[#5B6B80] hover:text-[#0A1628] -mb-px transition-colors"
+            data-cat="Pemeriksaan Kesehatan"
+          >
+            Pemeriksaan Kesehatan
+          </button>
+          <button
+            type="button"
+            class="tab-btn-cat pb-3.5 text-xs font-medium whitespace-nowrap border-b-2 border-transparent text-[#5B6B80] hover:text-[#0A1628] -mb-px transition-colors"
+            data-cat="Layanan Infus & Injeksi"
+          >
+            Infus &amp; Injeksi
+          </button>
+          <button
+            type="button"
+            class="tab-btn-cat pb-3.5 text-xs font-medium whitespace-nowrap border-b-2 border-transparent text-[#5B6B80] hover:text-[#0A1628] -mb-px transition-colors"
+            data-cat="Wound Care"
+          >
+            Wound Care
+          </button>
+          <button
+            type="button"
+            class="tab-btn-cat pb-3.5 text-xs font-medium whitespace-nowrap border-b-2 border-transparent text-[#5B6B80] hover:text-[#0A1628] -mb-px transition-colors"
+            data-cat="Baby Care"
+          >
+            Baby Care
+          </button>
         </div>
 
-        <!-- Services Bio-Glass Grid (No Stock Photos) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="services-grid-container">
+        <!-- 2-Column Frameless Digital Service Menu (Zero Boxed Cards, Zero Photos) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-14" id="services-grid-container">
           {
             services.map((service, index) => {
               const numStr = String(index + 1).padStart(2, '0');
@@ -496,96 +324,73 @@ const marqueeItems = [
 
               return (
                 <div
-                  class="service-card motion-card bio-glass spotlight-card rounded-[30px] flex flex-col justify-between group p-6 space-y-5"
+                  class="service-card motion-card border-b border-slate-900/[0.08] py-6 flex flex-col justify-between gap-4 hover:bg-white/75 px-3 -mx-3 rounded-xl transition-colors"
                   data-category={service.category}
                 >
-                  <div class="space-y-4">
-                    <!-- Top Meta Pills -->
-                    <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#1B64A7]/10">
-                      <span class="inline-flex items-center bg-[#E4FBF7] text-[#1E8276] font-semibold text-[10px] px-3 py-1 rounded-full uppercase tracking-wider">
-                        {service.category}
-                      </span>
-                      <div class="flex items-center gap-1.5">
-                        <span class="font-mono text-[10px] font-medium text-[#475569] bg-white/90 px-2.5 py-1 rounded-full border border-[#1B64A7]/10">
-                          {service.duration || '30–45 Mnt'}
-                        </span>
-                        <span class="service-num-pill font-mono text-[11px] font-bold text-[#1B64A7] w-7 h-7 rounded-full bg-[#EAF4FF] flex items-center justify-center shrink-0">
-                          {numStr}
-                        </span>
+                  <div class="space-y-2.5">
+                    <!-- Meta & Tabular Price Header -->
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="space-y-1">
+                        <div class="flex items-center gap-2 text-[11px] text-[#5B6B80]">
+                          <span class="font-mono text-[#1B64A7] font-semibold">{numStr}</span>
+                          <span>&bull;</span>
+                          <span>{service.category}</span>
+                          <span>&bull;</span>
+                          <span class="font-mono">{service.duration || '30–45 Mnt'}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[#0A1628] leading-snug tracking-tight">
+                          {service.name}
+                        </h3>
+                      </div>
+
+                      <div class="text-right shrink-0 pt-1">
+                        {service.price === 0 ? (
+                          <span class="font-mono text-sm font-bold text-[#2FA395] tracking-wide">
+                            GRATIS
+                          </span>
+                        ) : (
+                          <p class="font-mono text-base sm:text-lg font-bold text-[#1B64A7] tabular-nums whitespace-nowrap">
+                            {service.pricePrefix && (
+                              <span class="font-sans text-[11px] font-normal text-[#5B6B80] mr-1">
+                                {service.pricePrefix}
+                              </span>
+                            )}
+                            Rp {service.price.toLocaleString('id-ID')}
+                          </p>
+                        )}
                       </div>
                     </div>
 
-                    <!-- Service Title & Price -->
-                    <div class="space-y-2">
-                      <h3 class="font-display font-bold text-lg text-[#081226] group-hover:text-[#1B64A7] transition-colors leading-snug tracking-tight">
-                        {service.name}
-                      </h3>
-
-                      {service.price === 0 ? (
-                        <div class="flex items-center gap-2 pt-0.5">
-                          <span class="inline-flex items-center px-3.5 py-1 rounded-full text-[11px] font-mono font-bold bg-gradient-to-r from-[#2FA395] to-[#2DD4BF] text-[#071426] tracking-wider shadow-sm">
-                            GRATIS / FREE
-                          </span>
-                          <span class="text-[11px] font-medium text-[#475569]">Khusus Kunjungan Nakes</span>
-                        </div>
-                      ) : (
-                        <p class="font-display text-2xl font-bold neo-gradient-text flex items-baseline tabular-nums tracking-tight">
-                          {service.pricePrefix && (
-                            <span class="font-sans text-xs font-medium text-[#475569] mr-1.5" style="-webkit-text-fill-color: #475569;">
-                              {service.pricePrefix}
-                            </span>
-                          )}
-                          Rp {service.price.toLocaleString('id-ID')}
-                        </p>
-                      )}
-                    </div>
-
-                    <p class="text-[12.5px] text-[#475569] leading-relaxed">
+                    <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
                       {service.description}
                     </p>
 
-                    <!-- Included Sterile Facilities -->
                     {service.includedItems && service.includedItems.length > 0 && (
-                      <div class="pt-3 border-t border-[#1B64A7]/10 space-y-2">
-                        <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#7C8BA1]">
-                          FASILITAS TERMASUK
-                        </p>
-                        <ul class="text-[11.5px] text-[#475569] space-y-1.5">
-                          {service.includedItems.slice(0, 3).map((item) => (
-                            <li class="flex items-center gap-2">
-                              <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395] shrink-0"></span>
-                              <span class="truncate">{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                      <p class="text-[11px] text-[#5B6B80]">
+                        <span class="font-semibold text-[#0A1628]">Termasuk:</span> {service.includedItems.slice(0, 3).join(' • ')}
+                      </p>
                     )}
                   </div>
 
-                  <!-- Dual Bouncy Pill Actions -->
-                  <div class="pt-3 border-t border-[#1B64A7]/10 grid grid-cols-2 gap-2.5">
+                  <!-- Compact Inline Actions -->
+                  <div class="flex items-center justify-end gap-3 pt-1">
                     <a
                       href={waItemUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex items-center justify-center gap-1.5 bg-[#E4FBF7]/80 hover:bg-[#25D366] text-[#1E8276] hover:text-white font-semibold text-[12px] py-2.5 px-3 rounded-full transition-all duration-200 active:scale-95"
-                      title="Pesan langsung via WhatsApp"
+                      class="text-xs font-semibold text-[#5B6B80] hover:text-[#1B64A7] px-3 py-1.5 transition-colors"
                     >
-                      <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                      </svg>
-                      <span>Chat WA</span>
+                      Tanya via WA
                     </a>
-
                     <button
                       type="button"
-                      class="btn-select-service btn-genz font-semibold text-[12px] py-2.5 px-3 rounded-full"
+                      class="btn-select-service bg-[#0A1628] hover:bg-[#1B64A7] text-white font-semibold text-xs py-2 px-4 rounded-lg transition-colors"
                       data-id={service.id}
                       data-name={service.name}
                       data-price={service.price}
                       data-prefix={service.pricePrefix || ''}
                     >
-                      Pesan Web
+                      Pesan
                     </button>
                   </div>
                 </div>
@@ -594,284 +399,308 @@ const marqueeItems = [
           }
         </div>
 
-        <!-- 2-Column Luminous Policy Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 pt-4">
-          <div class="bio-glass spotlight-card rounded-[28px] p-6 sm:p-7 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#2FA395] to-[#2DD4BF] text-[#071426] flex items-center justify-center shrink-0 shadow-sm">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
-              </svg>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <h4 class="font-display font-bold text-[#081226] text-base tracking-tight">
-                  Ketentuan Transport Home Visit
-                </h4>
-                <span class="font-mono text-[10px] font-bold bg-[#E4FBF7] text-[#1E8276] px-2.5 py-0.5 rounded-full">
-                  0–5 KM FREE
-                </span>
-              </div>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                <strong class="text-[#081226]">Gratis biaya transportasi</strong> tenaga medis untuk radius 0–5 km dari pos DEKAT SEHAT. Di luar radius tersebut berlaku penyesuaian transport terjangkau <strong class="font-mono text-[#1B64A7]">Rp 25.000 – Rp 75.000</strong>.
-              </p>
-            </div>
+        <!-- Frameless 2-Column Footnote Policy Strip (Zero Cards) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-900/[0.08]">
+          <div class="space-y-1.5">
+            <h4 class="font-display font-bold text-sm text-[#0A1628]">
+              Ketentuan Transport Home Visit &mdash; <span class="text-[#2FA395]">Radius 0–5 km Gratis</span>
+            </h4>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Gratis biaya transportasi tenaga medis dalam radius 0–5 km dari pos DEKAT SEHAT. Area di luar radius tersebut dikenakan penyesuaian transport transparan <strong class="font-mono text-[#0A1628]">Rp 25.000 – Rp 75.000</strong>.
+            </p>
           </div>
 
-          <div class="bio-glass spotlight-card rounded-[28px] p-6 sm:p-7 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#1B64A7] to-[#2579C8] text-white flex items-center justify-center shrink-0 shadow-sm">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 0 0 2.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 0 0-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25Z" />
-              </svg>
-            </div>
-            <div class="space-y-1.5">
-              <h4 class="font-display font-bold text-[#081226] text-base tracking-tight">
-                Transparansi Dosis & Asesmen Medis
-              </h4>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                Khusus layanan <strong class="text-[#081226]">Suntik KB, Terapi Infus</strong>, serta pemberian obat/vitamin, estimasi biaya disesuaikan jenis obat, dosis, dan hasil <em class="not-italic font-semibold text-[#1B64A7]">clinical assessment</em> secara terbuka sebelum tindakan.
-              </p>
-            </div>
+          <div class="space-y-1.5">
+            <h4 class="font-display font-bold text-sm text-[#0A1628]">
+              Transparansi Dosis &amp; Asesmen Medis
+            </h4>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Khusus layanan Suntik KB, Terapi Infus, serta pemberian obat/vitamin, biaya disesuaikan jenis obat, dosis, dan hasil asesmen klinis secara terbuka sebelum tindakan dilakukan.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================== -->
-    <!-- 4. KEUNGGULAN — Editorial Numerals & Luminous Bio Cards  -->
+    <!-- 4. KEUNGGULAN — Open 4-Column Architectural Grid           -->
     <!-- ======================================================== -->
-    <section id="keunggulan" class="py-20 sm:py-24 relative scroll-reveal-section">
+    <section id="keunggulan" class="py-20 sm:py-24 bg-white border-t border-slate-900/[0.07] scroll-reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <span class="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#1B64A7] bg-[#EAF4FF] px-3.5 py-1.5 rounded-full">
-              03 / STANDAR KLINIS
-            </span>
-            <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#081226] tracking-[-0.025em] scroll-split-words">
-              Mengapa Memilih DEKAT SEHAT?
-            </h2>
-          </div>
-          <p class="text-[13px] sm:text-sm text-[#475569] max-w-md leading-relaxed">
-            Empat pilar jaminan mutu layanan medis rumah yang terukur, higienis, dan menjaga privasi keluarga Anda.
+        <div class="max-w-2xl space-y-2">
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0A1628] tracking-[-0.025em] scroll-split-words">
+            Standar Mutu DEKAT SEHAT
+          </h2>
+          <p class="text-[13px] sm:text-sm text-[#5B6B80]">
+            Empat komitmen klinis dalam setiap kunjungan perawat dan bidan ke rumah keluarga Anda.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div class="value-card bio-glass spotlight-card rounded-[30px] p-7 space-y-5 relative">
-            <span class="font-display text-5xl font-bold text-[#1B64A7]/[0.07] absolute top-4 right-6 select-none">01</span>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF4FF] to-[#E4FBF7] text-[#2FA395] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-              </svg>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-base tracking-tight">Tenaga Medis Ber-STR Aktif</h3>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                Ditangani langsung perawat & bidan berlisensi resmi yang komunikatif, sabar, dan berpengalaman.
-              </p>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+          <div class="value-card space-y-3">
+            <div class="w-8 h-[2px] bg-[#2FA395]"></div>
+            <h3 class="font-display font-bold text-[#0A1628] text-base">Tenaga Medis Ber-STR Aktif</h3>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Ditangani perawat &amp; bidan bersertifikat resmi yang komunikatif, sabar, dan berpengalaman klinis.
+            </p>
           </div>
 
-          <div class="value-card bio-glass spotlight-card rounded-[30px] p-7 space-y-5 relative">
-            <span class="font-display text-5xl font-bold text-[#1B64A7]/[0.07] absolute top-4 right-6 select-none">02</span>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF4FF] to-sky-100 text-[#1B64A7] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
-              </svg>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-base tracking-tight">100% Higienis & Sekali Pakai</h3>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                Semua jarum, selang infus, dan kasa dipastikan baru, tersegel steril, serta menerapkan pembuangan medis aman.
-              </p>
-            </div>
+          <div class="value-card space-y-3">
+            <div class="w-8 h-[2px] bg-[#1B64A7]"></div>
+            <h3 class="font-display font-bold text-[#0A1628] text-base">100% Higienis &amp; Sekali Pakai</h3>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Seluruh jarum suntik, selang infus, dan kasa dipastikan baru, tersegel steril, serta aman pembuangannya.
+            </p>
           </div>
 
-          <div class="value-card bio-glass spotlight-card rounded-[30px] p-7 space-y-5 relative">
-            <span class="font-display text-5xl font-bold text-[#1B64A7]/[0.07] absolute top-4 right-6 select-none">03</span>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#E4FBF7] to-teal-100 text-[#2FA395] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-              </svg>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-base tracking-tight">Hemat Waktu & Tenaga</h3>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                Pasien beristirahat nyaman di kamar sendiri. Tim kami datang membawa peralatan lengkap tepat sesuai jadwal.
-              </p>
-            </div>
+          <div class="value-card space-y-3">
+            <div class="w-8 h-[2px] bg-[#2FA395]"></div>
+            <h3 class="font-display font-bold text-[#0A1628] text-base">Hemat Waktu &amp; Tenaga</h3>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Pasien cukup beristirahat di rumah. Tim kami datang membawa peralatan medis lengkap tepat jadwal.
+            </p>
           </div>
 
-          <div class="value-card bio-glass spotlight-card rounded-[30px] p-7 space-y-5 relative">
-            <span class="font-display text-5xl font-bold text-[#1B64A7]/[0.07] absolute top-4 right-6 select-none">04</span>
-            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EAF4FF] to-[#E4FBF7] text-[#1B64A7] flex items-center justify-center">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
-              </svg>
-            </div>
-            <div class="space-y-2">
-              <h3 class="font-display font-bold text-[#081226] text-base tracking-tight">Privasi Terjaga Penuh</h3>
-              <p class="text-[12.5px] text-[#475569] leading-relaxed">
-                Nyaman untuk tindakan privat seperti suntik KB, rawat luka, dan perawatan bayi baru lahir di rumah.
-              </p>
-            </div>
+          <div class="value-card space-y-3">
+            <div class="w-8 h-[2px] bg-[#1B64A7]"></div>
+            <h3 class="font-display font-bold text-[#0A1628] text-base">Privasi Terjaga Penuh</h3>
+            <p class="text-[12.5px] text-[#5B6B80] leading-relaxed">
+              Nyaman untuk tindakan privat seperti suntik KB, perawatan luka, serta perawatan bayi baru lahir.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ======================================================== -->
-    <!-- 5. CARA PEMESANAN — Kinetic Step Flow (1 Single Line)    -->
+    <!-- 5. CARA PEMESANAN — Open Steps (Locked 1 Single Line)    -->
     <!-- ======================================================== -->
-    <section id="cara-pesan" class="py-20 sm:py-24 relative scroll-reveal-section">
+    <section id="cara-pesan" class="py-20 sm:py-24 bg-[#F8FAFC] border-t border-slate-900/[0.07] scroll-reveal-section">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="inline-flex items-center gap-2 font-mono text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#2FA395] bg-[#E4FBF7] px-3.5 py-1.5 rounded-full">
-            04 / ALUR LAYANAN
-          </span>
-          <h2 class="text-lg xs:text-xl sm:text-3xl md:text-4xl font-display font-bold text-[#081226] tracking-tight whitespace-nowrap scroll-split-words">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <h2 class="text-lg xs:text-xl sm:text-3xl md:text-4xl font-display font-bold text-[#0A1628] tracking-tight whitespace-nowrap scroll-split-words">
             Cara Pemesanan (3 Langkah Mudah)
           </h2>
-          <p class="text-[13px] sm:text-sm text-[#475569]">
+          <p class="text-[13px] sm:text-sm text-[#5B6B80]">
             Kurang dari 3 menit untuk menjadwalkan kedatangan tenaga medis ke rumah Anda.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
-          <!-- Step 01 -->
-          <div class="step-card bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 space-y-5 flex flex-col justify-between relative">
-            <span class="font-display text-6xl font-bold text-[#1B64A7]/[0.06] absolute top-5 right-7 select-none">01</span>
-            <div class="space-y-4">
-              <span class="inline-flex font-mono text-[11px] font-bold bg-gradient-to-r from-[#081226] to-[#1B64A7] text-white px-3.5 py-1.5 rounded-full">
-                STEP 01
-              </span>
-              <h3 class="font-display font-bold text-xl text-[#081226] tracking-tight">
-                Pilih Layanan & Keluhan
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed">
-                Pilih tindakan dari katalog web atau hubungi admin medis DEKAT SEHAT melalui WhatsApp untuk rekomendasi perawatan.
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-slate-900/[0.1] pt-10">
+          <div class="step-card space-y-3">
+            <span class="font-mono text-xs font-bold text-[#1B64A7] block">01</span>
+            <h3 class="font-display font-bold text-lg text-[#0A1628]">Pilih Layanan &amp; Keluhan</h3>
+            <p class="text-[13px] text-[#5B6B80] leading-relaxed">
+              Pilih tindakan dari katalog web atau hubungi admin medis DEKAT SEHAT melalui WhatsApp untuk konsultasi.
+            </p>
+          </div>
+
+          <div class="step-card space-y-3">
+            <span class="font-mono text-xs font-bold text-[#2FA395] block">02</span>
+            <h3 class="font-display font-bold text-lg text-[#0A1628]">Tentukan Jadwal &amp; Alamat</h3>
+            <p class="text-[13px] text-[#5B6B80] leading-relaxed">
+              Lengkapi alamat rumah beserta jam kunjungan pilihan Anda mulai pagi, siang, sore, hingga malam hari.
+            </p>
+          </div>
+
+          <div class="step-card space-y-3">
+            <span class="font-mono text-xs font-bold text-[#0A1628] block">03</span>
+            <h3 class="font-display font-bold text-lg text-[#0A1628]">Tim Medis Meluncur</h3>
+            <p class="text-[13px] text-[#5B6B80] leading-relaxed">
+              Perawat atau bidan resmi tiba tepat jadwal, melaksanakan tindakan steril, dan mendokumentasikan TTV.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================== -->
+    <!-- 6. UNIFIED SPLIT BOOKING & CONSULTATION SECTION          -->
+    <!-- ======================================================== -->
+    <section id="kontak" class="py-20 sm:py-24 bg-white border-t border-slate-900/[0.07] scroll-mt-16 scroll-reveal-section">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: Editorial Consultation Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="space-y-3">
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#0A1628] leading-[1.18] tracking-[-0.025em] scroll-split-words">
+                Jadwalkan Kunjungan Medis Hari Ini
+              </h2>
+              <p class="text-[13.5px] text-[#5B6B80] leading-relaxed">
+                Pemesanan tanpa registrasi akun. Isi formulir di samping untuk memperoleh ID Booking unik (<span class="font-mono text-[#1B64A7] font-semibold">HC-YYYYMM-XXX</span>) dan konfirmasi instan.
               </p>
             </div>
-            <div class="pt-3 border-t border-[#1B64A7]/10">
+
+            <div class="divide-y divide-slate-900/[0.08] border-y border-slate-900/[0.08] text-xs">
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <span class="text-[#5B6B80]">Area Layanan</span>
+                <span class="font-semibold text-[#0A1628] text-right">{settings.coverageAreaText || 'Depok & Jakarta Selatan'}</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <span class="text-[#5B6B80]">Jam Operasional</span>
+                <span class="font-mono font-semibold text-[#0A1628]">{settings.serviceHours || '06:00 - 22:00 WIB'}</span>
+              </div>
+              <div class="py-3.5 flex items-center justify-between gap-4">
+                <span class="text-[#5B6B80]">Hotline WhatsApp</span>
+                <span class="font-mono font-semibold text-[#1B64A7]">{settings.hotline}</span>
+              </div>
+            </div>
+
+            <div class="pt-1">
               <a
                 href={defaultWaUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1B64A7] hover:text-[#2FA395] transition-colors"
+                class="inline-flex items-center gap-2 text-xs font-semibold text-[#1B64A7] hover:text-[#0A1628] transition-colors"
               >
-                <span>Mulai Chat Admin</span>
+                <span>Atau konsultasi langsung via WhatsApp</span>
                 <span>&rarr;</span>
               </a>
             </div>
           </div>
 
-          <!-- Step 02 -->
-          <div class="step-card bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 space-y-5 flex flex-col justify-between relative">
-            <span class="font-display text-6xl font-bold text-[#1B64A7]/[0.06] absolute top-5 right-7 select-none">02</span>
-            <div class="space-y-4">
-              <span class="inline-flex font-mono text-[11px] font-bold bg-gradient-to-r from-[#1B64A7] to-[#2579C8] text-white px-3.5 py-1.5 rounded-full">
-                STEP 02
-              </span>
-              <h3 class="font-display font-bold text-xl text-[#081226] tracking-tight">
-                Tentukan Jadwal & Alamat
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed">
-                Kirimkan alamat lengkap rumah beserta jam kedatangan pilihan Anda mulai pagi hingga malam hari.
-              </p>
-            </div>
-            <div class="pt-3 border-t border-[#1B64A7]/10">
-              <span class="font-mono text-[11px] font-semibold text-[#1B64A7]">
-                Konfirmasi ID Booking Instan
-              </span>
-            </div>
-          </div>
-
-          <!-- Step 03 -->
-          <div class="step-card bio-glass spotlight-card rounded-[32px] p-7 sm:p-8 space-y-5 flex flex-col justify-between relative">
-            <span class="font-display text-6xl font-bold text-[#2FA395]/[0.08] absolute top-5 right-7 select-none">03</span>
-            <div class="space-y-4">
-              <span class="inline-flex font-mono text-[11px] font-bold bg-gradient-to-r from-[#2FA395] to-[#2DD4BF] text-[#071426] px-3.5 py-1.5 rounded-full">
-                STEP 03
-              </span>
-              <h3 class="font-display font-bold text-xl text-[#081226] tracking-tight">
-                Tim Medis Meluncur
-              </h3>
-              <p class="text-[13px] text-[#475569] leading-relaxed">
-                Perawat atau bidan resmi tiba tepat jadwal, menjalankan tindakan steril, dan mencatat hasil rekam vital (TTV).
-              </p>
-            </div>
-            <div class="pt-3 border-t border-[#2FA395]/15">
-              <span class="font-mono text-[11px] font-semibold text-[#2FA395]">
-                Pelacakan Real-Time Aktif
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- 6. CLOSING CTA BANNER — Cyber-Ocean Luminous Aurora      -->
-    <!-- ======================================================== -->
-    <section id="jadwalkan" class="py-10 relative scroll-reveal-section">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bio-glass-dark rounded-[36px] p-8 sm:p-12 lg:p-14 relative overflow-hidden text-white">
-          <div class="absolute inset-0 neo-grid-dark opacity-60 pointer-events-none"></div>
-          <div
-            class="animate-aura-a absolute -top-20 -right-12 w-72 h-72 rounded-full blur-3xl pointer-events-none opacity-30"
-            style="background: radial-gradient(circle, #2DD4BF 0%, transparent 70%);"
-          ></div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-            <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
-              <span class="inline-flex items-center gap-2 bg-white/[0.08] border border-white/15 text-[#2DD4BF] font-mono text-[10px] font-bold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]"></span>
-                PRIORITAS KESEHATAN KELUARGA
-              </span>
-              <h2 class="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold text-white leading-[1.16] tracking-[-0.025em] scroll-split-words">
-                Kesehatan Anda & Keluarga Adalah Prioritas Utama
-              </h2>
-              <p class="text-[13px] sm:text-sm text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Jangan tunda penanganan saat tubuh mulai memberi sinyal. Hubungi admin <strong class="text-white">DEKAT SEHAT</strong> sekarang untuk jadwal kunjungan hari ini.
-              </p>
-
-              <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                <a
-                  href={defaultWaUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 btn-genz font-semibold px-7 py-4 rounded-full text-[13px]"
-                >
-                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
-                  </svg>
-                  <span>Chat Admin WhatsApp</span>
-                </a>
-
-                <a
-                  href="#kontak"
-                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-4 rounded-full text-[13px] border border-white/20 transition-all"
-                >
-                  <span>Isi Formulir Web</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Right Zone Card -->
-            <div class="lg:col-span-4">
-              <div class="bg-white/[0.06] backdrop-blur-md rounded-[26px] p-6 border border-white/15 space-y-4">
-                <div class="flex items-center justify-between">
-                  <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-[#2DD4BF] font-bold">ZONA LAYANAN</span>
-                  <span class="relative w-2 h-2 rounded-full bg-[#2DD4BF] live-dot"></span>
+          <!-- Right: ONE Clean Architectural Booking Form Panel -->
+          <div class="lg:col-span-7">
+            <div class="bg-[#F8FAFC] border border-slate-900/[0.08] rounded-2xl p-6 sm:p-8">
+              <form id="form-embedded-booking" class="space-y-4">
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                    Paket Layanan Medis *
+                  </label>
+                  <select
+                    id="emb-service-id"
+                    name="serviceId"
+                    required
+                    class="w-full editorial-input rounded-xl px-4 py-3 text-xs font-medium"
+                  >
+                    {services.map((s) => (
+                      <option value={s.id} data-price={s.price} data-prefix={s.pricePrefix || ''}>
+                        {s.name} — {s.price === 0 ? 'GRATIS (FREE)' : `${s.pricePrefix || ''}Rp ${s.price.toLocaleString('id-ID')}`} ({s.category})
+                      </option>
+                    ))}
+                  </select>
                 </div>
-                <p class="text-[13px] text-white font-medium leading-relaxed">
-                  {settings.coverageAreaText || 'Melayani area Depok, Jakarta Selatan, dan sekitarnya'}
-                </p>
-                <div class="pt-3 border-t border-white/15 flex items-center justify-between text-[11px]">
-                  <span class="text-slate-300 font-mono uppercase">Operasional</span>
-                  <span class="font-mono font-semibold text-[#2DD4BF]">{settings.serviceHours || '06:00 - 22:00 WIB'}</span>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                      Nama Lengkap Pasien *
+                    </label>
+                    <input
+                      type="text"
+                      name="patientName"
+                      required
+                      placeholder="Masukkan nama lengkap pasien"
+                      class="w-full editorial-input rounded-xl px-4 py-3 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                      Usia (Tahun)
+                    </label>
+                    <input
+                      type="number"
+                      name="patientAge"
+                      placeholder="60"
+                      class="w-full editorial-input rounded-xl px-4 py-3 text-xs font-mono"
+                    />
+                  </div>
                 </div>
-              </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                    Nomor WhatsApp Pasien / Keluarga *
+                  </label>
+                  <input
+                    type="tel"
+                    name="patientPhone"
+                    required
+                    placeholder="Contoh: 081234567890"
+                    class="w-full editorial-input rounded-xl px-4 py-3 text-xs font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                    Alamat Lengkap Rumah *
+                  </label>
+                  <textarea
+                    name="patientAddress"
+                    required
+                    rows="2"
+                    placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan..."
+                    class="w-full editorial-input rounded-xl px-4 py-3 text-xs"
+                  ></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                    Patokan Lokasi Rumah
+                  </label>
+                  <input
+                    type="text"
+                    name="landmark"
+                    placeholder="Contoh: Seberang Masjid Al-Ikhlas"
+                    class="w-full editorial-input rounded-xl px-4 py-3 text-xs"
+                  />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                      Tanggal Kunjungan *
+                    </label>
+                    <input
+                      type="date"
+                      name="bookingDate"
+                      id="emb-booking-date"
+                      required
+                      class="w-full editorial-input rounded-xl px-4 py-3 text-xs font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                      Jam Kedatangan *
+                    </label>
+                    <select
+                      name="bookingTime"
+                      required
+                      class="w-full editorial-input rounded-xl px-4 py-3 text-xs"
+                    >
+                      <option value="08:00 WIB">Pagi (08:00 WIB)</option>
+                      <option value="10:00 WIB">Pagi (10:00 WIB)</option>
+                      <option value="13:00 WIB">Siang (13:00 WIB)</option>
+                      <option value="15:30 WIB">Sore (15:30 WIB)</option>
+                      <option value="19:00 WIB">Malam (19:00 WIB)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1.5">
+                    Catatan Keluhan / Instruksi Medis
+                  </label>
+                  <input
+                    type="text"
+                    name="medicalNotes"
+                    placeholder="Contoh: Demam hari ke-2, butuh infus pemulihan"
+                    class="w-full editorial-input rounded-xl px-4 py-3 text-xs"
+                  />
+                </div>
+
+                <div class="pt-2 space-y-2.5">
+                  <button
+                    type="submit"
+                    class="w-full bg-[#0A1628] hover:bg-[#1B64A7] text-white font-semibold py-3.5 rounded-xl text-xs transition-colors flex items-center justify-center gap-2"
+                  >
+                    <span>Kirim Pesanan Kunjungan</span>
+                    <span>&rarr;</span>
+                  </button>
+                  <p class="text-[11px] text-center text-[#5B6B80]">
+                    Data pribadi dan rekam medis pasien terjaga kerahasiaannya.
+                  </p>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -879,191 +708,7 @@ const marqueeItems = [
     </section>
 
     <!-- ======================================================== -->
-    <!-- 7. FAST BOOKING FORM — Neo-Seoul Liquid Bio-Glass Card   -->
-    <!-- ======================================================== -->
-    <section id="kontak" class="py-20 sm:py-24 relative scroll-mt-16 scroll-reveal-section">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bio-glass rounded-[36px] p-6 sm:p-10 lg:p-12 space-y-8">
-          <div class="text-center max-w-2xl mx-auto space-y-3">
-            <div class="inline-flex items-center gap-2 bg-[#EAF4FF] border border-[#1B64A7]/15 text-[#1B64A7] font-mono text-[10px] font-bold uppercase tracking-[0.16em] px-4 py-1.5 rounded-full">
-              <span class="relative w-2 h-2 rounded-full bg-[#2FA395] live-dot"></span>
-              <span>FAST BOOKING — TANPA REGISTRASI AKUN</span>
-            </div>
-
-            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#081226] tracking-[-0.025em] scroll-split-words">
-              Pesan Kunjungan Medis ke Rumah
-            </h2>
-
-            <p class="text-[13px] text-[#475569] leading-relaxed">
-              Isi formulir singkat berikut untuk memperoleh ID Booking unik (<span class="font-mono text-[#1B64A7] font-semibold">HC-YYYYMM-XXX</span>) dan konfirmasi instan.
-            </p>
-
-            <div class="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-[#475569] font-medium">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#2FA395]"></span>
-                Konfirmasi WhatsApp Otomatis
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#1B64A7]"></span>
-                Perawat & Bidan Ber-STR
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#2DD4BF]"></span>
-                Lacak Status Real-Time
-              </span>
-            </div>
-          </div>
-
-          <form id="form-embedded-booking" class="space-y-5">
-            <div>
-              <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                Paket Layanan Medis *
-              </label>
-              <select
-                id="emb-service-id"
-                name="serviceId"
-                required
-                class="w-full neo-input rounded-2xl px-4 py-3 text-[13px] font-medium"
-              >
-                {services.map((s) => (
-                  <option value={s.id} data-price={s.price} data-prefix={s.pricePrefix || ''}>
-                    {s.name} — {s.price === 0 ? 'GRATIS (FREE)' : `${s.pricePrefix || ''}Rp ${s.price.toLocaleString('id-ID')}`} ({s.category})
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div class="sm:col-span-2">
-                <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                  Nama Lengkap Pasien *
-                </label>
-                <input
-                  type="text"
-                  name="patientName"
-                  required
-                  placeholder="Masukkan nama lengkap pasien"
-                  class="w-full neo-input rounded-2xl px-4 py-3 text-[13px]"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                  Usia (Tahun)
-                </label>
-                <input
-                  type="number"
-                  name="patientAge"
-                  placeholder="60"
-                  class="w-full neo-input rounded-2xl px-4 py-3 text-[13px] font-mono"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                Nomor WhatsApp Pasien / Keluarga *
-              </label>
-              <input
-                type="tel"
-                name="patientPhone"
-                required
-                placeholder="Contoh: 081234567890"
-                class="w-full neo-input rounded-2xl px-4 py-3 text-[13px] font-mono"
-              />
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                Alamat Lengkap Rumah *
-              </label>
-              <textarea
-                name="patientAddress"
-                required
-                rows="2"
-                placeholder="Jalan, nomor rumah, RT/RW, kelurahan, kecamatan..."
-                class="w-full neo-input rounded-2xl px-4 py-3 text-[13px]"
-              ></textarea>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                Patokan Lokasi Rumah
-              </label>
-              <input
-                type="text"
-                name="landmark"
-                placeholder="Contoh: Seberang Masjid Al-Ikhlas, pagar warna abu-abu"
-                class="w-full neo-input rounded-2xl px-4 py-3 text-[13px]"
-              />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                  Tanggal Kunjungan *
-                </label>
-                <input
-                  type="date"
-                  name="bookingDate"
-                  id="emb-booking-date"
-                  required
-                  class="w-full neo-input rounded-2xl px-4 py-3 text-[13px] font-mono"
-                />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                  Jam Kedatangan *
-                </label>
-                <select
-                  name="bookingTime"
-                  required
-                  class="w-full neo-input rounded-2xl px-4 py-3 text-[13px]"
-                >
-                  <option value="08:00 WIB">Pagi (08:00 WIB)</option>
-                  <option value="10:00 WIB">Pagi (10:00 WIB)</option>
-                  <option value="13:00 WIB">Siang (13:00 WIB)</option>
-                  <option value="15:30 WIB">Sore (15:30 WIB)</option>
-                  <option value="19:00 WIB">Malam (19:00 WIB)</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1.5">
-                Catatan Keluhan / Instruksi Medis
-              </label>
-              <input
-                type="text"
-                name="medicalNotes"
-                placeholder="Contoh: Demam hari ke-2, butuh infus pemulihan"
-                class="w-full neo-input rounded-2xl px-4 py-3 text-[13px]"
-              />
-            </div>
-
-            <div class="pt-3 space-y-3">
-              <button
-                type="submit"
-                class="w-full btn-genz font-semibold py-4 rounded-2xl text-[13.5px] flex items-center justify-center gap-2"
-              >
-                <span>Kirim Pesanan Kunjungan Sekarang</span>
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-                </svg>
-              </button>
-              <p class="text-[11px] text-center text-[#7C8BA1] flex items-center justify-center gap-1.5">
-                <svg class="w-3.5 h-3.5 text-[#2FA395] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
-                </svg>
-                <span>Data pribadi & rekam medis pasien terjaga kerahasiaannya sesuai etika profesi kesehatan.</span>
-              </p>
-            </div>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================== -->
-    <!-- FLOATING WHATSAPP GLASS-GLOW DOCK PILL                   -->
+    <!-- FLOATING WHATSAPP — Pure Simple WA Icon Only (No Text)   -->
     <!-- ======================================================== -->
     <div
       id="floating-wa-container"
@@ -1074,16 +719,13 @@ const marqueeItems = [
         href={defaultWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="group flex items-center gap-2.5 bio-glass-dark hover:scale-105 active:scale-95 text-white px-4 py-3 rounded-full shadow-genz-glow transition-all duration-300"
-        title="Konsultasi Langsung via WhatsApp"
+        class="w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all"
+        title="Chat WhatsApp Admin"
+        aria-label="Chat WhatsApp Admin"
       >
-        <span class="relative w-2.5 h-2.5 rounded-full bg-[#25D366] live-dot shrink-0"></span>
-        <svg class="w-4.5 h-4.5 fill-current text-[#25D366] group-hover:text-[#2DD4BF] transition-colors" viewBox="0 0 24 24">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24">
           <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z" />
         </svg>
-        <span class="hidden sm:inline font-semibold text-xs tracking-tight">
-          Konsultasi WA
-        </span>
       </a>
     </div>
   </main>
@@ -1091,18 +733,13 @@ const marqueeItems = [
   <Footer />
 
   <!-- ======================================================== -->
-  <!-- MODAL 1: FAST BOOKING (Liquid Bio-Glass Modal)           -->
+  <!-- MODAL 1: FAST BOOKING (Clean Architectural Modal)        -->
   <!-- ======================================================== -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-xl w-full border border-white shadow-2xl overflow-hidden my-8" data-lenis-prevent>
-      <div class="px-6 py-5 border-b border-[#1B64A7]/10 flex items-center justify-between bg-gradient-to-r from-[#EAF4FF]/70 to-[#E4FBF7]/70">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">
-            INSTANT DISPATCH
-          </span>
-          <h3 class="font-display font-bold text-lg text-[#081226] tracking-tight mt-0.5">Pesan Kunjungan Nakes</h3>
-        </div>
-        <button type="button" id="btn-close-booking" class="w-9 h-9 rounded-full bg-white hover:bg-[#EAF4FF] text-[#475569] hover:text-[#1B64A7] flex items-center justify-center transition-colors shadow-sm">
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#081526]/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-slate-900/[0.1] shadow-2xl overflow-hidden my-8" data-lenis-prevent>
+      <div class="px-6 py-4 border-b border-slate-900/[0.08] flex items-center justify-between bg-[#F8FAFC]">
+        <h3 class="font-display font-bold text-base text-[#0A1628]">Pesan Kunjungan Nakes</h3>
+        <button type="button" id="btn-close-booking" class="w-8 h-8 rounded-lg hover:bg-slate-200/60 text-[#5B6B80] hover:text-[#0A1628] flex items-center justify-center transition-colors">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -1111,10 +748,10 @@ const marqueeItems = [
 
       <form id="form-booking" class="p-6 space-y-4">
         <div>
-          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">
+          <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">
             Paket Layanan Medis *
           </label>
-          <select id="input-service-id" name="serviceId" required class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-medium">
+          <select id="input-service-id" name="serviceId" required class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs font-medium">
             {services.map((s) => (
               <option value={s.id} data-price={s.price} data-prefix={s.pricePrefix || ''}>
                 {s.name} — {s.price === 0 ? 'GRATIS (FREE)' : `${s.pricePrefix || ''}Rp ${s.price.toLocaleString('id-ID')}`} ({s.category})
@@ -1125,38 +762,38 @@ const marqueeItems = [
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div class="sm:col-span-2">
-            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Nama Pasien *</label>
-            <input type="text" name="patientName" required placeholder="Nama lengkap pasien" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
+            <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Nama Pasien *</label>
+            <input type="text" name="patientName" required placeholder="Nama lengkap pasien" class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Usia</label>
-            <input type="number" name="patientAge" placeholder="55" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-mono" />
+            <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Usia</label>
+            <input type="number" name="patientAge" placeholder="55" class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs font-mono" />
           </div>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
-          <input type="tel" name="patientPhone" required placeholder="081234567890" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-mono" />
+          <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Nomor WhatsApp *</label>
+          <input type="tel" name="patientPhone" required placeholder="081234567890" class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs font-mono" />
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Alamat Lengkap Rumah *</label>
-          <textarea name="patientAddress" required rows="2" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..." class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs"></textarea>
+          <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Alamat Lengkap Rumah *</label>
+          <textarea name="patientAddress" required rows="2" placeholder="Nama jalan, nomor rumah, kelurahan, kecamatan..." class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs"></textarea>
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Patokan Rumah</label>
-          <input type="text" name="landmark" placeholder="Contoh: Depan masjid Al-Ikhlas" class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Patokan Rumah</label>
+          <input type="text" name="landmark" placeholder="Contoh: Depan masjid Al-Ikhlas" class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Tanggal Kunjungan *</label>
-            <input type="date" name="bookingDate" id="input-booking-date" required class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs font-mono" />
+            <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Tanggal Kunjungan *</label>
+            <input type="date" name="bookingDate" id="input-booking-date" required class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs font-mono" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Jam Kunjungan *</label>
-            <select name="bookingTime" required class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs">
+            <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Jam Kunjungan *</label>
+            <select name="bookingTime" required class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs">
               <option value="08:00 WIB">Pagi (08:00 WIB)</option>
               <option value="10:00 WIB">Pagi (10:00 WIB)</option>
               <option value="13:00 WIB">Siang (13:00 WIB)</option>
@@ -1167,20 +804,20 @@ const marqueeItems = [
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-[#475569] uppercase tracking-wider mb-1">Keluhan / Catatan Medis</label>
-          <input type="text" name="medicalNotes" placeholder="Keluhan medis yang perlu ditangani..." class="w-full neo-input rounded-2xl px-3.5 py-2.5 text-xs" />
+          <label class="block text-[11px] font-semibold text-[#5B6B80] uppercase tracking-wider mb-1">Keluhan / Catatan Medis</label>
+          <input type="text" name="medicalNotes" placeholder="Keluhan medis yang perlu ditangani..." class="w-full editorial-input rounded-xl px-3.5 py-2.5 text-xs" />
         </div>
 
-        <div class="bg-gradient-to-r from-[#EAF4FF] to-[#E4FBF7] border border-[#1B64A7]/15 rounded-2xl p-4 flex items-center justify-between">
-          <span class="text-xs text-[#475569] font-medium">Estimasi Biaya Tindakan</span>
-          <p id="label-estimated-price" class="font-display text-lg font-bold neo-gradient-text tabular-nums">Rp 200.000</p>
+        <div class="bg-[#F8FAFC] border border-slate-900/[0.08] rounded-xl p-3.5 flex items-center justify-between">
+          <span class="text-xs text-[#5B6B80] font-medium">Estimasi Biaya Tindakan</span>
+          <p id="label-estimated-price" class="font-mono text-base font-bold text-[#1B64A7] tabular-nums">Rp 200.000</p>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-2.5">
-          <button type="button" id="btn-cancel-booking" class="px-5 py-2.5 rounded-full text-xs font-semibold text-[#475569] hover:bg-[#EAF4FF] transition-colors">
+          <button type="button" id="btn-cancel-booking" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#5B6B80] hover:bg-slate-100 transition-colors">
             Batal
           </button>
-          <button type="submit" id="btn-submit-booking" class="btn-genz font-semibold px-6 py-2.5 rounded-full text-xs">
+          <button type="submit" id="btn-submit-booking" class="bg-[#0A1628] hover:bg-[#1B64A7] text-white font-semibold px-5 py-2.5 rounded-xl text-xs transition-colors">
             Konfirmasi Reservasi
           </button>
         </div>
@@ -1191,78 +828,72 @@ const marqueeItems = [
   <!-- ======================================================== -->
   <!-- MODAL 2: SUKSES BOOKING                                  -->
   <!-- ======================================================== -->
-  <div id="success-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-lg w-full border border-white shadow-2xl p-6 sm:p-8 space-y-6 text-center relative" data-lenis-prevent>
-      <button type="button" id="btn-close-success" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#F3F7FC] hover:bg-[#EAF4FF] text-[#475569] flex items-center justify-center transition-colors">
+  <div id="success-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#081526]/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-lg w-full border border-slate-900/[0.1] shadow-2xl p-6 sm:p-8 space-y-6 text-center relative" data-lenis-prevent>
+      <button type="button" id="btn-close-success" class="absolute top-4 right-4 w-8 h-8 rounded-lg hover:bg-slate-100 text-[#5B6B80] flex items-center justify-center transition-colors">
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
         </svg>
       </button>
 
-      <div class="w-16 h-16 bg-gradient-to-br from-[#2FA395] to-[#2DD4BF] text-white rounded-3xl flex items-center justify-center mx-auto shadow-genz-glow">
-        <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4">
+      <div class="w-12 h-12 bg-[#2FA395]/10 text-[#2FA395] rounded-xl flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
           <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
         </svg>
       </div>
 
       <div class="space-y-1">
-        <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">RESERVASI TERCATAT</span>
-        <h3 class="font-display text-xl font-bold text-[#081226] tracking-tight">Pesanan Kunjungan Berhasil!</h3>
-        <p class="text-xs text-[#475569]">Kode booking Anda telah terbit dan langsung masuk ke antrean sistem.</p>
+        <h3 class="font-display text-xl font-bold text-[#0A1628]">Pesanan Kunjungan Berhasil</h3>
+        <p class="text-xs text-[#5B6B80]">Kode booking Anda telah tercatat aman di sistem.</p>
       </div>
 
-      <div class="bg-[#F3F7FC] border border-[#1B64A7]/10 rounded-2xl p-4 text-left space-y-2.5 text-xs">
-        <div class="flex justify-between items-center border-b border-[#1B64A7]/10 pb-2.5">
-          <span class="text-[#475569]">ID Booking</span>
+      <div class="bg-[#F8FAFC] border border-slate-900/[0.08] rounded-xl p-4 text-left space-y-2.5 text-xs">
+        <div class="flex justify-between items-center border-b border-slate-900/[0.07] pb-2.5">
+          <span class="text-[#5B6B80]">ID Booking</span>
           <span id="succ-booking-id" class="font-mono font-bold text-[#1B64A7] text-sm">HC-XXXX</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-[#475569]">Nama Pasien</span>
-          <span id="succ-patient-name" class="font-semibold text-[#081226]">-</span>
+          <span class="text-[#5B6B80]">Nama Pasien</span>
+          <span id="succ-patient-name" class="font-semibold text-[#0A1628]">-</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-[#475569]">Paket Layanan</span>
-          <span id="succ-service-name" class="font-semibold text-[#081226]">-</span>
+          <span class="text-[#5B6B80]">Paket Layanan</span>
+          <span id="succ-service-name" class="font-semibold text-[#0A1628]">-</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-[#475569]">Waktu Kunjungan</span>
-          <span id="succ-schedule" class="font-mono font-semibold text-[#081226]">-</span>
+          <span class="text-[#5B6B80]">Waktu Kunjungan</span>
+          <span id="succ-schedule" class="font-mono font-semibold text-[#0A1628]">-</span>
         </div>
       </div>
 
-      <div class="space-y-2.5 pt-1">
+      <div class="space-y-2 pt-1">
         <a
           id="btn-whatsapp-confirm"
           href="#"
           target="_blank"
-          class="w-full inline-flex items-center justify-center gap-2 btn-genz font-semibold py-3.5 px-4 rounded-full text-xs"
+          class="w-full inline-flex items-center justify-center gap-2 bg-[#1B64A7] hover:bg-[#134B80] text-white font-semibold py-3 px-4 rounded-xl text-xs transition-colors"
         >
           Kirim Rincian ke WhatsApp Admin
         </a>
         <button
           type="button"
           id="btn-succ-lacak"
-          class="w-full bg-[#EAF4FF] hover:bg-[#DCEEFF] text-[#1B64A7] font-semibold py-3 px-4 rounded-full text-xs transition-colors"
+          class="w-full bg-slate-100 hover:bg-slate-200 text-[#0A1628] font-semibold py-3 px-4 rounded-xl text-xs transition-colors"
         >
-          Lihat & Lacak Status Reservasi Ini
+          Lihat &amp; Lacak Status Reservasi Ini
         </button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================== -->
-  <!-- MODAL 3: PELACAKAN MANDIRI (Telemetry Status Tracker)    -->
+  <!-- MODAL 3: PELACAKAN MANDIRI (Clean Status Tracker)        -->
   <!-- ======================================================== -->
-  <div id="tracking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#071426]/65 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
-    <div class="bg-white/95 backdrop-blur-2xl rounded-[32px] max-w-xl w-full border border-white shadow-2xl overflow-hidden my-8" data-lenis-prevent>
-      <div class="px-6 py-5 border-b border-[#1B64A7]/10 flex items-center justify-between bg-gradient-to-r from-[#EAF4FF]/70 to-[#E4FBF7]/70">
-        <div>
-          <span class="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#2FA395] block">
-            LIVE CARE TRACKER
-          </span>
-          <h3 class="font-display font-bold text-lg text-[#081226] tracking-tight mt-0.5">Pelacakan Status Reservasi</h3>
-        </div>
-        <button type="button" id="btn-close-tracking" class="w-9 h-9 rounded-full bg-white hover:bg-[#EAF4FF] text-[#475569] hover:text-[#1B64A7] flex items-center justify-center transition-colors shadow-sm">
+  <div id="tracking-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-[#081526]/60 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-2xl max-w-xl w-full border border-slate-900/[0.1] shadow-2xl overflow-hidden my-8" data-lenis-prevent>
+      <div class="px-6 py-4 border-b border-slate-900/[0.08] flex items-center justify-between bg-[#F8FAFC]">
+        <h3 class="font-display font-bold text-base text-[#0A1628]">Pelacakan Status Reservasi</h3>
+        <button type="button" id="btn-close-tracking" class="w-8 h-8 rounded-lg hover:bg-slate-200/60 text-[#5B6B80] hover:text-[#0A1628] flex items-center justify-center transition-colors">
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
           </svg>
@@ -1275,19 +906,19 @@ const marqueeItems = [
             type="text"
             id="input-track-query"
             placeholder="Kode Booking (HC-...) atau Nomor WA"
-            class="flex-1 neo-input rounded-full px-4 py-3 text-xs font-mono"
+            class="flex-1 editorial-input rounded-xl px-4 py-2.5 text-xs font-mono"
           />
           <button
             type="button"
             id="btn-do-track"
-            class="btn-genz font-semibold px-6 py-3 rounded-full text-xs shrink-0"
+            class="bg-[#0A1628] hover:bg-[#1B64A7] text-white font-semibold px-5 py-2.5 rounded-xl text-xs shrink-0 transition-colors"
           >
             Lacak
           </button>
         </div>
 
         <div id="track-result-container" class="hidden space-y-4"></div>
-        <div id="track-empty-container" class="hidden text-center py-8 bg-[#F3F7FC] rounded-2xl border border-[#1B64A7]/10 text-[#475569] text-xs px-4">
+        <div id="track-empty-container" class="hidden text-center py-8 bg-[#F8FAFC] rounded-xl border border-slate-900/[0.08] text-[#5B6B80] text-xs px-4">
           Data reservasi tidak ditemukan. Pastikan kode booking atau nomor WhatsApp Anda sudah sesuai.
         </div>
       </div>
@@ -1299,16 +930,15 @@ const marqueeItems = [
   import Lenis from 'lenis';
   import gsap from 'gsap';
   import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  import { animate, inView, hover } from 'motion';
+  import { animate, inView } from 'motion';
 
-  // 1. Inisialisasi Lenis Smooth Scroll
+  // 1. Lenis Smooth Scroll
   const lenis = new Lenis({
-    duration: 1.15,
+    duration: 1.1,
     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     smoothWheel: true,
   });
 
-  // Sinkronisasi Lenis dengan GSAP ScrollTrigger
   gsap.registerPlugin(ScrollTrigger);
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((time) => {
@@ -1316,16 +946,7 @@ const marqueeItems = [
   });
   gsap.ticker.lagSmoothing(0);
 
-  // Interactive Cursor Spotlight Glow Tracker
-  document.querySelectorAll<HTMLElement>('.spotlight-card').forEach((card) => {
-    card.addEventListener('pointermove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-    });
-  });
-
-  // 2. GSAP ScrollTrigger Judul Muncul Per Kata
+  // 2. GSAP ScrollTrigger Word Reveal
   function initScrollWordReveal() {
     const headings = document.querySelectorAll('.scroll-split-words');
 
@@ -1368,12 +989,12 @@ const marqueeItems = [
 
       gsap.fromTo(
         wordTokens,
-        { y: 14, opacity: 0 },
+        { y: 12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.48,
-          stagger: 0.025,
+          duration: 0.45,
+          stagger: 0.022,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: heading,
@@ -1386,43 +1007,22 @@ const marqueeItems = [
     });
   }
 
-  // 3. Motion untuk Animasi Masuk Card dan Bouncy Hover Physics
-  function initMotionCardAnimations() {
+  // 3. Subtle Entrance Motion (No Restless Bouncing)
+  function initMotionEntrance() {
     inView('.pain-card', (info) => {
-      animate(info.target, { opacity: [0, 1], y: [22, 0] }, { duration: 0.5, easing: [0.16, 1, 0.3, 1] });
+      animate(info.target, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, easing: [0.16, 1, 0.3, 1] });
     });
 
     inView('.service-card', (info) => {
-      animate(info.target, { opacity: [0, 1], y: [24, 0] }, { duration: 0.52, easing: [0.16, 1, 0.3, 1] });
+      animate(info.target, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, easing: [0.16, 1, 0.3, 1] });
     });
 
     inView('.value-card', (info) => {
-      animate(info.target, { opacity: [0, 1], y: [20, 0] }, { duration: 0.48, easing: [0.16, 1, 0.3, 1] });
+      animate(info.target, { opacity: [0, 1], y: [12, 0] }, { duration: 0.42, easing: [0.16, 1, 0.3, 1] });
     });
 
     inView('.step-card', (info) => {
-      animate(info.target, { opacity: [0, 1], y: [22, 0] }, { duration: 0.5, easing: [0.16, 1, 0.3, 1] });
-    });
-
-    hover('.service-card', (element) => {
-      animate(element, { y: -6, scale: 1.01 }, { type: 'spring', stiffness: 360, damping: 24 });
-      const numPill = element.querySelector('.service-num-pill');
-      if (numPill) {
-        animate(numPill, { scale: 1.15, rotate: 6 }, { type: 'spring', stiffness: 400, damping: 20 });
-      }
-      return () => {
-        animate(element, { y: 0, scale: 1 }, { type: 'spring', stiffness: 360, damping: 24 });
-        if (numPill) {
-          animate(numPill, { scale: 1, rotate: 0 }, { type: 'spring', stiffness: 400, damping: 20 });
-        }
-      };
-    });
-
-    hover('.pain-card', (element) => {
-      animate(element, { y: -5 }, { type: 'spring', stiffness: 360, damping: 25 });
-      return () => {
-        animate(element, { y: 0 }, { type: 'spring', stiffness: 360, damping: 25 });
-      };
+      animate(info.target, { opacity: [0, 1], y: [14, 0] }, { duration: 0.45, easing: [0.16, 1, 0.3, 1] });
     });
   }
 
@@ -1443,7 +1043,7 @@ const marqueeItems = [
       const counter = { val: 0 };
       gsap.to(counter, {
         val: targetNum,
-        duration: 1.5,
+        duration: 1.4,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: el,
@@ -1465,11 +1065,11 @@ const marqueeItems = [
     sections.forEach((sec) => {
       gsap.fromTo(
         sec,
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 18 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.72,
+          duration: 0.65,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sec,
@@ -1481,7 +1081,7 @@ const marqueeItems = [
     });
   }
 
-  // 6. Interactive Category Filter Tabs (Neo-Seoul Pill Dock)
+  // 6. Interactive Underline Category Filter Tabs
   function initServiceCategoryFilter() {
     const tabBtns = document.querySelectorAll('.tab-btn-cat');
     const serviceCards = document.querySelectorAll<HTMLElement>('.service-card');
@@ -1489,19 +1089,19 @@ const marqueeItems = [
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         tabBtns.forEach((b) => {
-          b.classList.remove('btn-genz', 'text-white', 'active-tab-cat');
-          b.classList.add('bg-transparent', 'text-[#475569]', 'hover:bg-white/80');
+          b.classList.remove('border-[#1B64A7]', 'text-[#0A1628]', 'font-semibold', 'active-tab-cat');
+          b.classList.add('border-transparent', 'text-[#5B6B80]', 'font-medium');
         });
 
-        btn.classList.remove('bg-transparent', 'text-[#475569]', 'hover:bg-white/80');
-        btn.classList.add('btn-genz', 'text-white', 'active-tab-cat');
+        btn.classList.remove('border-transparent', 'text-[#5B6B80]', 'font-medium');
+        btn.classList.add('border-[#1B64A7]', 'text-[#0A1628]', 'font-semibold', 'active-tab-cat');
 
         const cat = btn.getAttribute('data-cat');
         serviceCards.forEach((card) => {
           const itemCat = card.getAttribute('data-category');
           if (cat === 'all' || itemCat === cat) {
             card.style.display = 'flex';
-            animate(card, { opacity: [0, 1], scale: [0.97, 1] }, { duration: 0.32 });
+            animate(card, { opacity: [0, 1] }, { duration: 0.25 });
           } else {
             card.style.display = 'none';
           }
@@ -1512,7 +1112,7 @@ const marqueeItems = [
 
   // Jalankan animasi dan interaksi
   initScrollWordReveal();
-  initMotionCardAnimations();
+  initMotionEntrance();
   initStatsCountUp();
   initScrollSectionReveal();
   initServiceCategoryFilter();
@@ -1673,7 +1273,7 @@ const marqueeItems = [
     trackingModal?.classList.remove('hidden');
   });
 
-  // Tracking Search with Futuristic Clinical Telemetry Card
+  // Tracking Search with Clean Clinical Telemetry Card
   const doTracking = async () => {
     const input = document.getElementById('input-track-query') as HTMLInputElement | null;
     const q = input?.value.trim();
@@ -1694,56 +1294,56 @@ const marqueeItems = [
       const item = json.data[0];
       if (resultBox) {
         resultBox.innerHTML = `
-          <div class="bg-[#F3F7FC] border border-[#1B64A7]/15 rounded-2xl p-5 text-xs space-y-4">
-            <div class="flex justify-between items-center border-b border-[#1B64A7]/10 pb-3">
+          <div class="bg-[#F8FAFC] border border-slate-900/[0.08] rounded-xl p-5 text-xs space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-900/[0.08] pb-3">
               <div>
-                <span class="font-mono text-[10px] text-[#7C8BA1] block uppercase">ID BOOKING</span>
-                <span class="font-mono font-bold text-[#081226] text-sm">${item.id}</span>
+                <span class="font-mono text-[10px] text-[#5B6B80] block uppercase">ID BOOKING</span>
+                <span class="font-mono font-bold text-[#0A1628] text-sm">${item.id}</span>
               </div>
-              <span class="bg-[#E4FBF7] text-[#1E8276] font-mono font-bold px-3 py-1 rounded-full text-[11px] uppercase">${item.status}</span>
+              <span class="font-mono font-semibold text-[#1B64A7] text-[11px] uppercase">${item.status}</span>
             </div>
-            <div class="grid grid-cols-2 gap-3 text-[#081226]">
+            <div class="grid grid-cols-2 gap-3 text-[#0A1628]">
               <div>
-                <span class="text-[10px] text-[#7C8BA1] block">Pasien</span>
+                <span class="text-[10px] text-[#5B6B80] block">Pasien</span>
                 <span class="font-semibold">${item.patientName}</span>
               </div>
               <div>
-                <span class="text-[10px] text-[#7C8BA1] block">Layanan</span>
+                <span class="text-[10px] text-[#5B6B80] block">Layanan</span>
                 <span class="font-semibold">${item.serviceName}</span>
               </div>
               <div>
-                <span class="text-[10px] text-[#7C8BA1] block">Jadwal Kunjungan</span>
+                <span class="text-[10px] text-[#5B6B80] block">Jadwal Kunjungan</span>
                 <span class="font-mono font-semibold">${item.bookingDate} (${item.bookingTime})</span>
               </div>
               <div>
-                <span class="text-[10px] text-[#7C8BA1] block">Tenaga Medis</span>
+                <span class="text-[10px] text-[#5B6B80] block">Tenaga Medis</span>
                 <span class="font-semibold text-[#1B64A7]">${item.assignedStaffName || 'Sedang penugasan...'}</span>
               </div>
             </div>
             ${
               item.vitalSigns
                 ? `
-              <div class="bio-glass-dark text-white p-4 rounded-2xl space-y-2.5">
-                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2DD4BF] block">Rekam Tanda Vital (TTV)</span>
-                <div class="grid grid-cols-4 gap-2 font-mono text-[11px]">
-                  <div class="bg-white/[0.06] rounded-xl p-2 text-center">
+              <div class="bg-[#081526] text-white p-4 rounded-xl space-y-2.5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#2FA395] block">Rekam Tanda Vital (TTV)</span>
+                <div class="grid grid-cols-4 divide-x divide-white/10 font-mono text-[11px] text-center">
+                  <div class="px-1">
                     <span class="text-[9px] text-slate-400 block">TD</span>
                     <span class="font-bold">${item.vitalSigns.bloodPressure || '-'}</span>
                   </div>
-                  <div class="bg-white/[0.06] rounded-xl p-2 text-center">
+                  <div class="px-1">
                     <span class="text-[9px] text-slate-400 block">NADI</span>
-                    <span class="font-bold text-[#2DD4BF]">${item.vitalSigns.heartRate || '-'}</span>
+                    <span class="font-bold text-[#2FA395]">${item.vitalSigns.heartRate || '-'}</span>
                   </div>
-                  <div class="bg-white/[0.06] rounded-xl p-2 text-center">
+                  <div class="px-1">
                     <span class="text-[9px] text-slate-400 block">SUHU</span>
                     <span class="font-bold">${item.vitalSigns.temperature || '-'}°C</span>
                   </div>
-                  <div class="bg-white/[0.06] rounded-xl p-2 text-center">
+                  <div class="px-1">
                     <span class="text-[9px] text-slate-400 block">SPO2</span>
                     <span class="font-bold text-sky-300">${item.vitalSigns.spO2 || '-'}%</span>
                   </div>
                 </div>
-                ${item.clinicalNotes ? `<p class="text-[11px] text-slate-300 pt-1 border-t border-white/10">${item.clinicalNotes}</p>` : ''}
+                ${item.clinicalNotes ? `<p class="text-[11px] text-slate-300 pt-2 border-t border-white/10">${item.clinicalNotes}</p>` : ''}
               </div>
             `
                 : ''

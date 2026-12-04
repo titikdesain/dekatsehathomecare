@@ -3,81 +3,49 @@ import { getSettings } from '../lib/db';
 const settings = await getSettings();
 ---
 
-<!-- Neo-Seoul Floating Liquid Bio-Glass Capsule Navigation -->
-<header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1 transition-all duration-300">
-  <div class="max-w-7xl mx-auto">
-    <div class="bio-glass-nav rounded-full sm:rounded-[26px] px-4 sm:px-6 h-16 sm:h-[72px] flex items-center justify-between gap-4">
+<!-- Minimalist Full-Width Sticky Header -->
+<header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-slate-900/[0.07] transition-colors">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 sm:h-[70px] gap-6">
       <!-- Patented Brand Logo -->
-      <a href="/" class="flex items-center gap-3 group shrink-0">
+      <a href="/" class="flex items-center shrink-0">
         <img
           src="/images/logo.png"
           alt={settings.siteName}
-          class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+          class="h-10 sm:h-11 w-auto object-contain"
         />
       </a>
 
-      <!-- Airy Pill Center Navigation -->
-      <nav class="hidden lg:flex items-center gap-1 bg-white/60 p-1.5 rounded-full border border-[#1B64A7]/10 shadow-sm">
-        <a
-          href="#beranda"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#475569] hover:text-[#1B64A7] hover:bg-white transition-all"
-        >
-          Beranda
-        </a>
-        <a
-          href="#kendala"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#475569] hover:text-[#1B64A7] hover:bg-white transition-all"
-        >
-          Kenapa Kami
-        </a>
-        <a
-          href="#layanan"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#475569] hover:text-[#1B64A7] hover:bg-white transition-all"
-        >
-          Layanan Medis
-        </a>
-        <a
-          href="#keunggulan"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#475569] hover:text-[#1B64A7] hover:bg-white transition-all"
-        >
-          Keunggulan
-        </a>
-        <a
-          href="#cara-pesan"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-medium text-[#475569] hover:text-[#1B64A7] hover:bg-white transition-all"
-        >
-          Cara Pesan
-        </a>
+      <!-- Clean Spaced Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-[#5B6B80]">
+        <a href="#beranda" class="hover:text-[#0A1628] transition-colors py-1">Beranda</a>
+        <a href="#kendala" class="hover:text-[#0A1628] transition-colors py-1">Kenapa Kami</a>
+        <a href="#layanan" class="hover:text-[#0A1628] transition-colors py-1">Layanan Medis</a>
+        <a href="#keunggulan" class="hover:text-[#0A1628] transition-colors py-1">Keunggulan</a>
+        <a href="#cara-pesan" class="hover:text-[#0A1628] transition-colors py-1">Cara Pesan</a>
         <button
           type="button"
           id="btn-nav-lacak"
-          class="px-3.5 py-1.5 rounded-full text-[12px] font-semibold text-[#1B64A7] bg-[#EAF4FF]/80 hover:bg-[#EAF4FF] transition-all flex items-center gap-2"
+          class="text-[#1B64A7] hover:text-[#0A1628] font-semibold transition-colors py-1"
         >
-          <span class="relative w-2 h-2 rounded-full bg-[#2FA395] live-dot"></span>
-          <span>Lacak Status</span>
+          Lacak Status
         </button>
       </nav>
 
-      <!-- Bouncy Tactile Action Controls -->
-      <div class="hidden sm:flex items-center gap-2.5 shrink-0">
+      <!-- Crisp Action Controls -->
+      <div class="hidden sm:flex items-center gap-4 shrink-0">
         <a
           href="/admin"
-          class="h-10 px-4 rounded-full text-[12px] font-semibold text-[#475569] hover:text-[#1B64A7] bg-white/80 hover:bg-white border border-[#1B64A7]/15 transition-all inline-flex items-center gap-1.5 shadow-sm"
+          class="text-xs font-medium text-[#5B6B80] hover:text-[#0A1628] transition-colors px-2 py-1"
           title="Portal Pengelola & Nakes"
         >
-          <svg class="w-3.5 h-3.5 text-[#1B64A7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-          </svg>
-          <span>Admin</span>
+          Portal Admin
         </a>
         <a
           href="#layanan"
-          class="h-10 px-5 rounded-full text-[12px] font-semibold btn-genz inline-flex items-center gap-2"
+          class="bg-[#0A1628] hover:bg-[#1B64A7] text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition-colors"
         >
-          <span>Pesan Nakes</span>
-          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-          </svg>
+          Pesan Nakes
         </a>
       </div>
 
@@ -85,76 +53,50 @@ const settings = await getSettings();
       <div class="flex items-center lg:hidden gap-2">
         <a
           href="/admin"
-          class="w-9 h-9 rounded-full bg-white/80 text-[#1B64A7] border border-[#1B64A7]/15 flex items-center justify-center transition-transform active:scale-95"
+          class="px-3 py-1.5 text-xs font-medium text-[#5B6B80] hover:text-[#0A1628] border border-slate-900/[0.1] rounded-lg"
           title="Portal Admin"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-          </svg>
+          Admin
         </a>
         <button
           id="btn-mobile-menu"
           type="button"
-          class="w-9 h-9 rounded-full btn-genz flex items-center justify-center"
+          class="w-9 h-9 rounded-lg bg-[#0A1628] text-white flex items-center justify-center hover:bg-[#1B64A7] transition-colors"
           aria-label="Toggle Menu"
         >
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <svg class="w-4.5 h-4.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
           </svg>
         </button>
       </div>
     </div>
+  </div>
 
-    <!-- Luminous Mobile Liquid Bio-Glass Sheet -->
-    <div
-      id="mobile-menu"
-      class="hidden lg:hidden mt-2.5 bio-glass rounded-[28px] p-4 space-y-1 shadow-bio-hover"
-    >
-      <a href="#beranda" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Beranda</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">01</span>
+  <!-- Full-Width Minimal Mobile Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-900/[0.08] bg-white px-4 sm:px-6 py-4">
+    <div class="divide-y divide-slate-900/[0.07] text-[13px] font-medium text-[#0A1628]">
+      <a href="#beranda" class="block py-3 hover:text-[#1B64A7]">Beranda</a>
+      <a href="#kendala" class="block py-3 hover:text-[#1B64A7]">Kenapa Kami</a>
+      <a href="#layanan" class="block py-3 hover:text-[#1B64A7]">Daftar Layanan Medis</a>
+      <a href="#keunggulan" class="block py-3 hover:text-[#1B6B80] hover:text-[#1B64A7]">Keunggulan Layanan</a>
+      <a href="#cara-pesan" class="block py-3 hover:text-[#1B64A7]">Cara Pemesanan</a>
+      <a href="#kontak" class="block py-3 hover:text-[#1B64A7]">Formulir Kunjungan</a>
+      <button
+        id="btn-mobile-lacak"
+        type="button"
+        class="w-full text-left py-3 font-semibold text-[#1B64A7] flex items-center justify-between"
+      >
+        <span>Lacak Status Reservasi</span>
+        <span>&rarr;</span>
+      </button>
+    </div>
+    <div class="pt-3 mt-1">
+      <a
+        href="#layanan"
+        class="w-full block text-center bg-[#0A1628] hover:bg-[#1B64A7] text-white font-semibold py-3 rounded-xl text-xs transition-colors"
+      >
+        Pesan Layanan Medis
       </a>
-      <a href="#kendala" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Kenapa Kami</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">02</span>
-      </a>
-      <a href="#layanan" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Daftar Layanan Medis</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">03</span>
-      </a>
-      <a href="#keunggulan" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Keunggulan Layanan</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">04</span>
-      </a>
-      <a href="#cara-pesan" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Cara Pemesanan</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">05</span>
-      </a>
-      <a href="#kontak" class="flex items-center justify-between px-4 py-2.5 rounded-2xl text-[13px] font-medium text-[#081226] hover:bg-white/80 transition-colors">
-        <span>Fast Booking Cepat</span>
-        <span class="font-mono text-[10px] text-[#7C8BA1]">06</span>
-      </a>
-      <div class="pt-2.5 mt-2 border-t border-[#1B64A7]/10 space-y-2">
-        <button
-          id="btn-mobile-lacak"
-          type="button"
-          class="w-full px-4 py-3 rounded-2xl text-[13px] font-semibold text-[#1B64A7] bg-[#EAF4FF] hover:bg-[#DCEEFF] flex items-center justify-between transition-colors"
-        >
-          <span class="flex items-center gap-2.5">
-            <span class="relative w-2 h-2 rounded-full bg-[#2FA395] live-dot"></span>
-            <span>Lacak Status Reservasi</span>
-          </span>
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
-          </svg>
-        </button>
-        <a
-          href="#layanan"
-          class="w-full block text-center btn-genz font-semibold py-3 rounded-2xl text-[13px]"
-        >
-          Pesan Layanan Medis Sekarang
-        </a>
-      </div>
     </div>
   </div>
 </header>

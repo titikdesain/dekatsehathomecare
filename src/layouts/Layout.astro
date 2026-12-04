@@ -19,7 +19,7 @@ const {
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <!-- Google Fonts: Space Grotesk (Neo-Seoul Futuristic Display) + Poppins (Friendly Body) + JetBrains Mono (Bio-Telemetry) -->
+    <!-- Google Fonts: Space Grotesk (Futuristic Display) + Poppins (Body) + JetBrains Mono (Telemetry & IDs) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,19 +27,10 @@ const {
       rel="stylesheet"
     />
     <style is:global>
-      :root {
-        --neo-pearl: #f3f7fc;
-        --neo-ink: #081226;
-        --neo-blue: #1b64a7;
-        --neo-sky: #2579c8;
-        --neo-teal: #2fa395;
-        --neo-mint: #2dd4bf;
-      }
-
       body {
         font-family: 'Poppins', system-ui, -apple-system, sans-serif;
-        background-color: #f3f7fc;
-        color: #081226;
+        background-color: #f8fafc;
+        color: #0a1628;
         overflow-x: hidden;
       }
 
@@ -54,46 +45,7 @@ const {
         font-variant-numeric: tabular-nums;
       }
 
-      /* Living Bio-Aura Orbs (Organic, Smooth, GPU-Accelerated) */
-      @keyframes auraFloatA {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-        50% {
-          transform: translate3d(28px, -22px, 0) scale(1.08);
-        }
-      }
-
-      @keyframes auraFloatB {
-        0%,
-        100% {
-          transform: translate3d(0, 0, 0) scale(1);
-        }
-        50% {
-          transform: translate3d(-24px, 26px, 0) scale(1.06);
-        }
-      }
-
-      @keyframes floatPill {
-        0%,
-        100% {
-          transform: translateY(0px);
-        }
-        50% {
-          transform: translateY(-6px);
-        }
-      }
-
-      @keyframes marqueeScroll {
-        0% {
-          transform: translateX(0);
-        }
-        100% {
-          transform: translateX(-50%);
-        }
-      }
-
+      /* ECG Telemetry Trace inside Hero Display */
       @keyframes ecgTrace {
         0% {
           stroke-dashoffset: 320;
@@ -103,211 +55,56 @@ const {
         }
       }
 
-      @keyframes subtlePulseRing {
-        0% {
-          transform: scale(0.95);
-          opacity: 0.7;
-        }
-        70% {
-          transform: scale(1.7);
-          opacity: 0;
-        }
-        100% {
-          transform: scale(1.7);
-          opacity: 0;
-        }
-      }
-
-      .animate-aura-a {
-        animation: auraFloatA 13s ease-in-out infinite;
-        will-change: transform;
-      }
-      .animate-aura-b {
-        animation: auraFloatB 16s ease-in-out infinite;
-        will-change: transform;
-      }
-      .animate-float-pill {
-        animation: floatPill 4.6s ease-in-out infinite;
-      }
-      .animate-float-pill-delay {
-        animation: floatPill 5.4s ease-in-out 1.4s infinite;
-      }
-      .animate-marquee {
-        display: flex;
-        width: max-content;
-        animation: marqueeScroll 28s linear infinite;
-      }
-      .animate-marquee:hover {
-        animation-play-state: paused;
-      }
       .animate-ecg {
         stroke-dasharray: 320;
         stroke-dashoffset: 320;
         animation: ecgTrace 3.2s linear infinite;
       }
-      .live-dot::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: 9999px;
-        background: inherit;
-        animation: subtlePulseRing 2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
-      }
 
-      /* Neo-Seoul Liquid Bio-Glass Surfaces */
-      .bio-glass {
-        background: rgba(255, 255, 255, 0.76);
-        backdrop-filter: blur(22px) saturate(180%);
-        -webkit-backdrop-filter: blur(22px) saturate(180%);
-        border: 1px solid rgba(255, 255, 255, 0.85);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.95),
-          0 12px 34px -14px rgba(27, 100, 167, 0.14),
-          0 2px 8px -2px rgba(8, 18, 38, 0.04);
-      }
-
-      .bio-glass-nav {
-        background: rgba(255, 255, 255, 0.72);
-        backdrop-filter: blur(24px) saturate(190%);
-        -webkit-backdrop-filter: blur(24px) saturate(190%);
-        border: 1px solid rgba(255, 255, 255, 0.88);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.96),
-          0 10px 32px -10px rgba(27, 100, 167, 0.14);
-      }
-
-      .bio-glass-dark {
-        background: linear-gradient(145deg, rgba(10, 25, 48, 0.96) 0%, rgba(7, 20, 38, 0.98) 100%);
-        border: 1px solid rgba(148, 197, 255, 0.14);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.12),
-          0 24px 50px -16px rgba(7, 20, 38, 0.55);
-      }
-
-      /* Interactive Cursor Spotlight Glow on Cards */
-      .spotlight-card {
-        position: relative;
-        overflow: hidden;
-        transition:
-          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 0.25s ease;
-      }
-
-      .spotlight-card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        opacity: 0;
-        transition: opacity 0.35s ease;
-        background: radial-gradient(
-          380px circle at var(--mx, 50%) var(--my, 50%),
-          rgba(45, 212, 191, 0.16),
-          rgba(37, 121, 200, 0.08) 42%,
-          transparent 72%
-        );
-        z-index: 0;
-      }
-
-      .spotlight-card:hover::before {
-        opacity: 1;
-      }
-
-      .spotlight-card:hover {
-        border-color: rgba(47, 163, 149, 0.42);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.98),
-          0 22px 46px -14px rgba(27, 100, 167, 0.2),
-          0 6px 16px -4px rgba(47, 163, 149, 0.14);
-      }
-
-      .spotlight-card > * {
-        position: relative;
-        z-index: 1;
-      }
-
-      /* Gen-Z Futuristic Gradient Text (Restrained Brand DNA: Ocean -> Mint) */
-      .neo-gradient-text {
-        background: linear-gradient(125deg, #1b64a7 0%, #2288b5 52%, #2fa395 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-      }
-
-      /* Tactile Bouncy Gradient Primary CTA */
-      .btn-genz {
-        background: linear-gradient(135deg, #1b64a7 0%, #2082a9 55%, #2fa395 100%);
-        background-size: 160% 160%;
-        background-position: 0% 50%;
-        color: #ffffff;
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.35),
-          0 12px 28px -8px rgba(27, 100, 167, 0.42);
-        transition:
-          background-position 0.4s ease,
-          transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 0.3s ease;
-      }
-
-      .btn-genz:hover {
-        background-position: 100% 50%;
-        transform: translateY(-2px);
-        box-shadow:
-          inset 0 1px 0 rgba(255, 255, 255, 0.45),
-          0 18px 34px -8px rgba(47, 163, 149, 0.46);
-      }
-
-      .btn-genz:active {
-        transform: scale(0.97);
-      }
-
-      /* Soft Gen-Z Neo Input */
-      .neo-input {
-        background: rgba(240, 245, 252, 0.85);
-        border: 1.5px solid rgba(27, 100, 167, 0.1);
-        color: #081226;
-        transition: all 0.22s ease;
-      }
-
-      .neo-input:hover {
-        background: rgba(235, 243, 252, 1);
-        border-color: rgba(27, 100, 167, 0.22);
-      }
-
-      .neo-input:focus {
-        background: #ffffff;
-        border-color: #2fa395;
-        box-shadow: 0 0 0 4px rgba(47, 163, 149, 0.16);
-        outline: none;
-      }
-
-      /* Subtle Modern Grid Patterns */
-      .neo-grid-light {
+      /* Clean Architectural Dark Grid */
+      .hairline-grid-dark {
         background-image:
-          linear-gradient(to right, rgba(27, 100, 167, 0.045) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(27, 100, 167, 0.045) 1px, transparent 1px);
-        background-size: 40px 40px;
-      }
-
-      .neo-grid-dark {
-        background-image:
-          linear-gradient(to right, rgba(45, 212, 191, 0.06) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(45, 212, 191, 0.06) 1px, transparent 1px);
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
         background-size: 36px 36px;
       }
 
-      /* Sleek Scrollbar */
+      /* Clean Futuristic Input */
+      .editorial-input {
+        background-color: #f4f6f9;
+        border: 1px solid rgba(10, 22, 40, 0.08);
+        color: #0a1628;
+        transition:
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+
+      .editorial-input:hover {
+        background-color: #eef2f6;
+      }
+
+      .editorial-input:focus {
+        background-color: #ffffff;
+        border-color: #1b64a7;
+        box-shadow: 0 0 0 2px rgba(27, 100, 167, 0.14);
+        outline: none;
+      }
+
+      /* Clean Thin Scrollbar */
       ::-webkit-scrollbar {
-        width: 8px;
-        height: 8px;
+        width: 7px;
+        height: 7px;
       }
       ::-webkit-scrollbar-track {
-        background: #f3f7fc;
+        background: #f8fafc;
       }
       ::-webkit-scrollbar-thumb {
-        background: linear-gradient(180deg, #93c5fd, #5eead4);
+        background: #cbd5e1;
         border-radius: 9999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
       }
 
       /* Lenis Smooth Scroll */
@@ -350,7 +147,7 @@ const {
       }
     </style>
   </head>
-  <body class="bg-[#F3F7FC] text-[#081226] antialiased min-h-screen flex flex-col selection:bg-[#2DD4BF]/25 selection:text-[#1B64A7]">
+  <body class="bg-[#F8FAFC] text-[#0A1628] antialiased min-h-screen flex flex-col selection:bg-[#1B64A7]/15 selection:text-[#1B64A7]">
     <slot />
   </body>
 </html>
